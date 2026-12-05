@@ -55,6 +55,23 @@ is 3!
 &#12316;
 <a target="_blank" href="https://en.wikipedia.org/wiki/Paul_Erd%C5%91s">Paul Erdős</a>.
 
+<h1 id="blog">Recent blog posts &amp; documents</h1>
+
+<p>
+You can find all the blog posts, columns, and documents <a target="_blank" href="/posts">here</a>.
+</p>
+
+{% comment %}The posts shown here are picked by hand in _data/home_posts.yml.{% endcomment %}
+<ul>
+	{% for post in site.posts %}
+		{% if site.data.home_posts contains post.url %}
+		<li>
+			<a target="_blank" href="{{ post.url }}">{{ post.title }}</a> ({{ post.date | date: "%d-%b-%Y"}})
+		</li>
+		{% endif %}
+	{% endfor %}
+</ul>
+
 <h1 id="math-genealogy">Mathematics Genealogy Project</h1>
 
 <p>
