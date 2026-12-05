@@ -5,8 +5,8 @@ main:
 #    url: /recent-activities
   - title: "Resonate"
     url: /resonate
-#  - title: "Triptych"
-#    url: /triptych
+  - title: "Triptych"
+    url: /triptych
 #  - title: "Math"
 #    url: /math
   - title: "Posts"
