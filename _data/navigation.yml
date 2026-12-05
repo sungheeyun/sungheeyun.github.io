@@ -7,8 +7,8 @@ main:
     url: /resonate
   - title: "Triptych"
     url: /triptych
-#  - title: "Math"
-#    url: /math
+  - title: "Math"
+    url: /math
   - title: "Posts"
     url: /posts
   - title: "AI Insights"
@@ -23,10 +23,10 @@ main:
 #    url: /podcasts
   - title: "Tags"
     url: /tags
-#  - title: "Books"
-#    url: /books
-#  - title: "Lectures"
-#    url: /lectures
+  - title: "Books"
+    url: /books
+  - title: "Phenomenology"
+    url: /lectures
 #  - title: "Music"
 #    url: /music
 #  - title: "TODO"
