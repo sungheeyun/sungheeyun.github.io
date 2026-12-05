@@ -3,8 +3,8 @@ main:
 #    url: /about
 #  - title: "Activities"
 #    url: /recent-activities
-#  - title: "Resonate"
-#    url: /resonate
+  - title: "Resonate"
+    url: /resonate
 #  - title: "Triptych"
 #    url: /triptych
 #  - title: "Math"
