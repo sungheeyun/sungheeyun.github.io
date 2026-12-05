@@ -11,18 +11,18 @@ main:
     url: /math
   - title: "Posts"
     url: /posts
+  - title: "Cats"
+    url: /categories
+  - title: "Tags"
+    url: /tags
   - title: "AI Insights"
     url: /articles
 #  - title: "AI Papers"
 #    url: /papers
 #  - title: "AI Learning"
 #    url: /ai-learning
-  - title: "Cats"
-    url: /categories
 #  - title: "Podcasts"
 #    url: /podcasts
-  - title: "Tags"
-    url: /tags
   - title: "Books"
     url: /books
   - title: "Phenomenology"
