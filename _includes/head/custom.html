@@ -1,11 +1,13 @@
 <!-- start custom head snippets -->
 
-<link rel="stylesheet" href="/resource/styles.css">
-
 <!-- light / dark / auto theme (sunghee-homepages, 2026-12-08): the dark sheet follows the
-     system setting; /assets/js/theme-toggle.js switches it and adds the top-bar button -->
+     system setting; /assets/js/theme-toggle.js switches it and adds the top-bar button.
+     It must stay before /resource/styles.css -->
 <link id="theme-dark-css" rel="stylesheet" href="/assets/css/main-dark.css" media="(prefers-color-scheme: dark)">
 <script src="/assets/js/theme-toggle.js"></script>
+
+<!-- after the dark sheet, so the site fonts and spacing hold in dark mode too -->
+<link rel="stylesheet" href="/resource/styles.css">
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 
