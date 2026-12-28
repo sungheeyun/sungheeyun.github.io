@@ -364,7 +364,7 @@ The intellectual synthesis that emerges from these exchanges organically crystal
 <li id="ai-fireside-chat-snu-ecs-nov-2025">
 	"[SNU ECE AI Fireside Chat] Finding Your Path Through the Complete Landscape - A Practitioner's Journey from Theory to Impact"
 	invited by <a target="_blank" href="https://ece.snu.ac.kr/en">Department of Electrical and Computer Engineering (ECE)</a>, <a target="_blank" href="https://en.snu.ac.kr/">Seoul National University (SNU)</a>
-	(26-Nov-2025 KST)
+	(27-Nov-2025 KST)
 	-
 	<a target="_blank" href="/seminars/2025_1126 KST - SNU ECE AI Fireside Chat - Finding Your Path Through the Complete Landscape - A Practitioner's Journey from Theory to Impact/abstract">abstract</a>
 </li>
