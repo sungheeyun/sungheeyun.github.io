@@ -44,6 +44,16 @@
 .tv-bar b {line-height:20px;color:var(--ink);font-weight:700}
 .tv-bar span {line-height:25px;font-weight:550}
 a.tv-bar:hover,a.tv-bar:focus-visible {background:color-mix(in srgb,var(--blue) 12%,transparent)}
+/* The striped portion extends the bar to a total, never adds to the archive. */
+.tv-bar .tv-extra {position:relative;display:flex;align-items:end;justify-content:center;
+ width:66%;max-width:39px;border:1px dashed var(--lilac);border-bottom:0;border-radius:5px 5px 0 0;
+ background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--lilac) 40%,transparent) 4px 7px)}
+.tv-bar .tv-extra b {background:var(--paper);padding:0 3px;border-radius:5px;line-height:16px;margin-bottom:2px}
+.tv-bar .tv-extra+i {border-radius:0}
+.tv-bar .tv-est {color:var(--lilac);white-space:nowrap;font-size:12px}
+.tv-est-note {font:500 13px/1.5 system-ui;color:var(--muted);margin:8px 1px}
+.tv-est-note:before {content:"";display:inline-block;width:16px;height:10px;margin-right:6px;border:1px dashed var(--lilac);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--lilac) 3px 5px)}
+@container (max-width:420px){.tv-bar .tv-est {font-size:10px}}
 .tv-insight {padding:11px 14px;margin-top:10px;border-radius:9px;background:color-mix(in srgb,var(--blue) 10%,var(--tile));font-size:14px}
 .tv-insight b {color:var(--blue)}
 .tv-key {display:block;color:var(--muted);font-size:12px;margin:10px 1px 0}
@@ -145,6 +155,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const data = selected ? months.map((label,i) => ({label,n:selected.counts[i],id:selected.el.id+'-'+label.toLowerCase()}))
       : chartYears.slice().reverse().map(y => ({label:y.label,n:y.total,id:y.el.id}));
     const max = Math.max(...data.map(x=>x.n));
+    const prior = data.filter(d => ['2025','2026'].includes(d.label));
+    const estimate = !selected && prior.length === 2 ? Math.round((prior[0].n + prior[1].n) / 2) : 0;
+    const baseline = data.find(d => d.label === '2027');
+    const projected = baseline && baseline.n < estimate;
+    let note = root.querySelector('.tv-est-note');
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'tv-est-note';
+      bars.after(note);
+    }
+    note.hidden = !projected;
+    note.textContent = projected ? '2027 estimate: '+estimate+' talks in total, based on the 2025–26 average. The solid bar shows the '+baseline.n+' already listed.' : '';
+
     const longNames = 'January February March April May June July August September October November December'.split(' ');
     const peaks = data.filter(x=>x.n===max).map(x=>selected ? longNames[months.indexOf(x.label)] : x.label).join(' &amp; ');
     root.querySelector('.tv-head strong').textContent = selected ? 'Monthly talks · '+selected.label : 'Talks by year';
@@ -153,8 +176,11 @@ document.addEventListener('DOMContentLoaded', function () {
       const caption = selected ? label : '<span class="tv-century">'+label.slice(0,2)+'</span><span class="tv-year">'+label.slice(2)+'</span>';
       const index = recent.findIndex(y=>y.label===label);
       const color = selected ? (n===max?'amber':'aqua') : accents[index+1];
-      const desc = label+(selected?' '+selected.label:'')+' · '+plural(n);
-      return '<'+tag+' class="tv-bar" '+(n?'href="#'+id+'" ':'')+'aria-label="'+desc+'" title="'+desc+'" style="--height:'+116*n/max+'px;--fill:var(--'+color+')"><b>'+n+'</b><i></i><span>'+caption+'</span></'+tag+'>';
+      const forecast = projected && label === '2027';
+      const desc = label+(selected?' '+selected.label:'')+' · '+plural(n)+(forecast?' listed, estimated total '+estimate:'');
+      const top = forecast ? '<b class="tv-est">≈'+estimate+'</b><span class="tv-extra" style="height:'+116*(estimate-n)/max+'px">'+
+        (116*(estimate-n)/max >= 20 ? '<b>'+n+'</b>' : '')+'</span>' : '<b>'+n+'</b>';
+      return '<'+tag+' class="tv-bar" '+(n?'href="#'+id+'" ':'')+'aria-label="'+desc+'" title="'+desc+'" style="--height:'+116*n/max+'px;--fill:var(--'+color+')">'+top+'<i></i><span>'+caption+'</span></'+tag+'>';
     }).join('');
     const sum = data.reduce((n,x) => n+x.n,0);
     const peakTotal = data.filter(x=>x.n===max).length*max;
