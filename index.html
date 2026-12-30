@@ -79,6 +79,7 @@ classes: yun-home
 }
 </style>
 {% include talks-2026.html %}
+{% include talks-overview.html %}
 {% include home-colors.html %}
 {% comment %}<!-- [NotebookLM] links hidden on 2026-12-08: each one is wrapped alone in comment / endcomment; remove those two tags around a link to bring it back. The "podcast (mm:ss)" links stay shown. -->{% endcomment %}
 
@@ -526,9 +527,68 @@ was Gauss!
 	Your browser does not support this shorter audio element.
 </audio-->
 
-<p>
-Here is a (not quite comprehensive) list of invited talks, lectures, panel discussions, and consultations I have given, or will give, at universities, corporations, governments, non-profits, and international forums. Topics include Large Language Models (LLMs), generative AI (genAI), AI Agents, biotech and medical AI, industrial AI, semiconductor manufacturing, and AI's societal, economic, and ethical implications, from executive consultations to large university seminars, all bridging cutting-edge AI research and real-world practice.
-</p>
+<div class="talk-view">
+  <div class="tv-cover">
+    <div>
+      <small>SELECTED ENGAGEMENTS</small>
+      <strong>Talks at a glance</strong>
+      <span>From circuit design to AI in medicine, the questions I hear from students, researchers, and practitioners shape what I explore next.</span>
+    </div>
+    <svg viewBox="0 0 240 172" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="tv-mic" x2="1" y2=".8"><stop stop-color="#ffe4ab"/><stop offset="1" stop-color="#fe8e64"/></linearGradient>
+        <pattern id="tv-grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#aad6fa" opacity=".4"/></pattern>
+      </defs>
+      <path fill="url(#tv-grid)" d="M8 8h230v156H8z"/>
+      <g stroke="#73d5ef" opacity=".35"><circle cx="119" cy="84" r="66"/><circle cx="119" cy="84" r="53"/>
+        <ellipse cx="119" cy="85" rx="112" ry="32" transform="rotate(-24 119 85)"/></g>
+      <g fill="#80e7da"><circle cx="56" cy="64" r="4"/><circle cx="180" cy="110" r="4"/><circle cx="215" cy="38" r="3"/></g>
+      <path d="M33 40v16m-8-8h16m144-19v12m-6-6h12M61 136v14m-7-7h14" stroke="#ffcb82" stroke-width="2"/>
+      <g stroke="#82ebdc" stroke-width="4" stroke-linecap="round"><path d="M24 87h13m7-8v16m8-28v40m8-31v22m8-15v8m99-9v10m8-17v24m8-34v44m8-32v20m8-12h15"/>
+        <path d="M86 79a33 33 0 0 0 66 0m-33 33v20m-19 2h38" stroke="#d9efff" stroke-width="5"/></g>
+      <rect x="96" y="31" width="46" height="71" rx="23" fill="url(#tv-mic)"/>
+      <path d="M97 55h14m-14 10h14m-14 10h14m16-20h14m-14 10h14m-14 10h14" stroke="#31365c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M106 45q6-8 14-7" stroke="#fff5ce" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="tv-panel" hidden>
+    <div class="tv-stats"></div>
+    <div class="tv-head">
+      <strong>Talks by year</strong>
+      <div class="tv-choice" role="group" aria-label="Show yearly or monthly talk counts"></div>
+    </div>
+    <div class="tv-bars" role="group" aria-label="Talk counts and archive links"></div>
+    <div class="tv-insight" aria-live="polite"></div>
+    <small class="tv-key">Select a bar to jump to that section. Only years with talks since 2016 are shown. All Talks includes earlier years. Scheduled talks and individual Busan lectures count toward both totals.</small>
+  </div>
+  <div class="tv-photos">
+    <img loading="lazy" src="https://sungheeyun-photos-01.github.io/resource/2024/12/Lyon & Salzburg/flickr - S849 - 01 | Uncertain Futures and Connections Reimagined - Connecting Technologies/s849---01--uncertain-futures-and-connections-reimagined-connecting-technologies_54208369825_o-50-reduced.jpg" alt="Roundtable conversation at Salzburg Global">
+    <img loading="lazy" src="https://sungheeyun-photos-01.github.io/resource/2024/12/Lyon & Salzburg/flickr - S849 - 01 | Uncertain Futures and Connections Reimagined - Connecting Technologies/s849---01--uncertain-futures-and-connections-reimagined-connecting-technologies_54208370770_o-50-reduced.jpg" alt="Panelist speaking into a microphone at Salzburg Global">
+  </div>
+  <div class="tv-ideas" role="group" aria-label="What I learn from these conversations">
+    <div style="--tone:var(--blue)">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="5" width="26" height="18" rx="3"/><path d="M9 17l5-5 4 3 5-5m-4 0h4v4M16 23v5m-6 0h12"/>
+      </svg>
+      <strong>What I share</strong>
+      <p>I bring AI research into classrooms and boardrooms, from how language models work to how AI helps design chips and discover drugs.</p>
+    </div>
+    <div style="--tone:var(--aqua)">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M18 19h-6l-6 5v-5H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3ZM25 12h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-1v4l-6-4h-5a3 3 0 0 1-3-3M7 10h9m-9 4h5"/>
+      </svg>
+      <strong>What I hear</strong>
+      <p>In Q&amp;A, students, clinicians, and engineers tell me where they trust AI, where it falls short, and why.</p>
+    </div>
+    <div style="--tone:var(--amber)">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M12 22c0-5-6-5-6-12a10 10 0 0 1 20 0c0 7-6 7-6 12ZM13 26h6m-5 3h4M16 22v-8l-4-4m4 4 4-4" transform="translate(0 1)"/>
+      </svg>
+      <strong>What changes</strong>
+      <p>Questions about creativity, privacy, and patient care shape my next talk, my research, and the work we pursue at Erudio Bio.</p>
+    </div>
+  </div>
+</div>
 
 {% comment %}<!-- seminar video clips hidden on 2026-12-02: remove this line and the endcomment line below to bring it back -->
 <div class="img-container-justified">
@@ -558,19 +618,6 @@ Here is a (not quite comprehensive) list of invited talks, lectures, panel discu
 	</div>
 </div>
 {% endcomment %}
-
-<p>
-These seminars are intellectual laboratories where research meets real-world application. Through Q&A with diverse audiences and discussions with leading researchers and industry pioneers, I learn how AI is perceived, adopted, and challenged across sectors and cultures, in ways no paper captures.
-</p>
-
-<div style="margin-top: 1em;" class="img-container-justified">
-	<img style="max-width: 49%;" src="https://sungheeyun-photos-01.github.io/resource/2024/12/Lyon & Salzburg/flickr - S849 - 01 | Uncertain Futures and Connections Reimagined - Connecting Technologies/s849---01--uncertain-futures-and-connections-reimagined-connecting-technologies_54208369825_o-50-reduced.jpg">
-	<img style="max-width: 49%;" src="https://sungheeyun-photos-01.github.io/resource/2024/12/Lyon & Salzburg/flickr - S849 - 01 | Uncertain Futures and Connections Reimagined - Connecting Technologies/s849---01--uncertain-futures-and-connections-reimagined-connecting-technologies_54208370770_o-50-reduced.jpg">
-</div>
-
-<p>
-What emerges is a synthesis across disciplines. Humanities scholars sharpen my thinking on consciousness and creativity; biotech researchers illuminate the convergence of artificial and biological intelligence, shaping Erudio Bio's strategy; cryptography experts deepen my grasp of privacy-preserving technologies; and medical professionals reveal AI's ethical stakes in healthcare along with new partnerships. These insights flow back into later lectures, consultations, and research, a <font class="emph">virtuous cycle</font> that advances theory and practice while fueling my entrepreneurial endeavors.
-</p>
 
 <h2 id="sem-2027">2027</h2>
 
@@ -1555,7 +1602,7 @@ What emerges is a synthesis across disciplines. Humanities scholars sharpen my t
       <div class="t26-question">When does a plausible pattern fall short of a sound legal argument?</div>
     </div>
     <div class="t26-foot">
-      <div class="t26-credit">Invited by <a href="https://sv-ai-nexus.github.io/">K-PAI</a> <a href="https://k-privateai.github.io/groups/#legal-prof-group">Legal Professionals Group</a> · Stanford University</div>
+      <div class="t26-credit">Invited by <a href="https://sv-ai-nexus.github.io/">K-PAI</a> <a href="https://sv-ai-nexus.github.io/groups/#legal-prof-group">Legal Professionals Group</a> · Stanford University</div>
       <div class="t26-actions">
         <a href="/seminars/2026_0221 PST - The AI Paradigm Shift for Legal Minds/abstract">Abstract <span aria-hidden="true">↗</span></a>
         <a href="https://sungheeyun-seminars-01.github.io/resource/seminars/2026_0221 PST - The AI Paradigm Shift for Legal Minds/The AI Paradigm Shift for Legal Minds - Sunghee Yun.pdf">Slides <span aria-hidden="true">↗</span></a>
