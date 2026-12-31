@@ -11,7 +11,7 @@ toc_sticky: true
 
 <!--html lang="en"-->
 <head>
-	<!--title>Math Genealogy - starting from Mr. Funnybunny - depth 30</title>
+	<!--title>Math Genealogy - starting from Sunghee Yun - depth 30</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Math Genealogy Graph</title-->
