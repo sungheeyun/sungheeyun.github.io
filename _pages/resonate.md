@@ -180,46 +180,50 @@ classes: yun-home resonate
 
 ## Books
 
-- Problem-Solving Through Problems - by Loren C. Larson ([PDF](https://sungheeyun-seminars-01.github.io/resource/books/math/Loren C. Larson - Problem-Solving Through Problems - 339 pages.pdf))
+{::nomarkdown}
+{% include books-timeline.html %}
+{:/nomarkdown}
+
+- {: #book-problem-solving data-tl="Problem-Solving Through Problems" data-tl-level="hi" data-cover="https://covers.openlibrary.org/b/id/245813-M.jpg"} <span class="book-name">Problem-Solving Through Problems - by Loren C. Larson</span> ([PDF](https://sungheeyun-seminars-01.github.io/resource/books/math/Loren C. Larson - Problem-Solving Through Problems - 339 pages.pdf))
 &ndash; first encountered in 1991 when I joined Mathematics Olympiad (MO) Club in the second semester of the first year of Seoul Science High School;
 one of multiple moments for me to cross the bridge toward the Cognitive Leap,
-which is mentioned in [here](/contributions/my-entrepreneurial-journey/#cognitive-leap) and [here](http://localhost:4000/contributions/my-entrepreneurial-journey/en#cognitive-leap)!
-- [Fundamentals of Physics - by David Halliday, Robert Resnick, and Jearl Walker](https://en.wikipedia.org/wiki/Fundamentals_of_Physics)
+which is mentioned in [here](/contributions/my-entrepreneurial-journey/#cognitive-leap) and [here](/contributions/my-entrepreneurial-journey/en#cognitive-leap)!
+- {: #book-fundamentals-of-physics data-tl="Fundamentals of Physics" data-tl-level="hi" data-cover="https://covers.openlibrary.org/b/id/15217405-M.jpg"} [Fundamentals of Physics - by David Halliday, Robert Resnick, and Jearl Walker](https://en.wikipedia.org/wiki/Fundamentals_of_Physics)
 &ndash; first read in 1992 when I worked through every single problem in the book; I mean every single problem including all the exercise problems and small quiz problems on each page
 &ndash; revisited in 1994
-- [Convex Optimization - by Stephen Boyd and Lieven Vandenberghe](https://stanford.edu/~boyd/cvxbook/) ([PDF](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf))
+- {: #book-convex-optimization data-tl="Convex Optimization" data-tl-level="hi" data-cover="https://covers.openlibrary.org/b/id/8633062-M.jpg"} [Convex Optimization - by Stephen Boyd and Lieven Vandenberghe](https://stanford.edu/~boyd/cvxbook/) ([PDF](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf))
 &ndash; first encountered what were destined to be in the book in 1999
-- [Ludwig Wittgenstein: The Duty of Genius](https://www.google.com/search?sca_esv=035b65082be3e816&rlz=1C5MACD_enUS1124US1124&sxsrf=AE3TifPH95DsRX0tp3_nPkxhqSpItMm6cw:1755973452417&q=ludwig+wittgenstein+the+duty+of+genius+ray+monk&si=AMgyJEtULK0SKwwDiAHLrI671RJyxXmlVtN5N4wWiYQeP_AdFZTeHxxUOdb4AmiCnKsgoGDQGLyhHeQ_lQfua8bblU_XxusFVaNUqOKoSLFQGxtoTqv1qLgZEeFhXUKZcnMLqAJzScf33p8ZS0DoAPP-xJ1ktAYi-w%3D%3D&sa=X&ved=2ahUKEwii8PbuxqGPAxV748kDHVt4ODsQyNoBKAB6BAgvEAA&ictx=1&biw=1283&bih=928&dpr=1)
+- {: #book-wittgenstein data-tl="Ludwig Wittgenstein" data-cover="https://covers.openlibrary.org/b/id/4032501-M.jpg"} [Ludwig Wittgenstein: The Duty of Genius](https://www.google.com/search?sca_esv=035b65082be3e816&rlz=1C5MACD_enUS1124US1124&sxsrf=AE3TifPH95DsRX0tp3_nPkxhqSpItMm6cw:1755973452417&q=ludwig+wittgenstein+the+duty+of+genius+ray+monk&si=AMgyJEtULK0SKwwDiAHLrI671RJyxXmlVtN5N4wWiYQeP_AdFZTeHxxUOdb4AmiCnKsgoGDQGLyhHeQ_lQfua8bblU_XxusFVaNUqOKoSLFQGxtoTqv1qLgZEeFhXUKZcnMLqAJzScf33p8ZS0DoAPP-xJ1ktAYi-w%3D%3D&sa=X&ved=2ahUKEwii8PbuxqGPAxV748kDHVt4ODsQyNoBKAB6BAgvEAA&ictx=1&biw=1283&bih=928&dpr=1)
 &ndash; first read in ~ 2002
-- [The Elegant Universe - by Brian Greene](https://en.wikipedia.org/wiki/The_Elegant_Universe)
+- {: #book-elegant-universe data-tl="The Elegant Universe" data-tl-level="hi" data-cover="https://covers.openlibrary.org/b/id/228843-M.jpg"} [The Elegant Universe - by Brian Greene](https://en.wikipedia.org/wiki/The_Elegant_Universe)
 &ndash; first read in 2004; I vividly remember I opened this book one evening and couldn't put it down until I'd finished it five hours later!
-- [A Brief History of Time - by Stephen Hawking](https://en.wikipedia.org/wiki/A_Brief_History_of_Time)
+- {: #book-brief-history-of-time data-tl="A Brief History of Time" data-cover="https://covers.openlibrary.org/b/id/15771498-M.jpg"} [A Brief History of Time - by Stephen Hawking](https://en.wikipedia.org/wiki/A_Brief_History_of_Time)
 &ndash; first read in 2010
-- [The Language of God: A Scientist Presents Evidence for Belief - by Francis Collins](https://en.wikipedia.org/wiki/The_Language_of_God)
+- {: #book-language-of-god data-tl="The Language of God" data-cover="https://covers.openlibrary.org/b/id/475226-M.jpg"} [The Language of God: A Scientist Presents Evidence for Belief - by Francis Collins](https://en.wikipedia.org/wiki/The_Language_of_God)
 &ndash; first read in ~ 2010
-- [Justice: What's the Right Thing to Do? - by Michael J. Sandel](https://en.wikipedia.org/wiki/Justice:_What%27s_the_Right_Thing_to_Do%3F)
+- {: #book-justice data-tl="Justice" data-cover="https://covers.openlibrary.org/b/id/15769668-M.jpg"} [Justice: What's the Right Thing to Do? - by Michael J. Sandel](https://en.wikipedia.org/wiki/Justice:_What%27s_the_Right_Thing_to_Do%3F)
 &ndash; first read in 2011
-- [The Power of Now: A Guide to Spiritual Enlightenment - Eckhart Tolle](https://en.wikipedia.org/wiki/The_Power_of_Now)
+- {: #book-power-of-now data-tl="The Power of Now" data-cover="https://covers.openlibrary.org/b/id/15247594-M.jpg"} [The Power of Now: A Guide to Spiritual Enlightenment - Eckhart Tolle](https://en.wikipedia.org/wiki/The_Power_of_Now)
 &ndash; first read between 2010 and 2015
-- [Practicing Mindfulness: An Introduction to Meditation (The Great Courses: Better Living) — by Mark W. Muesse](https://www.thegreatcoursesplus.com/practicing-mindfulness-an-introduction-to-meditation)
+- {: #book-practicing-mindfulness data-tl="Practicing Mindfulness" data-cover="https://covers.openlibrary.org/b/id/15375581-M.jpg"} [Practicing Mindfulness: An Introduction to Meditation (The Great Courses: Better Living) — by Mark W. Muesse](https://www.thegreatcoursesplus.com/practicing-mindfulness-an-introduction-to-meditation)
 &ndash; first read in ~ 2015
-- [The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses - by Eric Ries](https://en.wikipedia.org/wiki/The_Lean_Startup)
+- {: #book-lean-startup data-tl="The Lean Startup" data-cover="https://covers.openlibrary.org/b/id/7104760-M.jpg"} [The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses - by Eric Ries](https://en.wikipedia.org/wiki/The_Lean_Startup)
 &ndash; first read in ~ 2015
-- [Zero to One: Notes on Startups, or How to Build the Future - by Peter Thiel](https://en.wikipedia.org/wiki/Zero_to_One)
+- {: #book-zero-to-one data-tl="Zero to One" data-cover="https://covers.openlibrary.org/b/id/9002334-M.jpg"} [Zero to One: Notes on Startups, or How to Build the Future - by Peter Thiel](https://en.wikipedia.org/wiki/Zero_to_One)
 &ndash; first read in ~ 2015
-- [Sapiens: A Brief History of Humankind - by Yuval Noah Harari](https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind)
+- {: #book-sapiens data-tl="Sapiens" data-cover="https://covers.openlibrary.org/b/id/8634250-M.jpg"} [Sapiens: A Brief History of Humankind - by Yuval Noah Harari](https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind)
 &ndash; first read in 2015
-- [The Signal and the Noise: Why So Many Predictions Fail - but Some Don't - by Nate Silver](https://en.wikipedia.org/wiki/The_Signal_and_the_Noise)
+- {: #book-signal-and-noise data-tl="The Signal and the Noise" data-cover="https://covers.openlibrary.org/b/id/7256893-M.jpg"} [The Signal and the Noise: Why So Many Predictions Fail - but Some Don't - by Nate Silver](https://en.wikipedia.org/wiki/The_Signal_and_the_Noise)
 &ndash; first read in ~ 2016
-- <span id="thinking-fast-and-slow"></span>[Thinking, Fast and Slow - by Daniel Kahneman](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow)
+- {: #book-thinking data-tl="Thinking, Fast and Slow" data-cover="https://covers.openlibrary.org/b/id/13290711-M.jpg"} <span id="thinking-fast-and-slow"></span>[Thinking, Fast and Slow - by Daniel Kahneman](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow)
 &ndash; first read in 2016
-- {: #chip-war} [Chip War: The Quest to Dominate the World's Most Critical Technology - by Chris Miller](https://en.wikipedia.org/wiki/Chip_War)
+- {: #chip-war data-tl="Chip War" data-cover="https://covers.openlibrary.org/b/id/12968901-M.jpg"} [Chip War: The Quest to Dominate the World's Most Critical Technology - by Chris Miller](https://en.wikipedia.org/wiki/Chip_War)
 &ndash; first read in 2024
-- [Four Wise Men - The Lives and Teachings of Confucius, the Buddha, Jesus, and Muhammad - by Mark William Muesse](https://www.google.com/books/edition/Four_Wise_Men/70Q0vgAACAAJ?hl=en)
+- {: #book-four-wise-men data-tl="Four Wise Men" data-cover="https://covers.openlibrary.org/b/id/11526081-M.jpg"} [Four Wise Men - The Lives and Teachings of Confucius, the Buddha, Jesus, and Muhammad - by Mark William Muesse](https://www.google.com/books/edition/Four_Wise_Men/70Q0vgAACAAJ?hl=en)
 &ndash; first read in 2024
-- [Civil Liberties and the Bill of Rights (The Great Courses: Modern History) - by John E. Finn](https://www.thegreatcoursesplus.com/civil-liberties-and-the-bill-of-rights)
+- {: #book-civil-liberties data-tl="Civil Liberties" data-cover="https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/01/da/af/01daafc6-3401-f296-3298-d920ab298e8c/rm_image.jpg/400x400bb.jpg"} [Civil Liberties and the Bill of Rights (The Great Courses: Modern History) - by John E. Finn](https://www.thegreatcoursesplus.com/civil-liberties-and-the-bill-of-rights)
 &ndash; first read in 2024
-- [Quest for Meaning: Values, Ethics, and the Modern Experience (The Great Courses: Modern Philosophy) - by Robert H. Kane](https://www.thegreatcoursesplus.com/quest-for-meaning-values-ethics-and-the-modern-experience)
+- {: #book-quest-for-meaning data-tl="Quest for Meaning" data-cover="https://is1-ssl.mzstatic.com/image/thumb/Music19/v4/57/44/f4/5744f4df-e612-398b-824f-d421e5e2dd88/mzm.dwzbqtxv.jpg/400x400bb.jpg"} [Quest for Meaning: Values, Ethics, and the Modern Experience (The Great Courses: Modern Philosophy) - by Robert H. Kane](https://www.thegreatcoursesplus.com/quest-for-meaning-values-ethics-and-the-modern-experience)
 &ndash; first read in 2025
 
 ## Artists
@@ -234,6 +238,7 @@ which is mentioned in [here](/contributions/my-entrepreneurial-journey/#cognitiv
 
 - [<i class="fa-brands fa-youtube"></i> Michael Jackson Billie Jean Live First Time Moonwalk](https://youtu.be/XS9oPdlax0s?si=iECgyitL_AuBXTok){:target="_blank"}
 
+{% comment %}<!-- four artists (정홍일, 송소희, 이선희, 조용필) hidden on 2026-12-30: remove this line and the endcomment line below to bring them back -->
 ### 정홍일
 
 - [<i class="fa-brands fa-youtube"></i> 정홍일 - 그대는 어디에](https://youtu.be/Ecu4YvsaVWw?si=d73VigQwJ3WmZLKk){:target="_blank"}
@@ -254,3 +259,4 @@ which is mentioned in [here](/contributions/my-entrepreneurial-journey/#cognitiv
 ### 조용필
 
 - [<i class="fa-brands fa-youtube"></i> 조용필 - 돌아와요 부산항에](https://youtu.be/sfOhQkdexro?si=ijcX-29CW7LyP7S9){:target="_blank"}
+{% endcomment %}
