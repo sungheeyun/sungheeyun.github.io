@@ -1,0 +1,77 @@
+<style>
+.yun-home .talk-copy {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:center;
+  margin:0 0 0 auto;padding:7px 11px;min-height:36px;border-radius:8px;cursor:pointer;
+  color:var(--link,var(--accent));background:transparent;
+  font:650 13px/1.45 system-ui,sans-serif;white-space:nowrap;
+  border:1px solid color-mix(in srgb,currentColor 32%,transparent);
+}
+.yun-home .talk-copy:is(:hover,:focus-visible),.yun-home .talk-copy[data-done] {
+  background:color-mix(in srgb,currentColor 11%,transparent);
+}
+.yun-home .talk-copy:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.yun-home .talk-copy svg {width:16px;height:16px;flex:none}
+.yun-home .talk-copy-row {display:flex;justify-content:flex-end;padding:0 20px 14px}
+.yun-home .bge-intro .talk-copy {margin-top:12px}
+.yun-home .bge-slide {scroll-margin-top:5rem}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const series = 'busan-gifted-education-jan-2027';
+  const original = new Set([series, 'mit-gsw-2026-ai-lecture-mar-2026']);
+  const icon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14l4-4M8 11l-3 3a4.25 4.25 0 0 0 6 6l3-3M16 13l3-3a4.25 4.25 0 0 0-6-6l-3 3"/></svg>';
+  function add(card, container, title) {
+    if (!card.id || !container) return;
+    const path = (original.has(card.id) ? '/' : '/talk-preview/') + encodeURIComponent(card.id) + '/';
+    const url = new URL(path, location.origin).href;
+    const button = document.createElement('button');
+    const label = card.id === series ? 'Copy Series Link' : 'Copy Link';
+    button.type = 'button';
+    button.className = 'talk-copy';
+    button.setAttribute('aria-label', label + ' — ' + title.trim());
+    button.title = url;
+    button.innerHTML = icon + '<span aria-live="polite"></span>';
+    const status = button.lastElementChild;
+    status.textContent = label;
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        window.prompt('Copy this talk link', url);
+        return;
+      }
+      clearTimeout(timer);
+      button.dataset.done = 'true';
+      status.textContent = 'Copied!';
+      timer = setTimeout(() => {
+        delete button.dataset.done;
+        status.textContent = label;
+      }, 1800);
+    });
+    container.append(button);
+  }
+  for (const heading of document.querySelectorAll('.t26-title, .j27-title')) {
+    const card = heading.closest('li[id]');
+    if (!card) continue;
+    const foot = card.querySelector('.t26-foot, .j27-foot');
+    if (!foot) continue;
+    let actions = foot.querySelector('.t26-actions, .j27-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = card.classList.contains('j27') ? 'j27-actions' : 't26-actions';
+      foot.append(actions);
+    }
+    add(card, actions, heading.textContent);
+  }
+  const group = document.getElementById(series);
+  if (!group) return;
+  add(group, group.querySelector('.bge-intro'), 'Busan Gifted Education');
+  for (const slide of group.querySelectorAll('.bge-slide')) {
+    const row = document.createElement('div');
+    row.className = 'talk-copy-row';
+    slide.after(row);
+    add(slide, row, slide.querySelector('strong').textContent);
+  }
+});
+</script>
