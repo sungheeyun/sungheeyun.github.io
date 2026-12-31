@@ -46,11 +46,11 @@ updated: {{ page.last_modified_at| date: "%d-%b-%Y" }}
 - [{{ bio_revolution.title }}]({{ bio_revolution.url }}){:target="_blank"}
 - [{{ wb80.title }}]({{ wb80.url }}){:target="_blank"}
 - [{{ philosopher_ceo.title }}]({{ philosopher_ceo.url }}){:target="_blank"}
-- [{{ my_journey.title }}]({{ my_journey.url }}){:target="_blank"}
-- [{{ korean_profs.title }}]({{ korean_profs.url }}){:target="_blank"}
+{% if my_journey %}- [{{ my_journey.title }}]({{ my_journey.url }}){:target="_blank"}
+{% endif %}- [{{ korean_profs.title }}]({{ korean_profs.url }}){:target="_blank"}
 - [{{ boyd.title }}]({{ boyd.url }}){:target="_blank"}
-- [{{ pivoting_50.title }}]({{ pivoting_50.url }}){:target="_blank"}
-
+{% if pivoting_50 %}- [{{ pivoting_50.title }}]({{ pivoting_50.url }}){:target="_blank"}
+{% endif %}
 # Books
 
 - [{{ book_1.title }}]({{ book_1.url }}){:target="_blank"}
