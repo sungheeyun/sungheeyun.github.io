@@ -106,6 +106,19 @@ body {
 .proposition[data-name]::before { content: "Proposition " counter(proposition) ". [" attr(data-name) "] "; color: #52b2bf; }
 .theorem[data-name]::before { content: "Theorem " counter(theorem) ". [" attr(data-name) "] "; color: green; }
 
+/* Names that hold a formula: real text written by the script in _includes/head/custom.html, in the label's colour */
+.env-name { font-weight: bold; }
+.algorithm > .env-name { color: #fa9d00; }
+.axiom > .env-name { color: #990f02; }
+.corollary > .env-name { color: #03ac13; }
+.definition > .env-name { color: blue; }
+.formula > .env-name { color: #2832c2; }
+.law > .env-name { color: #b90e0a; }
+.lemma > .env-name { color: #48a860; }
+.principle > .env-name { color: #d21404; }
+.proposition > .env-name { color: #52b2bf; }
+.theorem > .env-name { color: green; }
+
 @font-face {
     font-family: "PrettyKorean";
     src: url("./resource/fonts/NotoSerifKR-Bold/NotoSerifKR-VariableFont_wght.ttf") format("tff");

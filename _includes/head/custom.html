@@ -36,6 +36,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Use getAttribute to get the data-name attribute
                 dataNames[element.id] = element.getAttribute('data-name') || '';
             }
+            // A name holding a formula ($K$-convex functions) is drawn by styles.css, where MathJax cannot
+            // typeset it: write it as real text instead (.env-name in styles.css)
+            const name = element.getAttribute('data-name') || '';
+            if (name.includes('$')) {
+                const label = document.createElement('span');
+                label.className = 'env-name';
+                label.textContent = `[${name}]`;
+                element.removeAttribute('data-name');
+                element.prepend(label, ' ');
+            }
         });
     });
 

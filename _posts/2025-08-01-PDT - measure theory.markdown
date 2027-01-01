@@ -2063,7 +2063,7 @@ $$
 
 $$
 
-\mu^\ast A = \mu^\ast (E\cup A) + \mu^\ast (\compl{E}\cup {A})
+\mu^\ast A = \mu^\ast (E\cap A) + \mu^\ast (\compl{E}\cap {A})
 
 $$
 

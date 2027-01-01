@@ -40,10 +40,10 @@ th { background-color: #2d323c; }
 tr:nth-child(even) { background-color: $dk-box-alt; }
 
 /* theorem labels whose light-page colours are too dark on a dark page */
-.axiom::before, .axiom[data-name]::before { color: #ff7a6e; }
-.formula::before, .formula[data-name]::before { color: #8f97ff; }
-.law::before, .law[data-name]::before { color: #ff6b66; }
-.principle::before, .principle[data-name]::before { color: #ff6b5e; }
+.axiom::before, .axiom[data-name]::before, .axiom > .env-name { color: #ff7a6e; }
+.formula::before, .formula[data-name]::before, .formula > .env-name { color: #8f97ff; }
+.law::before, .law[data-name]::before, .law > .env-name { color: #ff6b66; }
+.principle::before, .principle[data-name]::before, .principle > .env-name { color: #ff6b5e; }
 .proof::before { color: #ff6b77; }
 
 /* animated graphs (math genealogy): labels drawn with fill="black" */
@@ -59,9 +59,9 @@ font[color="#0000ff"] { color: #7aa7ff; }
 font[color="black"] { color: $dk-text; }
 
 /* emphasis classes of /resource/styles.css that are too dark on a dark page */
-.emph { color: #7aa7ff; }
-.definition::before, .definition[data-name]::before { color: #7aa7ff; }
-.theorem::before, .theorem[data-name]::before { color: #4cc26a; }
+.emph, .define { color: #7aa7ff; }
+.definition::before, .definition[data-name]::before, .definition > .env-name { color: #7aa7ff; }
+.theorem::before, .theorem[data-name]::before, .theorem > .env-name { color: #4cc26a; }
 
 [style*="background-color: #ecf0f1"],
 [style*="background-color:#ecf0f1"],
