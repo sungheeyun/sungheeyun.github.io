@@ -102,7 +102,7 @@ The central limit theorem stands as one of the most remarkable theorems in all o
 
 # Measure-theoretic Treatment of Statistics Codex {#statistics-codex}
 
-- [Searching for Universal Truths - Measure-theoretic Treatment of Statistics](/resource/fun math/fun_math_measprob.pdf)
+- [Searching for Universal Truths - Measure-theoretic Treatment of Statistics](https://sungheeyun-seminars-01.github.io/resource/fun math/fun_math_measprob.pdf)
 
 # The Revelation - Statistics Has Mathematical Soul
 
