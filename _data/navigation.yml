@@ -7,6 +7,8 @@ main:
     url: /resonate
   - title: "Triptych"
     url: /triptych
+  - title: "Math"
+    url: /math
   - title: "AI Insights"
     url: /articles
   - title: "Posts"
@@ -17,8 +19,6 @@ main:
     url: /tags
   - title: "Books"
     url: /books
-  - title: "Math"
-    url: /math
   - title: "Phenomenology"
     url: /lectures
 #  - title: "AI Papers"

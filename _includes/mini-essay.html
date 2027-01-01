@@ -6,7 +6,7 @@ Use: {% include mini-essay.html %} on a line of its own, right after the "posted
 {::nomarkdown}
 <style>
 {% include mini-style.html %}
-.mini-essay {max-width:35rem;margin:1.4em auto 1.6em}
+.mini-essay {margin:1.4em 0 1.6em}
 .mini-essay .tri-mini {margin:0;border-radius:10px;overflow:hidden}
 .mini-essay.knowing {--g1:#5d2a92;--g2:#ac2e78;--hi:#f4b3e6}
 .mini-essay.valuing {--g1:#a92f1f;--g2:#b3590a;--hi:#ffcb8a}
@@ -21,7 +21,7 @@ Use: {% include mini-essay.html %} on a line of its own, right after the "posted
 {::nomarkdown}
 <div id="essay-top">
 <div class="img-container">
-<img style="max-width: 100%;" alt="{{ e.scene_alt }}" src="{{ e.scene | replace: '/w780/', '/w1280/' }}">
+<img style="width: 100%; max-width: 100%; height: auto; max-height: none;" alt="{{ e.scene_alt }}" src="{{ e.scene | replace: '/w780/', '/w1280/' }}">
 <p style="text-align: center; font-size: 0.85em; margin-top: 0.5em;">{{ e.scene_note }}</p>
 </div>
 </div>
