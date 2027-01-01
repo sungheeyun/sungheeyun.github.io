@@ -152,11 +152,16 @@ document.addEventListener('DOMContentLoaded', autoPlayVideo);
 
 {% if page.usemathjax %}
 <script>
+const linkNamesWritten = new Promise(done => document.addEventListener('DOMContentLoaded', done));
 window.MathJax = {
   tex: {
     tags: 'ams',
     inlineMath: [['$', '$'], ['\\(', '\\)']],
     displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  startup: {
+    // wait until the script above has written the names of the theorem links, which can hold formulas
+    pageReady: () => linkNamesWritten.then(() => MathJax.startup.defaultPageReady())
   }
 };
 </script>
