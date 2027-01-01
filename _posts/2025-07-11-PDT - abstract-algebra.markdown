@@ -120,7 +120,7 @@ Abstract algebra allows us to understand the <span class="emph">why</span> behin
 
 ## It solves *practical* problems
 
-Perhaps most remarkably, abstract algebra provides definitive answers to questions that have puzzled mathematicians for centuries. For instance, it finally explains why we cannot solve general polynomial equations of degree 5 or higher using radicals&mdah;not because we haven't been clever enough, but because the fundamental structure of the problem makes it impossible.
+Perhaps most remarkably, abstract algebra provides definitive answers to questions that have puzzled mathematicians for centuries. For instance, it finally explains why we cannot solve general polynomial equations of degree 5 or higher using radicals&mdash;not because we haven't been clever enough, but because the fundamental structure of the problem makes it impossible.
 
 # A Personal Awakening - When Abstraction First Captivated Me
 

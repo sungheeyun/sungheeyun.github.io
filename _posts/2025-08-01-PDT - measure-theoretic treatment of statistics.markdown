@@ -1,7 +1,7 @@
 ---
 title: Measure-theoretic Treatment of Statistics
 date: Fri Aug  1 06:00:00 PDT 2025
-last_modified_at: Tue Aug  5 01:35:47 PDT 2025
+last_modified_at: Thu Dec 31 22:34:40 PST 2026
 permalink: /math/rig/measure-theoretic-treatment-of-statistics
 categories:
 - blog
@@ -193,6 +193,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 # Introduction
@@ -612,8 +615,8 @@ $$
 
 said to be <span class="define">measurable with respect to $\algF/\algF'$</span>
 
-(thus, measurable functions defined on page~<a href="#page:Lebesgue-measurable-functions">here</a>
-and page~<a href="#page:Measurable---functions">here</a>
+(thus, measurable functions defined on page&nbsp;<a href="/math/rig/measure-theory#page:Lebesgue-measurable-functions">here</a>
+and page&nbsp;<a href="/math/rig/abstract-measure-theory#page:Measurable---functions">here</a>
 can be said to be measurable with respect to $\collk{B}/\algR$)
 
 </li>
@@ -654,7 +657,7 @@ every component, $f_i:\Omega\to\reals$, is measurable with respect to $\algF/\al
 satisfying following properties,
 called <span class="define">probability measure</span>
 
-(refer to page~<a href="#page:measure!measurable---spaces">here</a> for resumblance with measurable spaces)
+(refer to page&nbsp;<a href="/math/rig/abstract-measure-theory#page:measure!measurable---spaces">here</a> for resumblance with measurable spaces)
 	<ul>
 	<li>
 		$(\forall A\in\algk{F})(0\leq P(A)\leq 1)$
@@ -862,8 +865,8 @@ said to be <span class="define">independent</span>
 </li>
 <li>
 	<span class="fact-font">
-for independent indexed collection, \seq{\subsetset{A}_\lambda}, with every $\subsetset{A}_\lambda$ being $\pi$-sytem,
-\seq{\sigma(\subsetset{A}_\lambda)} are independent
+for independent indexed collection, $\seq{\subsetset{A}_\lambda}$, with every $\subsetset{A}_\lambda$ being $\pi$-sytem,
+$\seq{\sigma(\subsetset{A}_\lambda)}$ are independent
 </span>
 <div id="page:pi-system-induces-independent-sigma-algebras"></div>
 
@@ -933,7 +936,7 @@ $$
 
 $$
 
-called <span class="define">tail $\sigma$-algebra associated with \seq{A_n}</span>;
+called <span class="define">tail $\sigma$-algebra associated with $\seq{A_n}$</span>;
 its lements are called <span class="define">tail events</span>
 
 
@@ -1123,7 +1126,7 @@ $$
 </li>
 <li>
 	
-(use conventions in page~<a href="#page:Some---conventions">here</a> for extended real values)
+(use conventions in page&nbsp;<a href="#page:Some---conventions">here</a> for extended real values)
 
 </li>
 <li>
@@ -1408,7 +1411,7 @@ $$
 </li>
 <li>
 	
-(refer to statement on page~<a href="#page:probability-measures-agreeing-on-P-agree-on-sigma-P">here</a>)
+(refer to statement on page&nbsp;<a href="#page:probability-measures-agreeing-on-P-agree-on-sigma-P">here</a>)
 	<ul>
 	<li>
 		note, though, $F$ does not need to differentiate to $f$ everywhere;
@@ -1564,7 +1567,7 @@ said to be <span class="define">independent</span>
 </li>
 <li>
 	
-(refer to page~<a href="#probability---spaces!independence!of---collection---of---classes---of---events">here</a> for
+(refer to page&nbsp;<a href="#probability---spaces!independence!of---collection---of---classes---of---events">here</a> for
 independence of collections of subsets)
 	<ul>
 	<li>
@@ -2325,13 +2328,13 @@ $$
 \begin{eqnarray*}
 
 &&
-X_n \to X \mbox{ a.s., \ie, } X_n \mbox{ converge to } X \mbox{ with probability $1$}
+X_n \to X \mbox{ a.s., i.e., } X_n \mbox{ converge to } X \mbox{ with probability $1$}
 \\
 &\Rightarrow&
 X_n \mbox{ converge to } X \mbox{ in probability}
 \\
 &\Rightarrow&
-X_n \Rightarrow X \mbox{, \ie, } X_n \mbox{ converge to } X \mbox{ in distribution},
+X_n \Rightarrow X \mbox{, i.e., } X_n \mbox{ converge to } X \mbox{ in distribution},
 
 \end{eqnarray*}
 $$
@@ -2393,7 +2396,7 @@ $$
 
 $$
 
-X_n\Rightarrow X, \mbox{\ie, $X_n$ converge in distribution}
+X_n\Rightarrow X, \mbox{i.e., $X_n$ converge in distribution}
 
 $$
 
@@ -2401,7 +2404,7 @@ if and only if
 
 $$
 
-F_n\Rightarrow F, \mbox{\ie, $F_n$ converge weakly}
+F_n\Rightarrow F, \mbox{i.e., $F_n$ converge weakly}
 
 $$
 

@@ -1,7 +1,7 @@
 ---
 title: Abstract Algebra
 date: Fri Aug  1 02:00:00 PDT 2025
-last_modified_at: Tue Aug  5 01:35:45 PDT 2025
+last_modified_at: Thu Dec 31 22:34:36 PST 2026
 permalink: /math/rig/abstract-algebra
 categories:
 - blog
@@ -192,6 +192,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 # Introduction
@@ -661,8 +664,8 @@ before extracting and presenting the idea on its own right
 </li>
 <li>
 	<i>e.g.</i>,
-Galois used &ldquo;quotient group'' only implicitly in his 1830's investigation,
-and it had to wait until 1889 to be explicitly presented as &ldquo;abstract quotient group''
+Galois used &ldquo;quotient group&rdquo; only implicitly in his 1830's investigation,
+and it had to wait until 1889 to be explicitly presented as &ldquo;abstract quotient group&rdquo;
 by Ho&#776;lder
 
 </li>
@@ -2808,7 +2811,7 @@ respectively
 	</li>
 	<li>
 		for set $S$, $\Map(S,\reals)$
-(page~<a href="#page:Notations">here</a>)
+(page&nbsp;<a href="#page:Notations">here</a>)
 is a commutative ring
 
 	</li>
@@ -3302,7 +3305,7 @@ is ideal of $A$
 
 </li>
 <li>
-	simply say &ldquo;homeomorphism'' if reference to ring is clear
+	simply say &ldquo;homeomorphism&rdquo; if reference to ring is clear
 
 </li>
 </ul>
@@ -3340,9 +3343,9 @@ which satisfy all requirements for ring,
 called <span class="define">factor ring</span> or <span class="define">residue class ring</span>,
 denoted by <span class="notation">$A/\ideal{a}$</span>;
 cosets in $A/\ideal{a}$,
-called <span class="define">residue classes modulo \ideal{a}</span>,
+called <span class="define">residue classes modulo $\ideal{a}$</span>,
 and each coset $x+\ideal{a}$
-called <span class="define">residue class of $x$ modulo \ideal{a}</span>
+called <span class="define">residue class of $x$ modulo $\ideal{a}$</span>
 
 </div>
 <ul>
@@ -3612,7 +3615,7 @@ $A$,
 said to have <span class="define">characteristic $p$</span>,
 in which case,
 $A$ contains (isomorphic image of) $\integers/p\integers$ as subring,
-abbreviated by <span class="define">\primefield{p}</span>
+abbreviated by <span class="define">$\primefield{p}$</span>
 
 </div>
 
@@ -3679,7 +3682,7 @@ or $\primefield{p}$ if $K$ has characteristic $p$
 <li>
 	every ideal of $\integers$ is principal,
 <i>i.e.</i>, either $\{0\}$ or $n\integers$ for some $n\in\naturals$
-(refer to page~<a href="#page:nonzero---ideals---of---integers---are---principal">here</a>)
+(refer to page&nbsp;<a href="#page:nonzero---ideals---of---integers---are---principal">here</a>)
 
 </li>
 <li>
@@ -3726,7 +3729,7 @@ is <i>field</i> and denoted by <span class="notation">$\primefield{p}$</span>
 
 
 for $n>1$,
-order of <a href="#definition:divison---rings">divison ring</a> of $\integers/n\integers$,
+order of <a href="#definition:division---ring">division ring</a> of $\integers/n\integers$,
 called <span class="define">Euler phi-function</span>,
 denoted by <span class="notation">$\varphi(n)$</span>;
 if prime factorization of $n$ is
@@ -4253,7 +4256,7 @@ for prime ideal $\ideal{p}$ of ring $A$
 and
 surjective canonical map $\varphi: A \to A/\ideal{p}$,
 reduction map $\varphi f$ for $f\in A[X]$,
-sometimes called <span class="define">reduction of $f$ modulo \ideal{p}</span>
+sometimes called <span class="define">reduction of $f$ modulo $\ideal{p}$</span>
 
 </div>
 
@@ -5051,7 +5054,7 @@ are finite
 
 for field $k$, its extension field $E$, and $\alpha_1,\ldots, \alpha_n \in E$,
 smallest subfield containing $k$ and $\alpha_1$, &hellip;, $\alpha_n$,
-said to be <span class="define">finitely generated over $k$ by $\alpha_1$, \ldots, $\alpha_n$</span>,
+said to be <span class="define">finitely generated over $k$ by $\alpha_1$, $\ldots$, $\alpha_n$</span>,
 denoted by <span class="notation">$k(\alpha_1,\ldots, \alpha_n)$</span>
 
 </div>
@@ -5710,7 +5713,7 @@ is algebraic closure of $\rationals$, <i>i.e.</i>, $\algclosure{\rationals}$
 
 	</li>
 	<li>
-		<i>\algclosure{\rationals}\ is countable</i>
+		<i>$\algclosure{\rationals}$ is countable</i>
 
 	</li>
 	</ul>
@@ -6116,7 +6119,7 @@ separable extensions form distinguished class of extensions
 for field, $k$,
 compositum of all separable extensions of $k$ in given algebraic closure $\algclosure{k}$,
 called <span class="define">separable closure of $k$</span>,
-denoted by <span class="notation">$k^\mathrm{s}$ or \sepclosure{k}</span>
+denoted by <span class="notation">$k^\mathrm{s}$ or $\sepclosure{k}$</span>
 
 </div>
 <div class="definition" id="definition:conjugates---of---fields" data-name="conjugates of fields">
@@ -6124,7 +6127,7 @@ denoted by <span class="notation">$k^\mathrm{s}$ or \sepclosure{k}</span>
 for algebraic field extension, $E/k$,
 and embedding of $E$, $\sigma$, in $\algclosure{k}$ over $k$,
 $E^\sigma$,
-called <span class="define">conjugate of $E$ in \algclosure{k}</span>
+called <span class="define">conjugate of $E$ in $\algclosure{k}$</span>
 
 </div>
 <ul>
@@ -6143,7 +6146,7 @@ distinct embeddings, $\sigma_1$, &hellip;, $\sigma_r$ of $k(\alpha)$ into $\algc
 $\alpha^{\sigma_1}$,
 &hellip;,
 $\alpha^{\sigma_r}$,
-called <span class="define">conjugates of $\alpha$ in \algclosure{k}</span>
+called <span class="define">conjugates of $\alpha$ in $\algclosure{k}$</span>
 
 </div>
 <ul>
@@ -6212,9 +6215,9 @@ such that $F=\finitefield{p}{n}$
 </div>
 <div class="corollary" id="corollary:finite---field---extensions" data-name="finite field extensions">
 	
-for finite field, , and integer, $m\geq1$,
+for finite field, $\finitefield{p}{n}$, and integer, $m\geq1$,
 exists one and only one extension of degree, $m$,
-which is 
+which is $\finitefield{p}{mn}$
 
 </div>
 <div class="theorem" id="theorem:multiplicative---group---of---finite---field" data-name="multiplicative group of finite field">
@@ -6241,36 +6244,36 @@ called <span class="define">Frobenius mapping</span>
 </div>
 <ul>
 <li>
-	 is (ring) homeomorphism
-with $\Ker \frobmap{p}{n} = \{0\}$ since  is field,
+	$\frobmap{p}{n}$ is (ring) homeomorphism
+with $\Ker \frobmap{p}{n} = \{0\}$ since $\finitefield{p}{n}$ is field,
 thus is injective (<a href="#proposition:injectivity---of---field---homeomorphism"></a>),
-and surjective because  is finite,
+and surjective because $\finitefield{p}{n}$ is finite,
 
 </li>
 <li>
-	thus,  is <i>isomorphism
-leaving \primefield{p}\ fixed</i>
+	thus, $\frobmap{p}{n}$ is <i>isomorphism
+leaving $\primefield{p}$ fixed</i>
 
 </li>
 </ul>
 <div class="theorem" id="theorem:group---of---automorphisms---of---finite---fields" data-name="group of automorphisms of finite fields">
 	
-group of automorphisms of 
+group of automorphisms of $\finitefield{p}{n}$
 is cyclic of degree $n$,
-generated by 
+generated by $\frobmap{p}{n}$
 
 </div>
 <div class="theorem" id="theorem:group---of---automorphisms---of---finite---fields---over---another---finite---field" data-name="group of automorphisms of finite fields over another finite field">
 	
 for prime number, $p$, and integers, $m,n\geq1$,
 in any $\algclosure{\primefield{p}}$,
- is contained in 
+$\finitefield{p}{n}$ is contained in $\finitefield{p}{m}$
 if and only if
 $n$ divides $m$,
 <i>i.e.</i>, exists $d\in\integers$ such that $m=dn$,
 in which case,
- is <i>normal and separable</i> over 
-group of automorphisms of  over 
+$\finitefield{p}{m}$ is <i>normal and separable</i> over $\finitefield{p}{n}$
+group of automorphisms of $\finitefield{p}{m}$ over $\finitefield{p}{n}$
 is cyclic of order, $d$,
 generated by $\frobmap{p}{m}^n$
 
@@ -6590,7 +6593,7 @@ two intermediate fields, $F_1$ and $F_2$,
 $$
 
 F_1\subset F_2
-\mbox{ \iaoi\ }
+\mbox{ if and only if }
 G(K/F_2)\subset G(K/F_1)
 
 $$

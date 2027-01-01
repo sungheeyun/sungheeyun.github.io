@@ -352,7 +352,7 @@ $$
 hence the maximum value of  $$c_1 x_1 + c_2 x_2 + \cdots + c_nx_n$$ is,
 and has just been proved to be,
 $$\sqrt{c_1^2/d_1 + c_2^2/d_2 + \cdots + c_n^2/d_n}$$.
-By assigning proper values to $$n$$, $$a_i$$, and $d_i$$,
+By assigning proper values to $$n$$, $$a_i$$, and $$d_i$$,
 this readily solves all the above problems at once!<sup><a href="#footnote2" id="ref2">2</a></sup>
 
 # Another Tale of Two Paths - The AM-GM Journey

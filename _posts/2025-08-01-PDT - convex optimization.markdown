@@ -1,7 +1,7 @@
 ---
 title: Convex Optimization
 date: Fri Aug  1 07:00:00 PDT 2025
-last_modified_at: Wed Feb 25 02:01:28 PST 2026
+last_modified_at: Thu Dec 31 22:34:37 PST 2026
 permalink: /math/rig/convex-optimization
 categories:
 - blog
@@ -214,6 +214,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 # Introduction
@@ -1625,7 +1628,7 @@ called <span class="define">extended real-value extension of $f$</span>
 <ul>
 <li>
 	using extended real-value extensions of convex functions,
-can drop &ldquo;$\dom f$'' in equations,
+can drop &ldquo;$\dom f$&rdquo; in equations,
 <i>e.g.</i>,
 	<ul>
 	<li>
@@ -2572,7 +2575,7 @@ $$
 </li>
 </ul>
 
-<h3>Convex functions \wrt\ generalized inequalities</h3>
+<h3>Convex functions with respect to generalized inequalities</h3>
 
 <div class="definition" id="definition:$K$-convex---functions" data-name="$K$-convex functions">
 	
@@ -2713,7 +2716,7 @@ where $x$ is <span class="define">optimization variable</span>
 	<li>
 		$\fobj$, $\fie$, and $\feq$ are
 <span class="define">objective function</span>,
-<span class="define">inequality \& equality contraint function</span>
+<span class="define">inequality &amp; equality contraint function</span>
 
 	</li>
 	<li>
@@ -4137,7 +4140,13 @@ said to be <span class="define">dual feasible</span>
 
 $$
 
-\lssollineqs{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^Tx
+	\\
+	\mbox{subject to} &
+		Ax=b
+\end{array}
 
 $$
 
@@ -4152,7 +4161,7 @@ $$
 
 $$
 
-\lssollineqs{dual fcn}
+g(\nu) = -\frac{1}{4} \nu^TAA^T\nu - b^T\nu
 
 $$
 
@@ -4400,7 +4409,15 @@ is $\set{\nu}{\|A^T\nu\|_\ast \leq1}$
 
 $$
 
-\entmax{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		\sum_{i=1}^n x_i\log x_i
+	\\
+	\mbox{subject to} &
+		Ax \preceq b
+	\\ &
+		\ones^T x = 1
+\end{array}
 
 $$
 
@@ -4416,7 +4433,7 @@ where domain of objective function is $\pprealk{n}$
 
 $$
 
-g(\lambda,\nu) = \entmax{dual fcn}
+g(\lambda,\nu) = -b^T\lambda -\nu - \exp(-\nu-1)\sum_{i=1}^n \exp(a_i^T\lambda)
 
 $$
 
@@ -4432,7 +4449,15 @@ where $a_i$ is $i$-th column vector of $A$
 
 $$
 
-\minvolcovering{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		- \log \det X
+	\\
+	\mbox{subject to} &
+		a_i^T X a_i \leq 1
+		\quad
+		i=1,\ldots,m
+\end{array}
 
 $$
 
@@ -4449,7 +4474,12 @@ where domain of objective function is $\posdefset{n}$
 $$
 
 g(\lambda)
-= \minvolcovering{dual fcn}
+= \left\{\begin{array}{ll}
+	\log \det (\sum_{i=1}^m \lambda_i a_ia_i^T) - \ones^T\lambda + n
+		& \sum_{i=1}^m \lambda_i a_ia_i^T \succ 0
+	\\
+	-\infty & \mbox{otherwise}
+\end{array}\right.
 
 $$
 
@@ -4525,7 +4555,7 @@ associated with problem in <a href="#definition:optimization---problems"></a>
 
 	</li>
 	<li>
-		<span class="define">dual feasibility</span> defined in page~<a href="#page:dual---feasible">here</a>,
+		<span class="define">dual feasibility</span> defined in page&nbsp;<a href="#page:dual---feasible">here</a>,
 <i>i.e.</i>, $(\lambda,\nu)$ satisfying
 $
 \lambda \succeq 0 \quad g(\lambda,\nu) > -\infty
@@ -4629,12 +4659,12 @@ g(\lambda,\nu) = \left\{\begin{array}{ll}
 
 $$
 
-(refer to page~<a href="#page:dual---function---of---standard---form---LP">here</a>
+(refer to page&nbsp;<a href="#page:dual---function---of---standard---form---LP">here</a>
 for Lagrange dual function)
 		<ul>
 		<li>
 			can make dual feasibility explicit by adding it to constraints
-as mentioned on page~<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
+as mentioned on page&nbsp;<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
 
 $$
 
@@ -4763,7 +4793,7 @@ $$
 		<ul>
 		<li>
 			can make dual feasibility explicit by adding it to constraints
-as mentioned on page~<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
+as mentioned on page&nbsp;<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
 
 $$
 
@@ -4933,7 +4963,13 @@ $$
 
 $$
 
-\noncvxquadprob{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^TAx + 2b^T x
+	\\
+	\mbox{subject to} &
+		x^T x \leq 1
+\end{array}
 
 $$
 
@@ -4959,7 +4995,12 @@ $$
 
 g(\lambda)
 =
-\noncvxquadprob{dual fcn}
+\left\{\begin{array}{ll}
+	-b^T(A+\lambda I)^\dagger b - \lambda
+		& A+ \lambda I \succeq 0, \; b\in\range(A+\lambda I)
+	\\
+	-\infty & \mbox{otherwise}
+\end{array}\right.
 
 $$
 
@@ -4972,7 +5013,13 @@ where $(A+\lambda I)^\dagger$ is pseudo-inverse of $A+\lambda I$
 
 $$
 
-\noncvxquadprob{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T(A+\lambda I)^\dagger b - \lambda
+	\\
+	\mbox{subject to} &
+		A+ \lambda I \succeq 0, \; b\in\range(A+\lambda I)
+\end{array}
 
 $$
 
@@ -5103,7 +5150,7 @@ called <span class="define">optimal duality gap</span>
 	<li>
 		for example,
 dual problem
-of max-cut problem (on page~<a href="#page:max-cut---problem">here</a>),
+of max-cut problem (on page&nbsp;<a href="#page:max-cut---problem">here</a>),
 which is NP-hard,
 is
 
@@ -5236,7 +5283,13 @@ $$
 
 $$
 
-\lssollineqs{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^Tx
+	\\
+	\mbox{subject to} &
+		Ax=b
+\end{array}
 
 $$
 
@@ -5247,17 +5300,20 @@ $$
 
 $$
 
-\lssollineqs{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		g(\nu) = -\frac{1}{4} \nu^TAA^T\nu - b^T\nu
+\end{array}
 
 $$
 
-(refer to page~<a href="#page:dual---function---of---LS---solution---of---lines---equations">here</a> for Lagrange dual function)
+(refer to page&nbsp;<a href="#page:dual---function---of---LS---solution---of---lines---equations">here</a> for Lagrange dual function)
 
 </li>
 <li>
-	&ldquo;dual is always feasible''
+	&ldquo;dual is always feasible&rdquo;
 and
-&ldquo;primal is feasible $\Rightarrow$ Slater's condition holds'',
+&ldquo;primal is feasible $\Rightarrow$ Slater's condition holds&rdquo;,
 thus
 Slater's theorem (<a href="#theorem:Slater's---theorem"></a>)
 implies,
@@ -5335,7 +5391,15 @@ either $(d^\ast=p^\ast= \infty)$ or $(d^\ast=p^\ast\in\reals)$
 
 $$
 
-\entmax{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		\sum_{i=1}^n x_i\log x_i
+	\\
+	\mbox{subject to} &
+		Ax \preceq b
+	\\ &
+		\ones^T x = 1
+\end{array}
 
 $$
 
@@ -5343,11 +5407,17 @@ $$
 </li>
 <li>
 	dual problem
-(refer to page~<a href="#page:dual---function---of---entropy---maximization">here</a> for Lagrange dual function)
+(refer to page&nbsp;<a href="#page:dual---function---of---entropy---maximization">here</a> for Lagrange dual function)
 
 $$
 
-\entmax{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T\lambda -\nu - \exp(-\nu-1)\sum_{i=1}^n \exp(a_i^T\lambda)
+	\\
+	\mbox{subject to} &
+		\lambda \succeq 0
+\end{array}
 
 $$
 
@@ -5368,7 +5438,13 @@ can simplify dual problem by maximizing dual objective function over $\nu$
 
 $$
 
-\entmax{simplied dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T\lambda -\log\left( \sum_{i=1}^n \exp(a_i^T\lambda)\right)
+	\\
+	\mbox{subject to} &
+		\lambda \succeq 0
+\end{array}
 
 $$
 
@@ -5388,7 +5464,15 @@ with nonnegativity contraint
 
 $$
 
-\minvolcovering{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		- \log \det X
+	\\
+	\mbox{subject to} &
+		a_i^T X a_i \leq 1
+		\quad
+		i=1,\ldots,m
+\end{array}
 
 $$
 
@@ -5400,11 +5484,22 @@ where $\optdomain=\posdefset{n}$
 
 $$
 
-\minvolcovering{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		\left\{\begin{array}{ll}
+	\log \det (\sum_{i=1}^m \lambda_i a_ia_i^T) - \ones^T\lambda + n
+		& \sum_{i=1}^m \lambda_i a_ia_i^T \succ 0
+	\\
+	-\infty & \mbox{otherwise}
+\end{array}\right.
+	\\
+	\mbox{subject to} &
+		\lambda \succeq 0
+\end{array}
 
 $$
 
-(refer to page~<a href="#page:dual---function---of---minimum---volume---covering---ellipsoid">here</a> for Lagrange dual function)
+(refer to page&nbsp;<a href="#page:dual---function---of---minimum---volume---covering---ellipsoid">here</a> for Lagrange dual function)
 
 </li>
 <li>
@@ -5435,7 +5530,13 @@ in which
 
 $$
 
-\noncvxquadprob{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^TAx + 2b^T x
+	\\
+	\mbox{subject to} &
+		x^T x \leq 1
+\end{array}
 
 $$
 
@@ -5443,11 +5544,17 @@ where $A\in\symset{n}$, $A\not\in\possemidefset{n}$, and $b\in\reals^n$
 
 </li>
 <li>
-	Lagrange dual problem (page~<a href="#page:dual---problem---of---trust---region---nonconvex---quadratic---problems">here</a>)
+	Lagrange dual problem (page&nbsp;<a href="#page:dual---problem---of---trust---region---nonconvex---quadratic---problems">here</a>)
 
 $$
 
-\noncvxquadprob{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T(A+\lambda I)^\dagger b - \lambda
+	\\
+	\mbox{subject to} &
+		A+ \lambda I \succeq 0, \; b\in\range(A+\lambda I)
+\end{array}
 
 $$
 
@@ -5689,12 +5796,12 @@ which is equivalent to second problem in matrix game
 
 </li>
 <li>
-	weak duality confirms &ldquo;player who knows other player's strategy has advantage or on par''
+	weak duality confirms &ldquo;player who knows other player's strategy has advantage or on par&rdquo;
 
 </li>
 <li>
 	moreoever,
-primal problem satisfies Slater's condition, hence <i>strong duality {always} holds</i>,
+primal problem satisfies Slater's condition, hence <i>strong duality always holds</i>,
 and dual is feasible,
 hence $d^\ast=p^\ast\in\reals$,
 <i>i.e.</i>, regardless of who knows other player's strategy,
@@ -5876,7 +5983,7 @@ shows epigraph interpretation
 <li>
 	now we show proof of strong duality
 - this is one of rare cases where proof is shown in main slides
-instead of &ldquo;selected proofs'' section like Galois theory
+instead of &ldquo;selected proofs&rdquo; section like Galois theory
 since - (I hope) it will give you some good intuition about
 why strong duality holds for (most) convex optimization problems
 
@@ -6303,7 +6410,7 @@ $$
 
 <i>i.e.</i>, whowever chooses later has advantage,
 which is similar or rather same as
-matrix games using mixed strategies on page~<a href="#page:Matrix---games---using---mixed---strategies">here</a>
+matrix games using mixed strategies on page&nbsp;<a href="#page:Matrix---games---using---mixed---strategies">here</a>
 
 </li>
 <li>
@@ -6321,7 +6428,7 @@ $x^\ast$ is optimal choice for player $B$
 
 <ul>
 <li>
-	assume payment function in zero-sum game on page~<a href="#page:Game---interpretation">here</a>
+	assume payment function in zero-sum game on page&nbsp;<a href="#page:Game---interpretation">here</a>
 is Lagrangian of optimization problem
 in <a href="#definition:optimization---problems"></a>
 
@@ -6655,11 +6762,11 @@ where $(\lambda^\ast, \nu^\ast)$ is dual optimum
 ($\optdomain = \pprealk{n}$)
 	<ul>
 	<li>
-		primal problem - 
+		primal problem - $\mbox{min.}\;\;\fobj(x) = \sum_{i=1}^n x_i \log x_i\quad\mbox{s.t.}\;Ax \preceq b,\; \sum x = 1$
 
 	</li>
 	<li>
-		dual problem - 
+		dual problem - $\mbox{max.}\;\;-b^T\lambda - \nu - \exp(-\nu-1) \sum \exp(A^T\lambda)\quad\mbox{s.t.}\;\lambda \succeq 0$
 
 	</li>
 	<li>
@@ -7535,7 +7642,7 @@ $p^\ast,\; d^\ast \in \{0,\infty\}$
 
 </li>
 <li>
-	now assume <i>first system of \theoremname~\ref{theorem:weak alternatives of two systems}\
+	now assume <i>first system of Theorem <a href="#theorem:weak---alternatives---of---two---systems">here</a>
 is feasible,</i> then $p^\ast = 0$, hence
 weak duality applies $d^\ast=0$,
 thus there exist no $\lambda$ and $\nu$ such that $\lambda\succeq 0$
@@ -8433,7 +8540,7 @@ $p^\ast(0,0)=p^\ast$
 
 </li>
 <li>
-	as for normal optimization problem case (page~<a href="#page:Perturbed---optimization---problems">here</a>),
+	as for normal optimization problem case (page&nbsp;<a href="#page:Perturbed---optimization---problems">here</a>),
 if and dual optimum $(\lambda^\ast,\nu^\ast)$,
 if strong duality holds,
 
@@ -8462,7 +8569,7 @@ $$
 <ul>
 <li>
 	assume inequality form SDP and its dual problem
-on page~<a href="#page:(inequality---form)---SDP">here</a> and page~<a href="#page:dual---of---SDP">here</a>
+on page&nbsp;<a href="#page:(inequality---form)---SDP">here</a> and page&nbsp;<a href="#page:dual---of---SDP">here</a>
 
 </li>
 <li>
@@ -9153,7 +9260,7 @@ for descent iterating method with search directions,
 determine $\slen$ by
 <ul>
 <li>
-	<strong>Require:</strong>	$\fobj$, \sdirk{k}, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
+	<strong>Require:</strong>	$\fobj$, $\sdirk{k}$, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
 </li>
 
 <li>
@@ -9326,7 +9433,7 @@ $$
 damped descent method using Newton step
 <ul>
 <li>
-	<strong>Require:</strong>	\fobj, initial point $x\in \dom \fobj$, tolerance $\epsilon>0$ <strong></strong>
+	<strong>Require:</strong>	$\fobj$, initial point $x\in \dom \fobj$, tolerance $\epsilon>0$ <strong></strong>
 </li>
 
 <li>
@@ -9955,7 +10062,7 @@ if $\lambda(x) \leq 0.68$
 <ul>
 <li>
 	recall $\lambda(x)^2$ provides <i>approximate</i> optimality certificate,
-(page~<a href="#page:Newton---decrement---in---quadratic---approximation">here</a>)
+(page&nbsp;<a href="#page:Newton---decrement---in---quadratic---approximation">here</a>)
 <i>i.e.</i>,
 assuming $\fobj$ is well approximated by quadratic function around $x$
 
@@ -10122,10 +10229,10 @@ $$
 \begin{eqnarray*}
 
 Ax^\ast = b
-&&\mbox{\define{primal feasibility equations}}
+&&\mbox{primal feasibility equations}
 \\
 \nabla \fobj(x^\ast) + A^T\nu^\ast = 0
-&&\mbox{\define{dual feasibility equations}}
+&&\mbox{dual feasibility equations}
 
 \end{eqnarray*}
 $$
@@ -10153,7 +10260,7 @@ solving KKT equations
 	</li>
 	<li>
 		solving dual problem using unconstrained minimization methods
-and retrieve primal solution (refer to page~<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
+and retrieve primal solution (refer to page&nbsp;<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
 
 	</li>
 	</ul>
@@ -10355,7 +10462,7 @@ can solve dual problem using unconstrained minimization methods
 
 </li>
 <li>
-	primal optimum can be retrieved using method on page~<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
+	primal optimum can be retrieved using method on page&nbsp;<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
 
 </li>
 </ul>
@@ -10556,7 +10663,7 @@ $$
 	<strong>loop</strong>
 </li>
 <li>
-	<strong></strong>	computer Newton step and descrement $\ntsdir(x)$ \& $\lambda(x)$
+	<strong></strong>	computer Newton step and descrement $\ntsdir(x)$ &amp; $\lambda(x)$
  <strong></strong>
 </li>
 
@@ -10565,7 +10672,7 @@ $$
 </li>
 
 <li>
-	<strong></strong>	do line search on \fobj\ to choose $t>0$ <strong></strong>
+	<strong></strong>	do line search on $\fobj$ to choose $t>0$ <strong></strong>
 </li>
 
 <li>
@@ -10804,14 +10911,14 @@ where
 $$
 \begin{eqnarray*}
 
-\mbox{\define{dual residual}}
+\mbox{dual residual}
 &
 -
 &
 r_\mathrm{dual}(x,\nu)
 = \nabla \fobj(x) + A^T\nu
 \\
-\mbox{\define{primal residual}}
+\mbox{primal residual}
 &
 -
 &
@@ -11004,7 +11111,7 @@ $$
 	 
 <ul>
 <li>
-	<strong>Require:</strong>	$\fobj$, initial point $x\in \dom \fobj$ \& $\nu$, tolerance $\epsilon_\mathrm{pri}>0$ \& $\epsilon_\mathrm{dual}>0$ <strong></strong>
+	<strong>Require:</strong>	$\fobj$, initial point $x\in \dom \fobj$ &amp; $\nu$, tolerance $\epsilon_\mathrm{pri}>0$ &amp; $\epsilon_\mathrm{dual}>0$ <strong></strong>
 </li>
 
 <li>
@@ -11013,9 +11120,9 @@ $$
 <li>
 	<strong></strong>	computer Newton step and descrement
 $\pdsdir(x)$
-\&
+&amp;
 $\pdsdirnu(x)$,
-\
+
  <strong></strong>
 </li>
 
@@ -11027,13 +11134,13 @@ $\pdsdirnu(x)$,
 	<strong></strong>	update
 -
 $x := x + \slen \pdsdir$
-\&
+&amp;
 $\nu := \nu + \slen \pdsdirnu$
  <strong></strong>
 </li>
 
 <li>
-	<strong>until</strong>	$\|r_\mathrm{dual}(x,\nu)\| \leq \epsilon_\mathrm{dual}$ \& $\|Ax-b\| \leq \epsilon_\mathrm{pri}$ <strong></strong>
+	<strong>until</strong>	$\|r_\mathrm{dual}(x,\nu)\| \leq \epsilon_\mathrm{dual}$ &amp; $\|Ax-b\| \leq \epsilon_\mathrm{pri}$ <strong></strong>
 </li>
 
 </ul>
@@ -11105,7 +11212,7 @@ $$
 	 
 <ul>
 <li>
-	<strong>Require:</strong>	\sdir, \sdirnu, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
+	<strong>Require:</strong>	$\sdir$, $\sdirnu$, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
 </li>
 
 <li>
@@ -11140,14 +11247,14 @@ $$
 <i>e.g.</i>
 		<ul>
 		<li>
-			&ldquo;''
+			&ldquo;$\mbox{minimize}\;\;-\log(Ax) + b^Tx$&rdquo;
 
 		</li>
 		</ul>
 can be solved by converting to
 		<ul>
 		<li>
-			&ldquo;''
+			&ldquo;$\mbox{minimize}\;\;-\log(y) + b^Tx\quad\mbox{s.t.}\;y=Ax$&rdquo;
 
 		</li>
 		</ul>
@@ -11266,7 +11373,7 @@ and exist optimal point $(x^\ast,\nu^\ast)$
 <li>
 	consist of two phases - like unconstrained minimization or infeasible Newton's method (refer to
 <a href="#theorem:convergence---analysis---of---Newton's---method"></a>
-or page~<a href="#page:Convergence---analysis---of---feasible---Newton's---method---for---equality---constrained---minimization">here</a>)
+or page&nbsp;<a href="#page:Convergence---analysis---of---feasible---Newton's---method---for---equality---constrained---minimization">here</a>)
 	<ul>
 	<li>
 		damped Newton phase
@@ -11458,7 +11565,7 @@ $$
 </li>
 <li>
 	objective function is convex due to composition rule for convexity preservation
-(page~<a href="#page:convexity---preserving---operation-------composition">here</a>),
+(page&nbsp;<a href="#page:convexity---preserving---operation-------composition">here</a>),
 and differentiable
 
 </li>
@@ -11675,7 +11782,7 @@ called <span class="define">centrality conditions</span>
 is <i>complementary $1/t$-slackness</i>
 	<ul>
 	<li>
-		note that I've just made up term &ldquo;complementary $1/t$-slackness''
+		note that I've just made up term &ldquo;complementary $1/t$-slackness&rdquo;
 - you won't be able to find terminology in any literature
 
 	</li>
@@ -11802,7 +11909,7 @@ starting at $x$
 
 <li>
 	<strong></strong>	(optionally)
-compute $\lambda^\ast(t)$ \& $\nu^\ast(t)$
+compute $\lambda^\ast(t)$ &amp; $\nu^\ast(t)$
  <strong></strong>
 </li>
 
@@ -11821,7 +11928,7 @@ compute $\lambda^\ast(t)$ \& $\nu^\ast(t)$
  <strong></strong>
 </li>
 
-\Until
+<b>until</b>
 </ul>
 
 </div>
@@ -11865,7 +11972,7 @@ as long as approximates of $x^\ast(t)$ go to $x^\ast$
 		while cannot calculate $g(\lambda,\nu)$ for this case,
 below provides dual feasible point
 when
-Newton step $\ntsdir$ for optimization problem on page~<a href="#page:Central---path">here</a> is small,
+Newton step $\ntsdir$ for optimization problem on page&nbsp;<a href="#page:Central---path">here</a> is small,
 <i>i.e.</i>, for nearly centered
 
 $$
@@ -11930,7 +12037,7 @@ $$
 	</li>
 	<li>
 		
-make central path condition on page~<a href="#page:Central---path">here</a> maximally satisfied
+make central path condition on page&nbsp;<a href="#page:Central---path">here</a> maximally satisfied
 
 $$
 
@@ -11987,7 +12094,7 @@ plus one (initial centering step)
 	<ul>
 	<li>
 		for feasible centering problem,
-$t\fobj + \phi$ should satisfy conditions on page~<a href="#page:conv-analysis-assumptions-feasible-equality-Newton-method">here</a>,
+$t\fobj + \phi$ should satisfy conditions on page&nbsp;<a href="#page:conv-analysis-assumptions-feasible-equality-Newton-method">here</a>,
 <i>i.e.</i>,
 initial sublevel set is closed,
 associated inverse KKT matrix is bounded
@@ -11996,7 +12103,7 @@ associated inverse KKT matrix is bounded
 	</li>
 	<li>
 		for infeasible centering problem,
-$t\fobj + \phi$ should satisfy conditions on page~<a href="#page:conv-analysis-assumptions-infeasible-equality-Newton-method">here</a>
+$t\fobj + \phi$ should satisfy conditions on page&nbsp;<a href="#page:conv-analysis-assumptions-infeasible-equality-Newton-method">here</a>
 
 	</li>
 	</ul>
@@ -12007,7 +12114,7 @@ $t\fobj + \phi$ should satisfy conditions on page~<a href="#page:conv-analysis-a
 <h2 id="title-page:Primal-dual---Interior-point---Methods">Primal-dual Interior-point Methods</h2>
 
 
-<h3>Primal-dual \& barrier interior-point methods</h3>
+<h3>Primal-dual &amp; barrier interior-point methods</h3>
 
 <ul>
 <li>
@@ -12302,7 +12409,7 @@ is largest $s$ that makes $\lambda + s\pdsdirlbd$ positive
 	 
 <ul>
 <li>
-	<strong>Require:</strong>	\pdsdir, \pdsdirlbd, \pdsdirnu, $\alpha\in(0.01,0.1)$, $\beta\in(0.3,0.8)$ <strong></strong>
+	<strong>Require:</strong>	$\pdsdir$, $\pdsdirlbd$, $\pdsdirnu$, $\alpha\in(0.01,0.1)$, $\beta\in(0.3,0.8)$ <strong></strong>
 </li>
 
 <li>

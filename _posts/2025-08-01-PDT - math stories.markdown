@@ -1,7 +1,7 @@
 ---
 title: Math Stories
 date: Fri Aug  1 00:00:00 PDT 2025
-last_modified_at: Sun Aug 10 02:36:29 KST 2025
+last_modified_at: Thu Dec 31 22:34:39 PST 2026
 permalink: /math/rig/math-stories
 categories:
 - blog
@@ -189,6 +189,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 
@@ -622,11 +625,11 @@ $A[X_1,\ldots,X_n]^{S_n}$
 	duality
 	<ul>
 	<li>
-		&ldquo;very pervasive and important concept in (modern) mathematics''
+		&ldquo;very pervasive and important concept in (modern) mathematics&rdquo;
 
 	</li>
 	<li>
-		&ldquo;important general theme having manifestations in almost every area of mathematics''
+		&ldquo;important general theme having manifestations in almost every area of mathematics&rdquo;
 
 	</li>
 	</ul>
@@ -638,29 +641,29 @@ $A[X_1,\ldots,X_n]^{S_n}$
 	<li>
 		<i>dual</i> of normed space
 is space of bounded linear functionals on the space
-(page~<a href="#page:Dual-of-normed-spaces">here</a>)
+(page&nbsp;<a href="/math/rig/topological-spaces#page:Dual-of-normed-spaces">here</a>)
 
 	</li>
 	<li>
 		<i>dual</i> cones and <i>dual</i> norms are defined
-(<a href="#definition:dual---cones"></a> &amp; <a href="#definition:dual---norms"></a>)
+(<a href="/math/rig/convex-optimization#definition:dual---cones">Definition [dual cones]</a> &amp; <a href="/math/rig/convex-optimization#definition:dual---norms">Definition [dual norms]</a>)
 
 	</li>
 	<li>
 		can define <i>dual</i> generalized inequalities using dual cones
-(<a href="#proposition:generalized---inequalities---and---dual---generalized---inequalities"></a>)
+(<a href="/math/rig/convex-optimization#proposition:generalized---inequalities---and---dual---generalized---inequalities">Proposition [generalized inequalities and dual generalized inequalities]</a>)
 
 	</li>
 	<li>
 		can find necessary and sufficient conditions for $K$-convexity
 using <i>dual</i> generalized inequalities
-(<a href="#proposition:dual---characterization---of---$K$-convexity"></a>)
+(<a href="/math/rig/convex-optimization#proposition:dual---characterization---of---%24K%24-convexity">Proposition [dual characterization of $K$-convexity]</a>)
 
 	</li>
 	<li>
 		duality can be observed even in fundamental theorem for Galois theory,
 <i>i.e.</i>, $G(K/E) \leftrightarrow E$ &amp; $H \leftrightarrow K^H$
-(<a href="#theorem:fundamental---theorem---for---Galois---theory"></a>)
+(<a href="/math/rig/abstract-algebra#theorem:fundamental---theorem---for---Galois---theory">Theorem [fundamental theorem for Galois theory]</a>)
 
 	</li>
 	<li>
@@ -685,8 +688,8 @@ than <a href="#title-page:Duality">duality appearing in optimization</a>,
 <i>e.g.</i>,
 	<ul>
 	<li>
-		properties such as weak duality (<a href="#definition:weak---duality"></a>)
-and strong duality (<a href="#definition:strong---duality"></a>)
+		properties such as weak duality (<a href="/math/rig/convex-optimization#definition:weak---duality">Definition [weak duality]</a>)
+and strong duality (<a href="/math/rig/convex-optimization#definition:strong---duality">Definition [strong duality]</a>)
 
 	</li>
 	<li>
@@ -695,7 +698,7 @@ hence certificate of suboptimality!
 
 	</li>
 	<li>
-		constraint qualifications such as Slater's condition (<a href="#theorem:Slater's---theorem"></a>)
+		constraint qualifications such as Slater's condition (<a href="/math/rig/convex-optimization#theorem:Slater%27s---theorem">Theorem [Slater's theorem]</a>)
 guarantee strong duality!
 
 	</li>

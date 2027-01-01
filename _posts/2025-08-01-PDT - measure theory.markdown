@@ -1,7 +1,7 @@
 ---
 title: Measure Theory
 date: Fri Aug  1 03:00:00 PDT 2025
-last_modified_at: Tue Aug  5 01:35:46 PDT 2025
+last_modified_at: Thu Dec 31 22:34:40 PST 2026
 permalink: /math/rig/measure-theory
 categories:
 - blog
@@ -193,6 +193,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 # Introduction
@@ -792,7 +795,7 @@ $f$ is bijective
 	for sequence, $\seq{A_n}$, of subsets of $X$
 	<ul>
 	<li>
-		<span class="define">limit superior or limsup of \seq{A_n}</span>, defined by
+		<span class="define">limit superior or limsup of $\seq{A_n}$</span>, defined by
 
 
 
@@ -805,7 +808,7 @@ $$
 
 	</li>
 	<li>
-		<span class="define">limit inferior or liminf of \seq{A_n}</span>, defined by
+		<span class="define">limit inferior or liminf of $\seq{A_n}$</span>, defined by
 
 
 
@@ -1020,7 +1023,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 	</li>
 	<li>
-		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$''
+		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$&rdquo;
 
 
 
@@ -1033,7 +1036,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 		<ul>
 		<li>
-			<i>e.g.</i>, &ldquo;$\geq$'' linearly orders $\reals$ while &ldquo;$\subset$'' does not $\powerset(X)$
+			<i>e.g.</i>, &ldquo;$\geq$&rdquo; linearly orders $\reals$ while &ldquo;$\subset$&rdquo; does not $\powerset(X)$
 
 		</li>
 		</ul>
@@ -1713,7 +1716,7 @@ through the operations of countable union, countable intersection, and relative 
 		</li>
 		<li>
 			 smallest $\sigma$-algebra containing all open intervals
-(due to statement on page~<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
+(due to statement on page&nbsp;<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
 
 		</li>
 		</ul>
@@ -2093,15 +2096,15 @@ $$
 	note
 	<ul>
 	<li>
-		every open set is disjoint countable union of open intervals (page~<a href="#page:open-closed-fact">here</a>)
+		every open set is disjoint countable union of open intervals (page&nbsp;<a href="#page:open-closed-fact">here</a>)
 
 	</li>
 	<li>
-		disjoint countable union of measurable sets is measurable (page~<a href="#page:measurable-sets">here</a>)
+		disjoint countable union of measurable sets is measurable (page&nbsp;<a href="#page:measurable-sets">here</a>)
 
 	</li>
 	<li>
-		open intervals are measurable (page~<a href="#page:measurable-sets">here</a>)
+		open intervals are measurable (page&nbsp;<a href="#page:measurable-sets">here</a>)
 
 	</li>
 	</ul>
@@ -2115,11 +2118,11 @@ $$
 	also
 	<ul>
 	<li>
-		collection of measurable sets is $\sigma$-algebra (page~<a href="#page:measurable-sets">here</a>)
+		collection of measurable sets is $\sigma$-algebra (page&nbsp;<a href="#page:measurable-sets">here</a>)
 
 	</li>
 	<li>
-		every open set is Borel set and Borel sets are $\sigma$-algebra (page~<a href="#page:borel-algebra">here</a>)
+		every open set is Borel set and Borel sets are $\sigma$-algebra (page&nbsp;<a href="#page:borel-algebra">here</a>)
 
 	</li>
 	</ul>
@@ -2450,7 +2453,7 @@ $$
 </li>
 </ul>
 
-<h3>Characteristic \& simple functions</h3>
+<h3>Characteristic &amp; simple functions</h3>
 
 <div id="page:Characteristic---and---simple---functions"></div>
 <ul>
@@ -2510,7 +2513,7 @@ where $A_i = \set{x}{x= a_i}$
 $$
 
 (\forall \epsilon>0)
-(\exists \{I_i: \mbox{open\ interval}\}_{i=1}^n)
+(\exists \{I_i: \mbox{open interval}\}_{i=1}^n)
 (\mu^\ast(E \Delta (\cup I_n)) < \epsilon)
 
 $$
@@ -2568,7 +2571,7 @@ $$
 <ul>
 <li>
 	<span class="name-font">Egoroff theorem -</span> provides stronger version of third statement
-on page~<a href="#page:littlewood:three:principles">here</a>
+on page&nbsp;<a href="#page:littlewood:three:principles">here</a>
 
 $$
 \begin{eqnarray*}
@@ -2915,8 +2918,8 @@ $$
 
 	<ul>
 	<li>
-		note $\lim f_n$ is measurable (page~<a href="#page:measurable:function:facts">here</a>),
-hence $f$ is measurable (page~<a href="#page:almost:everywhere">here</a>)
+		note $\lim f_n$ is measurable (page&nbsp;<a href="#page:measurable:function:facts">here</a>),
+hence $f$ is measurable (page&nbsp;<a href="#page:almost:everywhere">here</a>)
 
 	</li>
 	</ul>
@@ -3096,8 +3099,8 @@ $$
 	<span class="name-font">Lebesgue convergence theorem -</span>
 for measurable $g$ integrable on measurable set, $E$,
 and measurable sequence $\seq{f_n}$ converging to $f$ with $|f_n|<g$ a.e. on $E$,
-($f$ is measurable (page~<a href="#page:measurable:function:facts">here</a>),
-every $f_n$ is integrable (page~<a href="#integrable:nonnegative:function">here</a>))
+($f$ is measurable (page&nbsp;<a href="#page:measurable:function:facts">here</a>),
+every $f_n$ is integrable (page&nbsp;<a href="#integrable:nonnegative:function">here</a>))
 and
 
 
@@ -3135,8 +3138,8 @@ $$
 $$
 
 then
-($f$ is measurable (page~<a href="#page:measurable:function:facts">here</a>),
-every $f_n$ is integrable (page~<a href="#integrable:nonnegative:function">here</a>))
+($f$ is measurable (page&nbsp;<a href="#page:measurable:function:facts">here</a>),
+every $f_n$ is integrable (page&nbsp;<a href="#integrable:nonnegative:function">here</a>))
 and
 
 $$
@@ -3154,9 +3157,9 @@ $$
 
 <ul>
 <li>
-	Fatou's lemma (page~<a href="#page:integral:nonneg:facts">here</a>),
-monotone convergence theorem (page~<a href="#page:integral:nonneg:facts">here</a>),
-Lebesgue convergence theorem (page~<a href="#page:lebesgue-integral-facts-2">here</a>),
+	Fatou's lemma (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+monotone convergence theorem (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+Lebesgue convergence theorem (page&nbsp;<a href="#page:lebesgue-integral-facts-2">here</a>),
 <i>all</i>
 state that under suitable conditions, we say something about
 
@@ -3178,7 +3181,7 @@ $$
 </li>
 <li>
 	Fatou's lemma requires weaker condition than Lebesgue convergence theorem, <i>i.e.</i>,
-only requires &ldquo;bounded below'' whereas Lebesgue converges theorem also requires &ldquo;bounded above''
+only requires &ldquo;bounded below&rdquo; whereas Lebesgue converges theorem also requires &ldquo;bounded above&rdquo;
 
 $$
 
@@ -3224,7 +3227,7 @@ $$
 
 </li>
 <li>
-	thus, third statement on page~<a href="#page:littlewood:three:principles">here</a> implies
+	thus, third statement on page&nbsp;<a href="#page:littlewood:three:principles">here</a> implies
 
 $$
 
@@ -3247,11 +3250,11 @@ exists $\seq{f_n}$ converging in measure to $f$ that does not converge to $f$ a.
 
 </li>
 <li>
-	Fatou's lemma (page~<a href="#page:integral:nonneg:facts">here</a>),
-monotone convergence theorem (page~<a href="#page:integral:nonneg:facts">here</a>),
-Lebesgue convergence theorem (page~<a href="#page:lebesgue-integral-facts-2">here</a>)
+	Fatou's lemma (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+monotone convergence theorem (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+Lebesgue convergence theorem (page&nbsp;<a href="#page:lebesgue-integral-facts-2">here</a>)
 <span class="eemph">remain valid!</span>
-even when &ldquo;convergence a.e.'' replaced by &ldquo;convergence in measure''
+even when &ldquo;convergence a.e.&rdquo; replaced by &ldquo;convergence in measure&rdquo;
 
 </li>
 </ul>

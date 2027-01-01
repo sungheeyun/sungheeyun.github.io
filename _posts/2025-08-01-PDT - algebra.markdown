@@ -1,7 +1,7 @@
 ---
 title: Inequalities and Number Theory
 date: Fri Aug  1 01:00:00 PDT 2025
-last_modified_at: Tue Aug  5 01:35:45 PDT 2025
+last_modified_at: Thu Dec 31 22:34:36 PST 2026
 permalink: /math/rig/algebra
 categories:
 - blog
@@ -193,6 +193,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 # Introduction
@@ -592,7 +595,7 @@ $$
 	strictly convex function: for any $x\neq y$ and $0< \alpha <1$
 
 
-(<a href="#definition:convex---functions"></a>)
+(<a href="/math/rig/convex-optimization#definition:convex---functions">Definition [convex functions]</a>)
 
 $$
 
@@ -605,7 +608,7 @@ $$
 <li>
 	convex function: for any $x, y$ and $0< \alpha <1$
 
-(<a href="#definition:convex---functions"></a>)
+(<a href="/math/rig/convex-optimization#definition:convex---functions">Definition [convex functions]</a>)
 
 $$
 
@@ -671,7 +674,7 @@ $$
 	
 
 
-for random vector $X$ (page~<a href="#page:random-variables">here</a> for definition)
+for random vector $X$ (page&nbsp;<a href="/math/rig/measure-theoretic-treatment-of-statistics#page:random-variables">here</a> for definition)
 
 $$
 
@@ -1747,7 +1750,7 @@ $$
 <ul>
 <li>
 	note that <span class="eemph">all these can be further generalized
-as in page~\pageref{page:Cauchy-Schwarz inequality - generalization}</span>
+as in page&nbsp;<a href="#page:Cauchy-Schwarz---inequality-------generalization">here</a></span>
 
 </li>
 </ul>
@@ -1857,7 +1860,7 @@ $$
 <li>
 	hence,
 integers are <i>factorial ring</i>
-(<a href="#definition:factorial---ring"></a>)
+(<a href="/math/rig/abstract-algebra#definition:factorial---ring">Definition [factorial ring]</a>)
 
 </li>
 </ul>
@@ -1881,7 +1884,7 @@ $$
 	<li>
 		for definition of gcd
 for general entire rings,
-refer to <a href="#definition:greatest---common---divisor"></a>
+refer to <a href="/math/rig/abstract-algebra#definition:greatest---common---divisor">Definition [greatest common divisor]</a>
 
 	</li>
 	</ul>
@@ -1946,7 +1949,7 @@ a \equiv b \Mod{n}
 
 $$
 
-read as &ldquo;<span class="define">$a$ congruent to $b$ mod $n$</span>''
+read as &ldquo;<span class="define">$a$ congruent to $b$ mod $n$</span>&rdquo;
 
 </div>
 <ul>

@@ -1,7 +1,7 @@
 ---
 title: Abstract Measure Theory
 date: Fri Aug  1 05:00:00 PDT 2025
-last_modified_at: Tue Aug  5 01:35:47 PDT 2025
+last_modified_at: Thu Dec 31 22:34:36 PST 2026
 permalink: /math/rig/abstract-measure-theory
 categories:
 - blog
@@ -189,6 +189,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 # Introduction
@@ -788,7 +791,7 @@ $f$ is bijective
 	for sequence, $\seq{A_n}$, of subsets of $X$
 	<ul>
 	<li>
-		<span class="define">limit superior or limsup of \seq{A_n}</span>, defined by
+		<span class="define">limit superior or limsup of $\seq{A_n}$</span>, defined by
 
 
 
@@ -801,7 +804,7 @@ $$
 
 	</li>
 	<li>
-		<span class="define">limit inferior or liminf of \seq{A_n}</span>, defined by
+		<span class="define">limit inferior or liminf of $\seq{A_n}$</span>, defined by
 
 
 
@@ -1016,7 +1019,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 	</li>
 	<li>
-		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$''
+		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$&rdquo;
 
 
 
@@ -1029,7 +1032,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 		<ul>
 		<li>
-			<i>e.g.</i>, &ldquo;$\geq$'' linearly orders $\reals$ while &ldquo;$\subset$'' does not $\powerset(X)$
+			<i>e.g.</i>, &ldquo;$\geq$&rdquo; linearly orders $\reals$ while &ldquo;$\subset$&rdquo; does not $\powerset(X)$
 
 		</li>
 		</ul>
@@ -1709,7 +1712,7 @@ through the operations of countable union, countable intersection, and relative 
 		</li>
 		<li>
 			 smallest $\sigma$-algebra containing all open intervals
-(due to statement on page~<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
+(due to statement on page&nbsp;<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
 
 		</li>
 		</ul>
@@ -1798,7 +1801,7 @@ $$
 
 <ul>
 <li>
-	purpose of &ldquo;measure and integration'' slides
+	purpose of &ldquo;measure and integration&rdquo; slides
 	<ul>
 	<li>
 		abstract (out) most important properties of Lebesgue measure and Lebesgue integration
@@ -1843,7 +1846,7 @@ called <span class="define">measurable space</span>
 <div id="page:measure!measurable---spaces"></div>
 	<ul>
 	<li>
-		$A\in\algk{B}$, said to be <span class="define">measurable (with respect to \algk{B})</span>
+		$A\in\algk{B}$, said to be <span class="define">measurable (with respect to $\algk{B}$)</span>
 
 
 	</li>
@@ -2052,7 +2055,7 @@ said to be <span class="define">semifinite</span>
 </li>
 <li>
 	every $\sigma$-finite measure is semifinite measure
-while measure, $\mu_B$, on page~<a href="#page:interesting-(and-bizarre)-example">here</a>
+while measure, $\mu_B$, on page&nbsp;<a href="#page:interesting-(and-bizarre)-example">here</a>
 is not
 
 </li>
@@ -2170,7 +2173,7 @@ but measure can be extended on $\algC$ in more than one ways
 <li>
 	concept and properties of measurable functions in abstract measurable space
 almost identical with those of Lebesgue measurable functions
-(page~<a href="#title-page:measurable-functions">here</a>)
+(page&nbsp;<a href="/math/rig/measure-theory#title-page:measurable-functions">here</a>)
 
 </li>
 <li>
@@ -2205,7 +2208,7 @@ almost identical with those of Lebesgue measurable functions
 </li>
 <li>
 	$f:X\to\ereals$ for which any one of above four statements holds,
-called <span class="define">measurable</span> or <span class="define">measurable with respect to \algB</span>
+called <span class="define">measurable</span> or <span class="define">measurable with respect to $\algB$</span>
 
 
 
@@ -2361,7 +2364,7 @@ such that $f\leq \alpha$ a.e. on $B_\alpha$ and $f\geq \alpha$ a.e. on $X\sim B_
 	many definitions and proofs of Lebesgue integral
 depend only on properties of Lebesgue measure
 which are also true for arbitrary measure in abstract measure space
-(page~<a href="#title-page:lebesgue-integral">here</a>)
+(page&nbsp;<a href="/math/rig/measure-theory#title-page:lebesgue-integral">here</a>)
 
 </li>
 <li>
@@ -2422,13 +2425,13 @@ $f=g$ a.e. for measurable function, $g$
 <li>
 	but,
 <span class="fact-font">$f=g$ a.e. for measurable function, $g$,
-\iaoi\
+if and only if
 $f$ is measurable with respect to completion of $\mu$, $\bar{\mu}$</span>
 
 </li>
 <li>
 	<span class="eemph">natural class of functions to consider for integration theory are
-those measurable \wrt\ completion of $\mu$</span>
+those measurable with respect to completion of $\mu$</span>
 
 </li>
 <li>
@@ -2447,7 +2450,7 @@ unless otherwise specified
 <ul>
 <li>
 	for Lebesgue integral of nonnegative functions
-(page~<a href="#page:Lebesgue---integral---of---nonnegative---functions">here</a>)
+(page&nbsp;<a href="/math/rig/measure-theory#page:Lebesgue---integral---of---nonnegative---functions">here</a>)
 	<ul>
 	<li>
 		first define integral for bounded measurable functions
@@ -2618,7 +2621,7 @@ $$
 
 $$
 
-said to be <span class="define">integral (over measurable set, $E$, \wrt\ $\mu$)</span>
+said to be <span class="define">integral (over measurable set, $E$, with respect to $\mu$)</span>
 
 
 </li>
@@ -2765,7 +2768,7 @@ sequence of measures, $\seq{\mu_n}$, defined on $\algB$, converging setwise to $
 and
 sequence of nonnegative functions, $\seq{f_n}$, each measurable with respect to $\mu_n$,
 converging pointwise to function, $f$, measurable with respect to $\mu$
-(compare with Fatou's lemma on page~<a href="#page:Fatou's---lemma!integral">here</a>)
+(compare with Fatou's lemma on page&nbsp;<a href="#page:Fatou's---lemma!integral">here</a>)
 
 $$
 
@@ -2786,7 +2789,7 @@ and
 sequences of functions, $\seq{f_n}$ and $\seq{g_n}$, each of $f_n$ and $g_n$, measurable with respect to $\mu_n$,
 converging pointwise to $f$ and $g$, measurable with respect to $\mu$, respectively,
 such that
-(compare with Lebesgue convergence theorem on page~<a href="#page:Lebesgue!convergence---theorem">here</a>)
+(compare with Lebesgue convergence theorem on page&nbsp;<a href="#page:Lebesgue!convergence---theorem">here</a>)
 
 $$
 
@@ -3028,7 +3031,7 @@ called <span class="define">outer measure</span>
 </li>
 <li>
 	set $E\subset X$ satisfying following property,
-said to be <span class="define">measurable \wrt\ $\mu^\ast$</span>
+said to be <span class="define">measurable with respect to $\mu^\ast$</span>
 
 
 $$
@@ -3076,7 +3079,7 @@ called <span class="define">measure on an algebra</span>
 
 </li>
 <li>
-	<i>measure on an algebra, \alg</i>, is measure if and only if $\alg$ is $\sigma$-algebra
+	<i>measure on an algebra, $\alg$</i>, is measure if and only if $\alg$ is $\sigma$-algebra
 
 </li>
 <li>
@@ -3360,7 +3363,7 @@ every function in $\Gamma$ is $\mu^\ast$-measurable
 
 </li>
 <li>
-	for <i>Carathe&#769;odory outer measure, $\mu^\ast$, for metric space, \metrics{X, \rho}</i>,
+	for <i>Carathe&#769;odory outer measure, $\mu^\ast$, for metric space, $\metrics{X}{\rho}$</i>,
 every closed set (hence every Borel set) is measurable with respect to $\mu^\ast$
 
 </li>

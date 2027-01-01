@@ -1065,7 +1065,7 @@ $$
 Av = \lambda v \iff (A-\lambda I_n) v = 0
 $$
 
-where $$I_n\in F^{n\times n}$$ is the [identity matrix](#identity-matrix).
+where $$I_n\in F^{n\times n}$$ is the [identity matrix](#identity-matrices).
 If $$A-\lambda I_n$$ were nonsingular, *i.e.*, invertible,
 $$v$$ should be a zero vector,
 which is a contradiction.

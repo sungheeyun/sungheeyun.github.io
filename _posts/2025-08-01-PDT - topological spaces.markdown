@@ -1,7 +1,7 @@
 ---
 title: Topological Spaces
 date: Fri Aug  1 04:00:00 PDT 2025
-last_modified_at: Tue Aug  5 01:35:46 PDT 2025
+last_modified_at: Thu Dec 31 22:34:41 PST 2026
 permalink: /math/rig/topological-spaces
 categories:
 - blog
@@ -193,6 +193,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 # Introduction
@@ -792,7 +795,7 @@ $f$ is bijective
 	for sequence, $\seq{A_n}$, of subsets of $X$
 	<ul>
 	<li>
-		<span class="define">limit superior or limsup of \seq{A_n}</span>, defined by
+		<span class="define">limit superior or limsup of $\seq{A_n}$</span>, defined by
 
 
 
@@ -805,7 +808,7 @@ $$
 
 	</li>
 	<li>
-		<span class="define">limit inferior or liminf of \seq{A_n}</span>, defined by
+		<span class="define">limit inferior or liminf of $\seq{A_n}$</span>, defined by
 
 
 
@@ -1020,7 +1023,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 	</li>
 	<li>
-		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$''
+		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$&rdquo;
 
 
 
@@ -1033,7 +1036,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 		<ul>
 		<li>
-			<i>e.g.</i>, &ldquo;$\geq$'' linearly orders $\reals$ while &ldquo;$\subset$'' does not $\powerset(X)$
+			<i>e.g.</i>, &ldquo;$\geq$&rdquo; linearly orders $\reals$ while &ldquo;$\subset$&rdquo; does not $\powerset(X)$
 
 		</li>
 		</ul>
@@ -1713,7 +1716,7 @@ through the operations of countable union, countable intersection, and relative 
 		</li>
 		<li>
 			 smallest $\sigma$-algebra containing all open intervals
-(due to statement on page~<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
+(due to statement on page&nbsp;<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
 
 		</li>
 		</ul>
@@ -2149,7 +2152,7 @@ $$
 
 	<ul>
 	<li>
-		$L^p$ version of Littlewood's second principle (page~<a href="#page:littlewood:three:principles">here</a>)
+		$L^p$ version of Littlewood's second principle (page&nbsp;<a href="/math/rig/measure-theory#page:littlewood:three:principles">here</a>)
 <div id="page:normed---space---version---of---Littlewood's---second---principle"></div>
 
 
@@ -2750,7 +2753,7 @@ called <span class="define">uniform property</span>
 
 </li>
 <li>
-	uniform properties are <i>not</i> topological properties, <i>e.g.</i>, $h$ on page~<a href="#page:uniform-continuity-metric-spaces">here</a>
+	uniform properties are <i>not</i> topological properties, <i>e.g.</i>, $h$ on page&nbsp;<a href="#page:uniform-continuity-metric-spaces">here</a>
 	<ul>
 	<li>
 		is <span class="define">homeomorphism</span> between incomplete space $[0,1)$ and complete space $\preals$
@@ -2894,13 +2897,13 @@ called <span class="define">subspace</span> of $\metrics{X}{\rho}$
 	motivation - want metric spaces where
 	<ul>
 	<li>
-		conclusion of Heine-Borel theorem (page~<a href="#page:heine-borel-theorem">here</a>) are valid
+		conclusion of Heine-Borel theorem (page&nbsp;<a href="#page:heine-borel-theorem">here</a>) are valid
 
 	</li>
 	<li>
 		many properties of $[0,1]$ are true, <i>e.g.</i>,
 Bolzano-Weierstrass property
-(page~<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
+(page&nbsp;<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
 
 	</li>
 	</ul>
@@ -2995,7 +2998,7 @@ if every sequence has convergent subsequence
 </li>
 <li>
 	<span class="fact-font">$X$ has Bolzano-Weierstrass property
-\iaoi\
+if and only if
 sequentially compact</span>
 
 
@@ -3026,7 +3029,7 @@ sequentially compact</span>
 </li>
 <li>
 	compact metric spaces have corresponding to some of those of complete metric spaces
-(compare with statements on page~<a href="#page:subspaces">here</a>)
+(compare with statements on page&nbsp;<a href="#page:subspaces">here</a>)
 	<ul>
 	<li>
 		every compact subset of metric space is closed <i>and bounded</i>
@@ -3055,7 +3058,7 @@ sequentially compact</span>
 </li>
 <li>
 	equivalently, compact metric space has Bolzano-Weierstrass property
-(page~<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
+(page&nbsp;<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
 
 </li>
 </ul>
@@ -3126,7 +3129,7 @@ imply the following equivalent statements
 
 </li>
 <li>
-	hence, can drop <i>sequentially</i> in every statement on page~<a href="#page:sequentially-compact-metric-spaces-facts">here</a>,
+	hence, can drop <i>sequentially</i> in every statement on page&nbsp;<a href="#page:sequentially-compact-metric-spaces-facts">here</a>,
 <i>i.e.</i>,
 	<ul>
 	<li>
@@ -3159,11 +3162,11 @@ has <i>Lebesgue number</i>
 	compact subset of metric space is <i>closed and bounded</i>
 	<ul>
 	<li>
-		hence, Heine-Borel theorem (page~<a href="#page:heine-borel-theorem">here</a>) implies
+		hence, Heine-Borel theorem (page&nbsp;<a href="#page:heine-borel-theorem">here</a>) implies
 
 	</li>
 	<li>
-		 <span class="fact-font">set of $\reals$ is compact \iaoi\ closed and bounded</span>
+		 <span class="fact-font">set of $\reals$ is compact if and only if closed and bounded</span>
 
 	</li>
 	</ul>
@@ -3178,7 +3181,7 @@ has <i>Lebesgue number</i>
 	thus, <span class="eemph">compactness can be viewed as absolute type of closedness</span>
 	<ul>
 	<li>
-		 refer to page~<a href="#page:Compact-spaces---facts">here</a> for exactly same comments for general topological spaces
+		 refer to page&nbsp;<a href="#page:Compact-spaces---facts">here</a> for exactly same comments for general topological spaces
 
 	</li>
 	</ul>
@@ -3291,7 +3294,7 @@ $$
 is dense
 	<ul>
 	<li>
-		 refer to page~<a href="#page:locally-compact-space-version-of-Baire-theorem">here</a>
+		 refer to page&nbsp;<a href="#page:locally-compact-space-version-of-Baire-theorem">here</a>
 for locally compact space version of Baire theorem
 
 	</li>
@@ -3311,7 +3314,7 @@ union of countable collection of nowhere dense subsets
 </li>
 <li>
 	Baire category theorem is <i>unusual</i> in that
-<i>uniform property, \ie, completeness of metric spaces,
+<i>uniform property, <i>i.e.</i>, completeness of metric spaces,
 implies purely topological nature</i>&nbsp;(footnote &ndash; 
 &ldquo;no nonempty open subset of complete metric space is of first category&rdquo;
 is purely topological nature
@@ -3329,7 +3332,7 @@ then neither is any nonempty open subset of the other space
 <ul>
 <li>
 	metric or topological spaces with property that
-&ldquo;no nonempty open subset of complete metric space is of first category'',
+&ldquo;no nonempty open subset of complete metric space is of first category&rdquo;,
 said to be <span class="define">of second category everywhere</span>
 (with respect to themselves)
 
@@ -3342,7 +3345,7 @@ said to be <span class="define">of second category everywhere</span>
 </li>
 <li>
 	locally compact Hausdorff spaces are of second category everywhere, too
-(refer to page~<a href="#page:Locally-compact-Hausdorff-spaces">here</a> for definition of locally compact Hausdorff spaces)
+(refer to page&nbsp;<a href="#page:Locally-compact-Hausdorff-spaces">here</a> for definition of locally compact Hausdorff spaces)
 
 	<ul>
 	<li>
@@ -3390,7 +3393,7 @@ follow directly from <i>local compactness</i>
 
 </li>
 <li>
-	sets of first category regards as &ldquo;small'' sets
+	sets of first category regards as &ldquo;small&rdquo; sets
 
 	<ul>
 	<li>
@@ -3681,11 +3684,11 @@ if every open set containing $x$ meets $E$,
 <ul>
 <li>
 	for subset of $\topos{X}{J}$, $A$,
-define <span class="define">topology \tS\ for</span> $A$
+define <span class="define">topology $\tS$ for</span> $A$
 with $\tS = \set{A\cap O}{O \in \tJ}$
 	<ul>
 	<li>
-		$\tS$ called <span class="define">topology inherited from \tJ</span>
+		$\tS$ called <span class="define">topology inherited from $\tJ$</span>
 
 	</li>
 	<li>
@@ -3856,7 +3859,7 @@ $\cap_\alpha \tJ_\alpha$ is topology
 	for nonempty set, $X$, and any collection of subsets of $X$, $\coll$
 	<ul>
 	<li>
-		<span class="fact-font">exists weakest topology containing \coll,</span> <i>i.e.</i>, weakest topology where all subsets in $\coll$ are open
+		<span class="fact-font">exists weakest topology containing $\coll$,</span> <i>i.e.</i>, weakest topology where all subsets in $\coll$ are open
 
 	</li>
 	<li>
@@ -4041,7 +4044,7 @@ exists countable base for the space
 	<ul>
 	<li>
 		every metric space satisfies second axiom of countability
-if and only if separable (refer to page~<a href="#page:dense-sets-and-separability-metric-spaces">here</a> for definition of separability)
+if and only if separable (refer to page&nbsp;<a href="#page:dense-sets-and-separability-metric-spaces">here</a> for definition of separability)
 
 
 
@@ -4282,7 +4285,7 @@ all functions in $\collk{F}$ is continuous
 	<ul>
 	<li>
 		it is weakest topology containing
-- refer to page~<a href="#page:topological-spaces-stronger-and-weaker-topologies">here</a>
+- refer to page&nbsp;<a href="#page:topological-spaces-stronger-and-weaker-topologies">here</a>
 
 $$
 
@@ -4625,7 +4628,7 @@ when denoting discrete topology with countable set also by $\naturals$
 with $(\forall x\neq y\in X)(\exists f\in\collk{F})(f(x)\neq f(y))$
 	<ul>
 	<li>
-		can define <i>one-to-one mapping of \collk{F}\ into $I^X$</i>
+		can define <i>one-to-one mapping of $\collk{F}$ into $I^X$</i>
 with $f(x)$ as $x$-th coordinate of $f$
 		<ul>
 		<li>
@@ -4646,7 +4649,7 @@ with $f(x)$ as $x$-th coordinate of $f$
 with $f(x)$ as $f$-th coordinate of $x$
 		<ul>
 		<li>
-			 topology of $X$ as subspace of $I^\collk{F}$ is <i>weak topology generated by \collk{F}</i>
+			 topology of $X$ as subspace of $I^\collk{F}$ is <i>weak topology generated by $\collk{F}$</i>
 
 		</li>
 		<li>
@@ -4680,7 +4683,7 @@ then <i>$X$ is homeomorphic to image of $I^\collk{F}$</i>
 
 <ul>
 <li>
-	compactness for metric spaces (page~<a href="#page:Compact-metric-spaces">here</a>)
+	compactness for metric spaces (page&nbsp;<a href="#page:Compact-metric-spaces">here</a>)
 can be generalized to topological spaces
 	<ul>
 	<li>
@@ -4708,7 +4711,7 @@ has finite subcovering
 
 	</li>
 	<li>
-		thus, Heine-Borel (page~<a href="#page:heine-borel-theorem">here</a>) says every closed and bounded subset of $\reals$
+		thus, Heine-Borel (page&nbsp;<a href="#page:heine-borel-theorem">here</a>) says every closed and bounded subset of $\reals$
 is compact
 
 	</li>
@@ -4747,7 +4750,7 @@ has nonempty intersection
 
 </li>
 <li>
-	 refer to page~<a href="#page:Compact-metric-spaces---other-facts">here</a> for exactly the same comments for metric spaces
+	 refer to page&nbsp;<a href="#page:Compact-metric-spaces---other-facts">here</a> for exactly the same comments for metric spaces
 
 </li>
 <li>
@@ -5142,7 +5145,7 @@ is dense
 	<ul>
 	<li>
 		analogue of Baire theorem for complete metric spaces
-(refer to page~<a href="#page:Baire-theorem">here</a> for Baire theorem)
+(refer to page&nbsp;<a href="#page:Baire-theorem">here</a> for Baire theorem)
 
 	</li>
 	</ul>
@@ -5392,7 +5395,7 @@ both topological and algebraic structure
 	examples include
 	<ul>
 	<li>
-		$L^p$ with $1\leq p\leq \infty$ (page~<a href="#page:Banach-space">here</a>),
+		$L^p$ with $1\leq p\leq \infty$ (page&nbsp;<a href="#page:Banach-space">here</a>),
 
 	</li>
 	<li>
@@ -5569,8 +5572,8 @@ isometrical isomorphism merely amounts to <i>element renaming</i>
 
 </li>
 <li>
-	<span class="fact-font">space of all bounded linear operators from {normed vector space} to {Banach space}
-is {Banach space}</span>
+	<span class="fact-font">space of all bounded linear operators from normed vector space to Banach space
+is Banach space</span>
 
 
 </li>
@@ -5665,7 +5668,7 @@ denoted by <span class="notation">$X^\ast$</span>
 
 </li>
 <li>
-	every dual is Banach space (refer to page~<a href="#page:Properties-of-linear-operators">here</a>)
+	every dual is Banach space (refer to page&nbsp;<a href="#page:Properties-of-linear-operators">here</a>)
 
 </li>
 <li>
@@ -5673,7 +5676,7 @@ denoted by <span class="notation">$X^\ast$</span>
 	<ul>
 	<li>
 		exists natural representation of bounded linear functional on $L^p$ by $L^q$
-(by Riesz representation theorem on page~<a href="#page:Riesz-representation-theorem">here</a>)
+(by Riesz representation theorem on page&nbsp;<a href="#page:Riesz-representation-theorem">here</a>)
 
 	</li>
 	</ul>
@@ -5713,7 +5716,7 @@ $
 
 	</li>
 	<li>
-		by corollary on page~<a href="#page:Hahn-Banach-theorem">here</a>, there exists
+		by corollary on page&nbsp;<a href="#page:Hahn-Banach-theorem">here</a>, there exists
 $f\in X^\ast$ such that $f(x)=\|x\|$,
 then $\|f\|=1$, and $f(x)=\|x\|$, thus $\|\varphi(x)\| = \sup_{\|g\|=1, g\in X^\ast} g(x) \geq f(x) = \|x\|$
 
@@ -5758,7 +5761,7 @@ which is subspace of $X^{\ast\ast}$
 	$X^{\ast\ast}$ is complete, hence Banach space
 	<ul>
 	<li>
-		because bounded linear functional to $\reals$ (refer to page~<a href="#page:Properties-of-linear-operators">here</a>)
+		because bounded linear functional to $\reals$ (refer to page&nbsp;<a href="#page:Properties-of-linear-operators">here</a>)
 
 	</li>
 	</ul>
@@ -5766,7 +5769,7 @@ which is subspace of $X^{\ast\ast}$
 </li>
 <li>
 	thus, closure of $\varphi(X)$ in $X^{\ast\ast}$, $\closure{\varphi(X)}$, complete
-(refer to page~<a href="#page:subspaces">here</a>)
+(refer to page&nbsp;<a href="#page:subspaces">here</a>)
 
 </li>
 <li>
@@ -5896,7 +5899,7 @@ $
 	<span class="name-font">closed graph theorem -</span> linear transformation, $A$, from Banach space, $A$, to Banach space, $B$,
 with property that
 &ldquo;if $\seq{x_n}$ converges in $X$ to $x\in X$ and $\seq{Ax_n}$ converges in $Y$ to $y\in Y$,
-then $y=Ax$''
+then $y=Ax$&rdquo;
 is continuous
 	<ul>
 	<li>
@@ -6175,7 +6178,7 @@ for all finite $\collk{G}\subset\collF$ and $\epsilon>0$
 
 	</li>
 	<li>
-		basis satisfies properties on page~<a href="#page:Sufficient-and-necessarily-condition-for-topological-vector-spaces">here</a>,
+		basis satisfies properties on page&nbsp;<a href="#page:Sufficient-and-necessarily-condition-for-topological-vector-spaces">here</a>,
 hence, (above) weak topology makes <i>topological vector space</i>
 
 	</li>
@@ -6242,7 +6245,7 @@ all functionals in $X^{\ast\ast}$ are continuous
 is less useful than weak topology generated by $X$,
 <i>i.e.</i>, that generated by $\varphi(X)$
 where $\varphi$ is the natural embedding of $X$ into $X^{\ast\ast}$
-(refer to page~<a href="#page:Natural-isomorphism">here</a>)
+(refer to page&nbsp;<a href="#page:Natural-isomorphism">here</a>)
 
 </li>
 <li>

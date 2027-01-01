@@ -1,7 +1,7 @@
 ---
 title: All Math Topics in All Multiverses
 date: Fri Aug  2 00:00:00 PDT 2025
-last_modified_at: Tue Aug  5 01:35:44 PDT 2025
+last_modified_at: Thu Dec 31 22:34:39 PST 2026
 permalink: /math/rig/everything
 categories:
 - blog
@@ -233,6 +233,9 @@ $$
 	\newcommand{\prescript}[3]{\;^{#1}{#3}}
 	%
 	%
+	\newcommand{\hypo}{\mathop{\bf hypo {}}}
+	\newcommand{\maxabext}[1]{#1^\mathrm{ab}}
+	\newcommand{\sepclosure}[1]{#1^\mathrm{sep}}
 $$
 
 
@@ -666,11 +669,11 @@ $A[X_1,\ldots,X_n]^{S_n}$
 	duality
 	<ul>
 	<li>
-		&ldquo;very pervasive and important concept in (modern) mathematics''
+		&ldquo;very pervasive and important concept in (modern) mathematics&rdquo;
 
 	</li>
 	<li>
-		&ldquo;important general theme having manifestations in almost every area of mathematics''
+		&ldquo;important general theme having manifestations in almost every area of mathematics&rdquo;
 
 	</li>
 	</ul>
@@ -682,7 +685,7 @@ $A[X_1,\ldots,X_n]^{S_n}$
 	<li>
 		<i>dual</i> of normed space
 is space of bounded linear functionals on the space
-(page~<a href="#page:Dual-of-normed-spaces">here</a>)
+(page&nbsp;<a href="#page:Dual-of-normed-spaces">here</a>)
 
 	</li>
 	<li>
@@ -1212,7 +1215,7 @@ $$
 	
 
 
-for random vector $X$ (page~<a href="#page:random-variables">here</a> for definition)
+for random vector $X$ (page&nbsp;<a href="#page:random-variables">here</a> for definition)
 
 $$
 
@@ -2288,7 +2291,7 @@ $$
 <ul>
 <li>
 	note that <span class="eemph">all these can be further generalized
-as in page~\pageref{page:Cauchy-Schwarz inequality - generalization}</span>
+as in page&nbsp;<a href="#page:Cauchy-Schwarz---inequality-------generalization">here</a></span>
 
 </li>
 </ul>
@@ -2487,7 +2490,7 @@ a \equiv b \Mod{n}
 
 $$
 
-read as &ldquo;<span class="define">$a$ congruent to $b$ mod $n$</span>''
+read as &ldquo;<span class="define">$a$ congruent to $b$ mod $n$</span>&rdquo;
 
 </div>
 <ul>
@@ -2672,8 +2675,8 @@ before extracting and presenting the idea on its own right
 </li>
 <li>
 	<i>e.g.</i>,
-Galois used &ldquo;quotient group'' only implicitly in his 1830's investigation,
-and it had to wait until 1889 to be explicitly presented as &ldquo;abstract quotient group''
+Galois used &ldquo;quotient group&rdquo; only implicitly in his 1830's investigation,
+and it had to wait until 1889 to be explicitly presented as &ldquo;abstract quotient group&rdquo;
 by Ho&#776;lder
 
 </li>
@@ -4819,7 +4822,7 @@ respectively
 	</li>
 	<li>
 		for set $S$, $\Map(S,\reals)$
-(page~<a href="#page:Notations">here</a>)
+(page&nbsp;<a href="#page:Notations">here</a>)
 is a commutative ring
 
 	</li>
@@ -5313,7 +5316,7 @@ is ideal of $A$
 
 </li>
 <li>
-	simply say &ldquo;homeomorphism'' if reference to ring is clear
+	simply say &ldquo;homeomorphism&rdquo; if reference to ring is clear
 
 </li>
 </ul>
@@ -5351,9 +5354,9 @@ which satisfy all requirements for ring,
 called <span class="define">factor ring</span> or <span class="define">residue class ring</span>,
 denoted by <span class="notation">$A/\ideal{a}$</span>;
 cosets in $A/\ideal{a}$,
-called <span class="define">residue classes modulo \ideal{a}</span>,
+called <span class="define">residue classes modulo $\ideal{a}$</span>,
 and each coset $x+\ideal{a}$
-called <span class="define">residue class of $x$ modulo \ideal{a}</span>
+called <span class="define">residue class of $x$ modulo $\ideal{a}$</span>
 
 </div>
 <ul>
@@ -5623,7 +5626,7 @@ $A$,
 said to have <span class="define">characteristic $p$</span>,
 in which case,
 $A$ contains (isomorphic image of) $\integers/p\integers$ as subring,
-abbreviated by <span class="define">\primefield{p}</span>
+abbreviated by <span class="define">$\primefield{p}$</span>
 
 </div>
 
@@ -5690,7 +5693,7 @@ or $\primefield{p}$ if $K$ has characteristic $p$
 <li>
 	every ideal of $\integers$ is principal,
 <i>i.e.</i>, either $\{0\}$ or $n\integers$ for some $n\in\naturals$
-(refer to page~<a href="#page:nonzero---ideals---of---integers---are---principal">here</a>)
+(refer to page&nbsp;<a href="#page:nonzero---ideals---of---integers---are---principal">here</a>)
 
 </li>
 <li>
@@ -5737,7 +5740,7 @@ is <i>field</i> and denoted by <span class="notation">$\primefield{p}$</span>
 
 
 for $n>1$,
-order of <a href="#definition:divison---rings">divison ring</a> of $\integers/n\integers$,
+order of <a href="#definition:division---ring">division ring</a> of $\integers/n\integers$,
 called <span class="define">Euler phi-function</span>,
 denoted by <span class="notation">$\varphi(n)$</span>;
 if prime factorization of $n$ is
@@ -6264,7 +6267,7 @@ for prime ideal $\ideal{p}$ of ring $A$
 and
 surjective canonical map $\varphi: A \to A/\ideal{p}$,
 reduction map $\varphi f$ for $f\in A[X]$,
-sometimes called <span class="define">reduction of $f$ modulo \ideal{p}</span>
+sometimes called <span class="define">reduction of $f$ modulo $\ideal{p}$</span>
 
 </div>
 
@@ -7062,7 +7065,7 @@ are finite
 
 for field $k$, its extension field $E$, and $\alpha_1,\ldots, \alpha_n \in E$,
 smallest subfield containing $k$ and $\alpha_1$, &hellip;, $\alpha_n$,
-said to be <span class="define">finitely generated over $k$ by $\alpha_1$, \ldots, $\alpha_n$</span>,
+said to be <span class="define">finitely generated over $k$ by $\alpha_1$, $\ldots$, $\alpha_n$</span>,
 denoted by <span class="notation">$k(\alpha_1,\ldots, \alpha_n)$</span>
 
 </div>
@@ -7721,7 +7724,7 @@ is algebraic closure of $\rationals$, <i>i.e.</i>, $\algclosure{\rationals}$
 
 	</li>
 	<li>
-		<i>\algclosure{\rationals}\ is countable</i>
+		<i>$\algclosure{\rationals}$ is countable</i>
 
 	</li>
 	</ul>
@@ -8127,7 +8130,7 @@ separable extensions form distinguished class of extensions
 for field, $k$,
 compositum of all separable extensions of $k$ in given algebraic closure $\algclosure{k}$,
 called <span class="define">separable closure of $k$</span>,
-denoted by <span class="notation">$k^\mathrm{s}$ or \sepclosure{k}</span>
+denoted by <span class="notation">$k^\mathrm{s}$ or $\sepclosure{k}$</span>
 
 </div>
 <div class="definition" id="definition:conjugates---of---fields" data-name="conjugates of fields">
@@ -8135,7 +8138,7 @@ denoted by <span class="notation">$k^\mathrm{s}$ or \sepclosure{k}</span>
 for algebraic field extension, $E/k$,
 and embedding of $E$, $\sigma$, in $\algclosure{k}$ over $k$,
 $E^\sigma$,
-called <span class="define">conjugate of $E$ in \algclosure{k}</span>
+called <span class="define">conjugate of $E$ in $\algclosure{k}$</span>
 
 </div>
 <ul>
@@ -8154,7 +8157,7 @@ distinct embeddings, $\sigma_1$, &hellip;, $\sigma_r$ of $k(\alpha)$ into $\algc
 $\alpha^{\sigma_1}$,
 &hellip;,
 $\alpha^{\sigma_r}$,
-called <span class="define">conjugates of $\alpha$ in \algclosure{k}</span>
+called <span class="define">conjugates of $\alpha$ in $\algclosure{k}$</span>
 
 </div>
 <ul>
@@ -8223,9 +8226,9 @@ such that $F=\finitefield{p}{n}$
 </div>
 <div class="corollary" id="corollary:finite---field---extensions" data-name="finite field extensions">
 	
-for finite field, , and integer, $m\geq1$,
+for finite field, $\finitefield{p}{n}$, and integer, $m\geq1$,
 exists one and only one extension of degree, $m$,
-which is 
+which is $\finitefield{p}{mn}$
 
 </div>
 <div class="theorem" id="theorem:multiplicative---group---of---finite---field" data-name="multiplicative group of finite field">
@@ -8252,36 +8255,36 @@ called <span class="define">Frobenius mapping</span>
 </div>
 <ul>
 <li>
-	 is (ring) homeomorphism
-with $\Ker \frobmap{p}{n} = \{0\}$ since  is field,
+	$\frobmap{p}{n}$ is (ring) homeomorphism
+with $\Ker \frobmap{p}{n} = \{0\}$ since $\finitefield{p}{n}$ is field,
 thus is injective (<a href="#proposition:injectivity---of---field---homeomorphism"></a>),
-and surjective because  is finite,
+and surjective because $\finitefield{p}{n}$ is finite,
 
 </li>
 <li>
-	thus,  is <i>isomorphism
-leaving \primefield{p}\ fixed</i>
+	thus, $\frobmap{p}{n}$ is <i>isomorphism
+leaving $\primefield{p}$ fixed</i>
 
 </li>
 </ul>
 <div class="theorem" id="theorem:group---of---automorphisms---of---finite---fields" data-name="group of automorphisms of finite fields">
 	
-group of automorphisms of 
+group of automorphisms of $\finitefield{p}{n}$
 is cyclic of degree $n$,
-generated by 
+generated by $\frobmap{p}{n}$
 
 </div>
 <div class="theorem" id="theorem:group---of---automorphisms---of---finite---fields---over---another---finite---field" data-name="group of automorphisms of finite fields over another finite field">
 	
 for prime number, $p$, and integers, $m,n\geq1$,
 in any $\algclosure{\primefield{p}}$,
- is contained in 
+$\finitefield{p}{n}$ is contained in $\finitefield{p}{m}$
 if and only if
 $n$ divides $m$,
 <i>i.e.</i>, exists $d\in\integers$ such that $m=dn$,
 in which case,
- is <i>normal and separable</i> over 
-group of automorphisms of  over 
+$\finitefield{p}{m}$ is <i>normal and separable</i> over $\finitefield{p}{n}$
+group of automorphisms of $\finitefield{p}{m}$ over $\finitefield{p}{n}$
 is cyclic of order, $d$,
 generated by $\frobmap{p}{m}^n$
 
@@ -8601,7 +8604,7 @@ two intermediate fields, $F_1$ and $F_2$,
 $$
 
 F_1\subset F_2
-\mbox{ \iaoi\ }
+\mbox{ if and only if }
 G(K/F_2)\subset G(K/F_1)
 
 $$
@@ -9281,7 +9284,7 @@ $f$ is bijective
 	for sequence, $\seq{A_n}$, of subsets of $X$
 	<ul>
 	<li>
-		<span class="define">limit superior or limsup of \seq{A_n}</span>, defined by
+		<span class="define">limit superior or limsup of $\seq{A_n}$</span>, defined by
 
 
 
@@ -9294,7 +9297,7 @@ $$
 
 	</li>
 	<li>
-		<span class="define">limit inferior or liminf of \seq{A_n}</span>, defined by
+		<span class="define">limit inferior or liminf of $\seq{A_n}$</span>, defined by
 
 
 
@@ -9509,7 +9512,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 	</li>
 	<li>
-		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$''
+		<span class="define">partial ordering</span> if transitive and antisymmetric, <i>e.g.</i>, &ldquo;$\subset$&rdquo;
 
 
 
@@ -9522,7 +9525,7 @@ denoted by <span class="notation">$\relxy{x}{y}$</span>
 
 		<ul>
 		<li>
-			<i>e.g.</i>, &ldquo;$\geq$'' linearly orders $\reals$ while &ldquo;$\subset$'' does not $\powerset(X)$
+			<i>e.g.</i>, &ldquo;$\geq$&rdquo; linearly orders $\reals$ while &ldquo;$\subset$&rdquo; does not $\powerset(X)$
 
 		</li>
 		</ul>
@@ -10202,7 +10205,7 @@ through the operations of countable union, countable intersection, and relative 
 		</li>
 		<li>
 			 smallest $\sigma$-algebra containing all open intervals
-(due to statement on page~<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
+(due to statement on page&nbsp;<a href="#page:open-set-in-reals-is-union-of-countable-collection-of-disjoint-open-intervals">here</a>)
 
 		</li>
 		</ul>
@@ -10582,15 +10585,15 @@ $$
 	note
 	<ul>
 	<li>
-		every open set is disjoint countable union of open intervals (page~<a href="#page:open-closed-fact">here</a>)
+		every open set is disjoint countable union of open intervals (page&nbsp;<a href="#page:open-closed-fact">here</a>)
 
 	</li>
 	<li>
-		disjoint countable union of measurable sets is measurable (page~<a href="#page:measurable-sets">here</a>)
+		disjoint countable union of measurable sets is measurable (page&nbsp;<a href="#page:measurable-sets">here</a>)
 
 	</li>
 	<li>
-		open intervals are measurable (page~<a href="#page:measurable-sets">here</a>)
+		open intervals are measurable (page&nbsp;<a href="#page:measurable-sets">here</a>)
 
 	</li>
 	</ul>
@@ -10604,11 +10607,11 @@ $$
 	also
 	<ul>
 	<li>
-		collection of measurable sets is $\sigma$-algebra (page~<a href="#page:measurable-sets">here</a>)
+		collection of measurable sets is $\sigma$-algebra (page&nbsp;<a href="#page:measurable-sets">here</a>)
 
 	</li>
 	<li>
-		every open set is Borel set and Borel sets are $\sigma$-algebra (page~<a href="#page:borel-algebra">here</a>)
+		every open set is Borel set and Borel sets are $\sigma$-algebra (page&nbsp;<a href="#page:borel-algebra">here</a>)
 
 	</li>
 	</ul>
@@ -10939,7 +10942,7 @@ $$
 </li>
 </ul>
 
-<h3>Characteristic \& simple functions</h3>
+<h3>Characteristic &amp; simple functions</h3>
 
 <div id="page:Characteristic---and---simple---functions"></div>
 <ul>
@@ -10999,7 +11002,7 @@ where $A_i = \set{x}{x= a_i}$
 $$
 
 (\forall \epsilon>0)
-(\exists \{I_i: \mbox{open\ interval}\}_{i=1}^n)
+(\exists \{I_i: \mbox{open interval}\}_{i=1}^n)
 (\mu^\ast(E \Delta (\cup I_n)) < \epsilon)
 
 $$
@@ -11057,7 +11060,7 @@ $$
 <ul>
 <li>
 	<span class="name-font">Egoroff theorem -</span> provides stronger version of third statement
-on page~<a href="#page:littlewood:three:principles">here</a>
+on page&nbsp;<a href="#page:littlewood:three:principles">here</a>
 
 $$
 \begin{eqnarray*}
@@ -11404,8 +11407,8 @@ $$
 
 	<ul>
 	<li>
-		note $\lim f_n$ is measurable (page~<a href="#page:measurable:function:facts">here</a>),
-hence $f$ is measurable (page~<a href="#page:almost:everywhere">here</a>)
+		note $\lim f_n$ is measurable (page&nbsp;<a href="#page:measurable:function:facts">here</a>),
+hence $f$ is measurable (page&nbsp;<a href="#page:almost:everywhere">here</a>)
 
 	</li>
 	</ul>
@@ -11585,8 +11588,8 @@ $$
 	<span class="name-font">Lebesgue convergence theorem -</span>
 for measurable $g$ integrable on measurable set, $E$,
 and measurable sequence $\seq{f_n}$ converging to $f$ with $|f_n|<g$ a.e. on $E$,
-($f$ is measurable (page~<a href="#page:measurable:function:facts">here</a>),
-every $f_n$ is integrable (page~<a href="#integrable:nonnegative:function">here</a>))
+($f$ is measurable (page&nbsp;<a href="#page:measurable:function:facts">here</a>),
+every $f_n$ is integrable (page&nbsp;<a href="#integrable:nonnegative:function">here</a>))
 and
 
 
@@ -11624,8 +11627,8 @@ $$
 $$
 
 then
-($f$ is measurable (page~<a href="#page:measurable:function:facts">here</a>),
-every $f_n$ is integrable (page~<a href="#integrable:nonnegative:function">here</a>))
+($f$ is measurable (page&nbsp;<a href="#page:measurable:function:facts">here</a>),
+every $f_n$ is integrable (page&nbsp;<a href="#integrable:nonnegative:function">here</a>))
 and
 
 $$
@@ -11643,9 +11646,9 @@ $$
 
 <ul>
 <li>
-	Fatou's lemma (page~<a href="#page:integral:nonneg:facts">here</a>),
-monotone convergence theorem (page~<a href="#page:integral:nonneg:facts">here</a>),
-Lebesgue convergence theorem (page~<a href="#page:lebesgue-integral-facts-2">here</a>),
+	Fatou's lemma (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+monotone convergence theorem (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+Lebesgue convergence theorem (page&nbsp;<a href="#page:lebesgue-integral-facts-2">here</a>),
 <i>all</i>
 state that under suitable conditions, we say something about
 
@@ -11667,7 +11670,7 @@ $$
 </li>
 <li>
 	Fatou's lemma requires weaker condition than Lebesgue convergence theorem, <i>i.e.</i>,
-only requires &ldquo;bounded below'' whereas Lebesgue converges theorem also requires &ldquo;bounded above''
+only requires &ldquo;bounded below&rdquo; whereas Lebesgue converges theorem also requires &ldquo;bounded above&rdquo;
 
 $$
 
@@ -11713,7 +11716,7 @@ $$
 
 </li>
 <li>
-	thus, third statement on page~<a href="#page:littlewood:three:principles">here</a> implies
+	thus, third statement on page&nbsp;<a href="#page:littlewood:three:principles">here</a> implies
 
 $$
 
@@ -11736,11 +11739,11 @@ exists $\seq{f_n}$ converging in measure to $f$ that does not converge to $f$ a.
 
 </li>
 <li>
-	Fatou's lemma (page~<a href="#page:integral:nonneg:facts">here</a>),
-monotone convergence theorem (page~<a href="#page:integral:nonneg:facts">here</a>),
-Lebesgue convergence theorem (page~<a href="#page:lebesgue-integral-facts-2">here</a>)
+	Fatou's lemma (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+monotone convergence theorem (page&nbsp;<a href="#page:integral:nonneg:facts">here</a>),
+Lebesgue convergence theorem (page&nbsp;<a href="#page:lebesgue-integral-facts-2">here</a>)
 <span class="eemph">remain valid!</span>
-even when &ldquo;convergence a.e.'' replaced by &ldquo;convergence in measure''
+even when &ldquo;convergence a.e.&rdquo; replaced by &ldquo;convergence in measure&rdquo;
 
 </li>
 </ul>
@@ -12139,7 +12142,7 @@ $$
 
 	<ul>
 	<li>
-		$L^p$ version of Littlewood's second principle (page~<a href="#page:littlewood:three:principles">here</a>)
+		$L^p$ version of Littlewood's second principle (page&nbsp;<a href="#page:littlewood:three:principles">here</a>)
 <div id="page:normed---space---version---of---Littlewood's---second---principle"></div>
 
 
@@ -12740,7 +12743,7 @@ called <span class="define">uniform property</span>
 
 </li>
 <li>
-	uniform properties are <i>not</i> topological properties, <i>e.g.</i>, $h$ on page~<a href="#page:uniform-continuity-metric-spaces">here</a>
+	uniform properties are <i>not</i> topological properties, <i>e.g.</i>, $h$ on page&nbsp;<a href="#page:uniform-continuity-metric-spaces">here</a>
 	<ul>
 	<li>
 		is <span class="define">homeomorphism</span> between incomplete space $[0,1)$ and complete space $\preals$
@@ -12884,13 +12887,13 @@ called <span class="define">subspace</span> of $\metrics{X}{\rho}$
 	motivation - want metric spaces where
 	<ul>
 	<li>
-		conclusion of Heine-Borel theorem (page~<a href="#page:heine-borel-theorem">here</a>) are valid
+		conclusion of Heine-Borel theorem (page&nbsp;<a href="#page:heine-borel-theorem">here</a>) are valid
 
 	</li>
 	<li>
 		many properties of $[0,1]$ are true, <i>e.g.</i>,
 Bolzano-Weierstrass property
-(page~<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
+(page&nbsp;<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
 
 	</li>
 	</ul>
@@ -12985,7 +12988,7 @@ if every sequence has convergent subsequence
 </li>
 <li>
 	<span class="fact-font">$X$ has Bolzano-Weierstrass property
-\iaoi\
+if and only if
 sequentially compact</span>
 
 
@@ -13016,7 +13019,7 @@ sequentially compact</span>
 </li>
 <li>
 	compact metric spaces have corresponding to some of those of complete metric spaces
-(compare with statements on page~<a href="#page:subspaces">here</a>)
+(compare with statements on page&nbsp;<a href="#page:subspaces">here</a>)
 	<ul>
 	<li>
 		every compact subset of metric space is closed <i>and bounded</i>
@@ -13045,7 +13048,7 @@ sequentially compact</span>
 </li>
 <li>
 	equivalently, compact metric space has Bolzano-Weierstrass property
-(page~<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
+(page&nbsp;<a href="#page:bolzano-weierstrass-property-and-sequential-compactness">here</a>)
 
 </li>
 </ul>
@@ -13116,7 +13119,7 @@ imply the following equivalent statements
 
 </li>
 <li>
-	hence, can drop <i>sequentially</i> in every statement on page~<a href="#page:sequentially-compact-metric-spaces-facts">here</a>,
+	hence, can drop <i>sequentially</i> in every statement on page&nbsp;<a href="#page:sequentially-compact-metric-spaces-facts">here</a>,
 <i>i.e.</i>,
 	<ul>
 	<li>
@@ -13149,11 +13152,11 @@ has <i>Lebesgue number</i>
 	compact subset of metric space is <i>closed and bounded</i>
 	<ul>
 	<li>
-		hence, Heine-Borel theorem (page~<a href="#page:heine-borel-theorem">here</a>) implies
+		hence, Heine-Borel theorem (page&nbsp;<a href="#page:heine-borel-theorem">here</a>) implies
 
 	</li>
 	<li>
-		 <span class="fact-font">set of $\reals$ is compact \iaoi\ closed and bounded</span>
+		 <span class="fact-font">set of $\reals$ is compact if and only if closed and bounded</span>
 
 	</li>
 	</ul>
@@ -13168,7 +13171,7 @@ has <i>Lebesgue number</i>
 	thus, <span class="eemph">compactness can be viewed as absolute type of closedness</span>
 	<ul>
 	<li>
-		 refer to page~<a href="#page:Compact-spaces---facts">here</a> for exactly same comments for general topological spaces
+		 refer to page&nbsp;<a href="#page:Compact-spaces---facts">here</a> for exactly same comments for general topological spaces
 
 	</li>
 	</ul>
@@ -13281,7 +13284,7 @@ $$
 is dense
 	<ul>
 	<li>
-		 refer to page~<a href="#page:locally-compact-space-version-of-Baire-theorem">here</a>
+		 refer to page&nbsp;<a href="#page:locally-compact-space-version-of-Baire-theorem">here</a>
 for locally compact space version of Baire theorem
 
 	</li>
@@ -13301,7 +13304,7 @@ union of countable collection of nowhere dense subsets
 </li>
 <li>
 	Baire category theorem is <i>unusual</i> in that
-<i>uniform property, \ie, completeness of metric spaces,
+<i>uniform property, <i>i.e.</i>, completeness of metric spaces,
 implies purely topological nature</i>&nbsp;(footnote &ndash; 
 &ldquo;no nonempty open subset of complete metric space is of first category&rdquo;
 is purely topological nature
@@ -13319,7 +13322,7 @@ then neither is any nonempty open subset of the other space
 <ul>
 <li>
 	metric or topological spaces with property that
-&ldquo;no nonempty open subset of complete metric space is of first category'',
+&ldquo;no nonempty open subset of complete metric space is of first category&rdquo;,
 said to be <span class="define">of second category everywhere</span>
 (with respect to themselves)
 
@@ -13332,7 +13335,7 @@ said to be <span class="define">of second category everywhere</span>
 </li>
 <li>
 	locally compact Hausdorff spaces are of second category everywhere, too
-(refer to page~<a href="#page:Locally-compact-Hausdorff-spaces">here</a> for definition of locally compact Hausdorff spaces)
+(refer to page&nbsp;<a href="#page:Locally-compact-Hausdorff-spaces">here</a> for definition of locally compact Hausdorff spaces)
 
 	<ul>
 	<li>
@@ -13380,7 +13383,7 @@ follow directly from <i>local compactness</i>
 
 </li>
 <li>
-	sets of first category regards as &ldquo;small'' sets
+	sets of first category regards as &ldquo;small&rdquo; sets
 
 	<ul>
 	<li>
@@ -13671,11 +13674,11 @@ if every open set containing $x$ meets $E$,
 <ul>
 <li>
 	for subset of $\topos{X}{J}$, $A$,
-define <span class="define">topology \tS\ for</span> $A$
+define <span class="define">topology $\tS$ for</span> $A$
 with $\tS = \set{A\cap O}{O \in \tJ}$
 	<ul>
 	<li>
-		$\tS$ called <span class="define">topology inherited from \tJ</span>
+		$\tS$ called <span class="define">topology inherited from $\tJ$</span>
 
 	</li>
 	<li>
@@ -13846,7 +13849,7 @@ $\cap_\alpha \tJ_\alpha$ is topology
 	for nonempty set, $X$, and any collection of subsets of $X$, $\coll$
 	<ul>
 	<li>
-		<span class="fact-font">exists weakest topology containing \coll,</span> <i>i.e.</i>, weakest topology where all subsets in $\coll$ are open
+		<span class="fact-font">exists weakest topology containing $\coll$,</span> <i>i.e.</i>, weakest topology where all subsets in $\coll$ are open
 
 	</li>
 	<li>
@@ -14031,7 +14034,7 @@ exists countable base for the space
 	<ul>
 	<li>
 		every metric space satisfies second axiom of countability
-if and only if separable (refer to page~<a href="#page:dense-sets-and-separability-metric-spaces">here</a> for definition of separability)
+if and only if separable (refer to page&nbsp;<a href="#page:dense-sets-and-separability-metric-spaces">here</a> for definition of separability)
 
 
 
@@ -14272,7 +14275,7 @@ all functions in $\collk{F}$ is continuous
 	<ul>
 	<li>
 		it is weakest topology containing
-- refer to page~<a href="#page:topological-spaces-stronger-and-weaker-topologies">here</a>
+- refer to page&nbsp;<a href="#page:topological-spaces-stronger-and-weaker-topologies">here</a>
 
 $$
 
@@ -14615,7 +14618,7 @@ when denoting discrete topology with countable set also by $\naturals$
 with $(\forall x\neq y\in X)(\exists f\in\collk{F})(f(x)\neq f(y))$
 	<ul>
 	<li>
-		can define <i>one-to-one mapping of \collk{F}\ into $I^X$</i>
+		can define <i>one-to-one mapping of $\collk{F}$ into $I^X$</i>
 with $f(x)$ as $x$-th coordinate of $f$
 		<ul>
 		<li>
@@ -14636,7 +14639,7 @@ with $f(x)$ as $x$-th coordinate of $f$
 with $f(x)$ as $f$-th coordinate of $x$
 		<ul>
 		<li>
-			 topology of $X$ as subspace of $I^\collk{F}$ is <i>weak topology generated by \collk{F}</i>
+			 topology of $X$ as subspace of $I^\collk{F}$ is <i>weak topology generated by $\collk{F}$</i>
 
 		</li>
 		<li>
@@ -14670,7 +14673,7 @@ then <i>$X$ is homeomorphic to image of $I^\collk{F}$</i>
 
 <ul>
 <li>
-	compactness for metric spaces (page~<a href="#page:Compact-metric-spaces">here</a>)
+	compactness for metric spaces (page&nbsp;<a href="#page:Compact-metric-spaces">here</a>)
 can be generalized to topological spaces
 	<ul>
 	<li>
@@ -14698,7 +14701,7 @@ has finite subcovering
 
 	</li>
 	<li>
-		thus, Heine-Borel (page~<a href="#page:heine-borel-theorem">here</a>) says every closed and bounded subset of $\reals$
+		thus, Heine-Borel (page&nbsp;<a href="#page:heine-borel-theorem">here</a>) says every closed and bounded subset of $\reals$
 is compact
 
 	</li>
@@ -14737,7 +14740,7 @@ has nonempty intersection
 
 </li>
 <li>
-	 refer to page~<a href="#page:Compact-metric-spaces---other-facts">here</a> for exactly the same comments for metric spaces
+	 refer to page&nbsp;<a href="#page:Compact-metric-spaces---other-facts">here</a> for exactly the same comments for metric spaces
 
 </li>
 <li>
@@ -15132,7 +15135,7 @@ is dense
 	<ul>
 	<li>
 		analogue of Baire theorem for complete metric spaces
-(refer to page~<a href="#page:Baire-theorem">here</a> for Baire theorem)
+(refer to page&nbsp;<a href="#page:Baire-theorem">here</a> for Baire theorem)
 
 	</li>
 	</ul>
@@ -15382,7 +15385,7 @@ both topological and algebraic structure
 	examples include
 	<ul>
 	<li>
-		$L^p$ with $1\leq p\leq \infty$ (page~<a href="#page:Banach-space">here</a>),
+		$L^p$ with $1\leq p\leq \infty$ (page&nbsp;<a href="#page:Banach-space">here</a>),
 
 	</li>
 	<li>
@@ -15559,8 +15562,8 @@ isometrical isomorphism merely amounts to <i>element renaming</i>
 
 </li>
 <li>
-	<span class="fact-font">space of all bounded linear operators from {normed vector space} to {Banach space}
-is {Banach space}</span>
+	<span class="fact-font">space of all bounded linear operators from normed vector space to Banach space
+is Banach space</span>
 
 
 </li>
@@ -15655,7 +15658,7 @@ denoted by <span class="notation">$X^\ast$</span>
 
 </li>
 <li>
-	every dual is Banach space (refer to page~<a href="#page:Properties-of-linear-operators">here</a>)
+	every dual is Banach space (refer to page&nbsp;<a href="#page:Properties-of-linear-operators">here</a>)
 
 </li>
 <li>
@@ -15663,7 +15666,7 @@ denoted by <span class="notation">$X^\ast$</span>
 	<ul>
 	<li>
 		exists natural representation of bounded linear functional on $L^p$ by $L^q$
-(by Riesz representation theorem on page~<a href="#page:Riesz-representation-theorem">here</a>)
+(by Riesz representation theorem on page&nbsp;<a href="#page:Riesz-representation-theorem">here</a>)
 
 	</li>
 	</ul>
@@ -15703,7 +15706,7 @@ $
 
 	</li>
 	<li>
-		by corollary on page~<a href="#page:Hahn-Banach-theorem">here</a>, there exists
+		by corollary on page&nbsp;<a href="#page:Hahn-Banach-theorem">here</a>, there exists
 $f\in X^\ast$ such that $f(x)=\|x\|$,
 then $\|f\|=1$, and $f(x)=\|x\|$, thus $\|\varphi(x)\| = \sup_{\|g\|=1, g\in X^\ast} g(x) \geq f(x) = \|x\|$
 
@@ -15748,7 +15751,7 @@ which is subspace of $X^{\ast\ast}$
 	$X^{\ast\ast}$ is complete, hence Banach space
 	<ul>
 	<li>
-		because bounded linear functional to $\reals$ (refer to page~<a href="#page:Properties-of-linear-operators">here</a>)
+		because bounded linear functional to $\reals$ (refer to page&nbsp;<a href="#page:Properties-of-linear-operators">here</a>)
 
 	</li>
 	</ul>
@@ -15756,7 +15759,7 @@ which is subspace of $X^{\ast\ast}$
 </li>
 <li>
 	thus, closure of $\varphi(X)$ in $X^{\ast\ast}$, $\closure{\varphi(X)}$, complete
-(refer to page~<a href="#page:subspaces">here</a>)
+(refer to page&nbsp;<a href="#page:subspaces">here</a>)
 
 </li>
 <li>
@@ -15886,7 +15889,7 @@ $
 	<span class="name-font">closed graph theorem -</span> linear transformation, $A$, from Banach space, $A$, to Banach space, $B$,
 with property that
 &ldquo;if $\seq{x_n}$ converges in $X$ to $x\in X$ and $\seq{Ax_n}$ converges in $Y$ to $y\in Y$,
-then $y=Ax$''
+then $y=Ax$&rdquo;
 is continuous
 	<ul>
 	<li>
@@ -16165,7 +16168,7 @@ for all finite $\collk{G}\subset\collF$ and $\epsilon>0$
 
 	</li>
 	<li>
-		basis satisfies properties on page~<a href="#page:Sufficient-and-necessarily-condition-for-topological-vector-spaces">here</a>,
+		basis satisfies properties on page&nbsp;<a href="#page:Sufficient-and-necessarily-condition-for-topological-vector-spaces">here</a>,
 hence, (above) weak topology makes <i>topological vector space</i>
 
 	</li>
@@ -16232,7 +16235,7 @@ all functionals in $X^{\ast\ast}$ are continuous
 is less useful than weak topology generated by $X$,
 <i>i.e.</i>, that generated by $\varphi(X)$
 where $\varphi$ is the natural embedding of $X$ into $X^{\ast\ast}$
-(refer to page~<a href="#page:Natural-isomorphism">here</a>)
+(refer to page&nbsp;<a href="#page:Natural-isomorphism">here</a>)
 
 </li>
 <li>
@@ -16953,7 +16956,7 @@ and $\|f\|=\|y\|$
 
 <ul>
 <li>
-	purpose of &ldquo;measure and integration'' slides
+	purpose of &ldquo;measure and integration&rdquo; slides
 	<ul>
 	<li>
 		abstract (out) most important properties of Lebesgue measure and Lebesgue integration
@@ -16998,7 +17001,7 @@ called <span class="define">measurable space</span>
 <div id="page:measure!measurable---spaces"></div>
 	<ul>
 	<li>
-		$A\in\algk{B}$, said to be <span class="define">measurable (with respect to \algk{B})</span>
+		$A\in\algk{B}$, said to be <span class="define">measurable (with respect to $\algk{B}$)</span>
 
 
 	</li>
@@ -17207,7 +17210,7 @@ said to be <span class="define">semifinite</span>
 </li>
 <li>
 	every $\sigma$-finite measure is semifinite measure
-while measure, $\mu_B$, on page~<a href="#page:interesting-(and-bizarre)-example">here</a>
+while measure, $\mu_B$, on page&nbsp;<a href="#page:interesting-(and-bizarre)-example">here</a>
 is not
 
 </li>
@@ -17325,7 +17328,7 @@ but measure can be extended on $\algC$ in more than one ways
 <li>
 	concept and properties of measurable functions in abstract measurable space
 almost identical with those of Lebesgue measurable functions
-(page~<a href="#title-page:measurable-functions">here</a>)
+(page&nbsp;<a href="#title-page:measurable-functions">here</a>)
 
 </li>
 <li>
@@ -17360,7 +17363,7 @@ almost identical with those of Lebesgue measurable functions
 </li>
 <li>
 	$f:X\to\ereals$ for which any one of above four statements holds,
-called <span class="define">measurable</span> or <span class="define">measurable with respect to \algB</span>
+called <span class="define">measurable</span> or <span class="define">measurable with respect to $\algB$</span>
 
 
 
@@ -17516,7 +17519,7 @@ such that $f\leq \alpha$ a.e. on $B_\alpha$ and $f\geq \alpha$ a.e. on $X\sim B_
 	many definitions and proofs of Lebesgue integral
 depend only on properties of Lebesgue measure
 which are also true for arbitrary measure in abstract measure space
-(page~<a href="#title-page:lebesgue-integral">here</a>)
+(page&nbsp;<a href="#title-page:lebesgue-integral">here</a>)
 
 </li>
 <li>
@@ -17577,13 +17580,13 @@ $f=g$ a.e. for measurable function, $g$
 <li>
 	but,
 <span class="fact-font">$f=g$ a.e. for measurable function, $g$,
-\iaoi\
+if and only if
 $f$ is measurable with respect to completion of $\mu$, $\bar{\mu}$</span>
 
 </li>
 <li>
 	<span class="eemph">natural class of functions to consider for integration theory are
-those measurable \wrt\ completion of $\mu$</span>
+those measurable with respect to completion of $\mu$</span>
 
 </li>
 <li>
@@ -17602,7 +17605,7 @@ unless otherwise specified
 <ul>
 <li>
 	for Lebesgue integral of nonnegative functions
-(page~<a href="#page:Lebesgue---integral---of---nonnegative---functions">here</a>)
+(page&nbsp;<a href="#page:Lebesgue---integral---of---nonnegative---functions">here</a>)
 	<ul>
 	<li>
 		first define integral for bounded measurable functions
@@ -17773,7 +17776,7 @@ $$
 
 $$
 
-said to be <span class="define">integral (over measurable set, $E$, \wrt\ $\mu$)</span>
+said to be <span class="define">integral (over measurable set, $E$, with respect to $\mu$)</span>
 
 
 </li>
@@ -17920,7 +17923,7 @@ sequence of measures, $\seq{\mu_n}$, defined on $\algB$, converging setwise to $
 and
 sequence of nonnegative functions, $\seq{f_n}$, each measurable with respect to $\mu_n$,
 converging pointwise to function, $f$, measurable with respect to $\mu$
-(compare with Fatou's lemma on page~<a href="#page:Fatou's---lemma!integral">here</a>)
+(compare with Fatou's lemma on page&nbsp;<a href="#page:Fatou's---lemma!integral">here</a>)
 
 $$
 
@@ -17941,7 +17944,7 @@ and
 sequences of functions, $\seq{f_n}$ and $\seq{g_n}$, each of $f_n$ and $g_n$, measurable with respect to $\mu_n$,
 converging pointwise to $f$ and $g$, measurable with respect to $\mu$, respectively,
 such that
-(compare with Lebesgue convergence theorem on page~<a href="#page:Lebesgue!convergence---theorem">here</a>)
+(compare with Lebesgue convergence theorem on page&nbsp;<a href="#page:Lebesgue!convergence---theorem">here</a>)
 
 $$
 
@@ -18183,7 +18186,7 @@ called <span class="define">outer measure</span>
 </li>
 <li>
 	set $E\subset X$ satisfying following property,
-said to be <span class="define">measurable \wrt\ $\mu^\ast$</span>
+said to be <span class="define">measurable with respect to $\mu^\ast$</span>
 
 
 $$
@@ -18231,7 +18234,7 @@ called <span class="define">measure on an algebra</span>
 
 </li>
 <li>
-	<i>measure on an algebra, \alg</i>, is measure if and only if $\alg$ is $\sigma$-algebra
+	<i>measure on an algebra, $\alg$</i>, is measure if and only if $\alg$ is $\sigma$-algebra
 
 </li>
 <li>
@@ -18515,7 +18518,7 @@ every function in $\Gamma$ is $\mu^\ast$-measurable
 
 </li>
 <li>
-	for <i>Carathe&#769;odory outer measure, $\mu^\ast$, for metric space, \metrics{X, \rho}</i>,
+	for <i>Carathe&#769;odory outer measure, $\mu^\ast$, for metric space, $\metrics{X}{\rho}$</i>,
 every closed set (hence every Borel set) is measurable with respect to $\mu^\ast$
 
 </li>
@@ -18555,8 +18558,8 @@ $$
 
 said to be <span class="define">measurable with respect to $\algF/\algF'$</span>
 
-(thus, measurable functions defined on page~<a href="#page:Lebesgue-measurable-functions">here</a>
-and page~<a href="#page:Measurable---functions">here</a>
+(thus, measurable functions defined on page&nbsp;<a href="#page:Lebesgue-measurable-functions">here</a>
+and page&nbsp;<a href="#page:Measurable---functions">here</a>
 can be said to be measurable with respect to $\collk{B}/\algR$)
 
 </li>
@@ -18597,7 +18600,7 @@ every component, $f_i:\Omega\to\reals$, is measurable with respect to $\algF/\al
 satisfying following properties,
 called <span class="define">probability measure</span>
 
-(refer to page~<a href="#page:measure!measurable---spaces">here</a> for resumblance with measurable spaces)
+(refer to page&nbsp;<a href="#page:measure!measurable---spaces">here</a> for resumblance with measurable spaces)
 	<ul>
 	<li>
 		$(\forall A\in\algk{F})(0\leq P(A)\leq 1)$
@@ -18805,8 +18808,8 @@ said to be <span class="define">independent</span>
 </li>
 <li>
 	<span class="fact-font">
-for independent indexed collection, \seq{\subsetset{A}_\lambda}, with every $\subsetset{A}_\lambda$ being $\pi$-sytem,
-\seq{\sigma(\subsetset{A}_\lambda)} are independent
+for independent indexed collection, $\seq{\subsetset{A}_\lambda}$, with every $\subsetset{A}_\lambda$ being $\pi$-sytem,
+$\seq{\sigma(\subsetset{A}_\lambda)}$ are independent
 </span>
 <div id="page:pi-system-induces-independent-sigma-algebras"></div>
 
@@ -18876,7 +18879,7 @@ $$
 
 $$
 
-called <span class="define">tail $\sigma$-algebra associated with \seq{A_n}</span>;
+called <span class="define">tail $\sigma$-algebra associated with $\seq{A_n}$</span>;
 its lements are called <span class="define">tail events</span>
 
 
@@ -19066,7 +19069,7 @@ $$
 </li>
 <li>
 	
-(use conventions in page~<a href="#page:Some---conventions">here</a> for extended real values)
+(use conventions in page&nbsp;<a href="#page:Some---conventions">here</a> for extended real values)
 
 </li>
 <li>
@@ -19351,7 +19354,7 @@ $$
 </li>
 <li>
 	
-(refer to statement on page~<a href="#page:probability-measures-agreeing-on-P-agree-on-sigma-P">here</a>)
+(refer to statement on page&nbsp;<a href="#page:probability-measures-agreeing-on-P-agree-on-sigma-P">here</a>)
 	<ul>
 	<li>
 		note, though, $F$ does not need to differentiate to $f$ everywhere;
@@ -19507,7 +19510,7 @@ said to be <span class="define">independent</span>
 </li>
 <li>
 	
-(refer to page~<a href="#probability---spaces!independence!of---collection---of---classes---of---events">here</a> for
+(refer to page&nbsp;<a href="#probability---spaces!independence!of---collection---of---classes---of---events">here</a> for
 independence of collections of subsets)
 	<ul>
 	<li>
@@ -20268,13 +20271,13 @@ $$
 \begin{eqnarray*}
 
 &&
-X_n \to X \mbox{ a.s., \ie, } X_n \mbox{ converge to } X \mbox{ with probability $1$}
+X_n \to X \mbox{ a.s., i.e., } X_n \mbox{ converge to } X \mbox{ with probability $1$}
 \\
 &\Rightarrow&
 X_n \mbox{ converge to } X \mbox{ in probability}
 \\
 &\Rightarrow&
-X_n \Rightarrow X \mbox{, \ie, } X_n \mbox{ converge to } X \mbox{ in distribution},
+X_n \Rightarrow X \mbox{, i.e., } X_n \mbox{ converge to } X \mbox{ in distribution},
 
 \end{eqnarray*}
 $$
@@ -20336,7 +20339,7 @@ $$
 
 $$
 
-X_n\Rightarrow X, \mbox{\ie, $X_n$ converge in distribution}
+X_n\Rightarrow X, \mbox{i.e., $X_n$ converge in distribution}
 
 $$
 
@@ -20344,7 +20347,7 @@ if and only if
 
 $$
 
-F_n\Rightarrow F, \mbox{\ie, $F_n$ converge weakly}
+F_n\Rightarrow F, \mbox{i.e., $F_n$ converge weakly}
 
 $$
 
@@ -21721,7 +21724,7 @@ called <span class="define">extended real-value extension of $f$</span>
 <ul>
 <li>
 	using extended real-value extensions of convex functions,
-can drop &ldquo;$\dom f$'' in equations,
+can drop &ldquo;$\dom f$&rdquo; in equations,
 <i>e.g.</i>,
 	<ul>
 	<li>
@@ -22668,7 +22671,7 @@ $$
 </li>
 </ul>
 
-<h3>Convex functions \wrt\ generalized inequalities</h3>
+<h3>Convex functions with respect to generalized inequalities</h3>
 
 <div class="definition" id="definition:$K$-convex---functions" data-name="$K$-convex functions">
 	
@@ -22809,7 +22812,7 @@ where $x$ is <span class="define">optimization variable</span>
 	<li>
 		$\fobj$, $\fie$, and $\feq$ are
 <span class="define">objective function</span>,
-<span class="define">inequality \& equality contraint function</span>
+<span class="define">inequality &amp; equality contraint function</span>
 
 	</li>
 	<li>
@@ -24233,7 +24236,13 @@ said to be <span class="define">dual feasible</span>
 
 $$
 
-\lssollineqs{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^Tx
+	\\
+	\mbox{subject to} &
+		Ax=b
+\end{array}
 
 $$
 
@@ -24248,7 +24257,7 @@ $$
 
 $$
 
-\lssollineqs{dual fcn}
+g(\nu) = -\frac{1}{4} \nu^TAA^T\nu - b^T\nu
 
 $$
 
@@ -24496,7 +24505,15 @@ is $\set{\nu}{\|A^T\nu\|_\ast \leq1}$
 
 $$
 
-\entmax{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		\sum_{i=1}^n x_i\log x_i
+	\\
+	\mbox{subject to} &
+		Ax \preceq b
+	\\ &
+		\ones^T x = 1
+\end{array}
 
 $$
 
@@ -24512,7 +24529,7 @@ where domain of objective function is $\pprealk{n}$
 
 $$
 
-g(\lambda,\nu) = \entmax{dual fcn}
+g(\lambda,\nu) = -b^T\lambda -\nu - \exp(-\nu-1)\sum_{i=1}^n \exp(a_i^T\lambda)
 
 $$
 
@@ -24528,7 +24545,15 @@ where $a_i$ is $i$-th column vector of $A$
 
 $$
 
-\minvolcovering{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		- \log \det X
+	\\
+	\mbox{subject to} &
+		a_i^T X a_i \leq 1
+		\quad
+		i=1,\ldots,m
+\end{array}
 
 $$
 
@@ -24545,7 +24570,12 @@ where domain of objective function is $\posdefset{n}$
 $$
 
 g(\lambda)
-= \minvolcovering{dual fcn}
+= \left\{\begin{array}{ll}
+	\log \det (\sum_{i=1}^m \lambda_i a_ia_i^T) - \ones^T\lambda + n
+		& \sum_{i=1}^m \lambda_i a_ia_i^T \succ 0
+	\\
+	-\infty & \mbox{otherwise}
+\end{array}\right.
 
 $$
 
@@ -24621,7 +24651,7 @@ associated with problem in <a href="#definition:optimization---problems"></a>
 
 	</li>
 	<li>
-		<span class="define">dual feasibility</span> defined in page~<a href="#page:dual---feasible">here</a>,
+		<span class="define">dual feasibility</span> defined in page&nbsp;<a href="#page:dual---feasible">here</a>,
 <i>i.e.</i>, $(\lambda,\nu)$ satisfying
 $
 \lambda \succeq 0 \quad g(\lambda,\nu) > -\infty
@@ -24725,12 +24755,12 @@ g(\lambda,\nu) = \left\{\begin{array}{ll}
 
 $$
 
-(refer to page~<a href="#page:dual---function---of---standard---form---LP">here</a>
+(refer to page&nbsp;<a href="#page:dual---function---of---standard---form---LP">here</a>
 for Lagrange dual function)
 		<ul>
 		<li>
 			can make dual feasibility explicit by adding it to constraints
-as mentioned on page~<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
+as mentioned on page&nbsp;<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
 
 $$
 
@@ -24859,7 +24889,7 @@ $$
 		<ul>
 		<li>
 			can make dual feasibility explicit by adding it to constraints
-as mentioned on page~<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
+as mentioned on page&nbsp;<a href="#page:make---implicit---dual---feasibility---explicit">here</a>
 
 $$
 
@@ -25029,7 +25059,13 @@ $$
 
 $$
 
-\noncvxquadprob{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^TAx + 2b^T x
+	\\
+	\mbox{subject to} &
+		x^T x \leq 1
+\end{array}
 
 $$
 
@@ -25055,7 +25091,12 @@ $$
 
 g(\lambda)
 =
-\noncvxquadprob{dual fcn}
+\left\{\begin{array}{ll}
+	-b^T(A+\lambda I)^\dagger b - \lambda
+		& A+ \lambda I \succeq 0, \; b\in\range(A+\lambda I)
+	\\
+	-\infty & \mbox{otherwise}
+\end{array}\right.
 
 $$
 
@@ -25068,7 +25109,13 @@ where $(A+\lambda I)^\dagger$ is pseudo-inverse of $A+\lambda I$
 
 $$
 
-\noncvxquadprob{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T(A+\lambda I)^\dagger b - \lambda
+	\\
+	\mbox{subject to} &
+		A+ \lambda I \succeq 0, \; b\in\range(A+\lambda I)
+\end{array}
 
 $$
 
@@ -25199,7 +25246,7 @@ called <span class="define">optimal duality gap</span>
 	<li>
 		for example,
 dual problem
-of max-cut problem (on page~<a href="#page:max-cut---problem">here</a>),
+of max-cut problem (on page&nbsp;<a href="#page:max-cut---problem">here</a>),
 which is NP-hard,
 is
 
@@ -25332,7 +25379,13 @@ $$
 
 $$
 
-\lssollineqs{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^Tx
+	\\
+	\mbox{subject to} &
+		Ax=b
+\end{array}
 
 $$
 
@@ -25343,17 +25396,20 @@ $$
 
 $$
 
-\lssollineqs{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		g(\nu) = -\frac{1}{4} \nu^TAA^T\nu - b^T\nu
+\end{array}
 
 $$
 
-(refer to page~<a href="#page:dual---function---of---LS---solution---of---lines---equations">here</a> for Lagrange dual function)
+(refer to page&nbsp;<a href="#page:dual---function---of---LS---solution---of---lines---equations">here</a> for Lagrange dual function)
 
 </li>
 <li>
-	&ldquo;dual is always feasible''
+	&ldquo;dual is always feasible&rdquo;
 and
-&ldquo;primal is feasible $\Rightarrow$ Slater's condition holds'',
+&ldquo;primal is feasible $\Rightarrow$ Slater's condition holds&rdquo;,
 thus
 Slater's theorem (<a href="#theorem:Slater's---theorem"></a>)
 implies,
@@ -25431,7 +25487,15 @@ either $(d^\ast=p^\ast= \infty)$ or $(d^\ast=p^\ast\in\reals)$
 
 $$
 
-\entmax{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		\sum_{i=1}^n x_i\log x_i
+	\\
+	\mbox{subject to} &
+		Ax \preceq b
+	\\ &
+		\ones^T x = 1
+\end{array}
 
 $$
 
@@ -25439,11 +25503,17 @@ $$
 </li>
 <li>
 	dual problem
-(refer to page~<a href="#page:dual---function---of---entropy---maximization">here</a> for Lagrange dual function)
+(refer to page&nbsp;<a href="#page:dual---function---of---entropy---maximization">here</a> for Lagrange dual function)
 
 $$
 
-\entmax{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T\lambda -\nu - \exp(-\nu-1)\sum_{i=1}^n \exp(a_i^T\lambda)
+	\\
+	\mbox{subject to} &
+		\lambda \succeq 0
+\end{array}
 
 $$
 
@@ -25464,7 +25534,13 @@ can simplify dual problem by maximizing dual objective function over $\nu$
 
 $$
 
-\entmax{simplied dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T\lambda -\log\left( \sum_{i=1}^n \exp(a_i^T\lambda)\right)
+	\\
+	\mbox{subject to} &
+		\lambda \succeq 0
+\end{array}
 
 $$
 
@@ -25484,7 +25560,15 @@ with nonnegativity contraint
 
 $$
 
-\minvolcovering{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		- \log \det X
+	\\
+	\mbox{subject to} &
+		a_i^T X a_i \leq 1
+		\quad
+		i=1,\ldots,m
+\end{array}
 
 $$
 
@@ -25496,11 +25580,22 @@ where $\optdomain=\posdefset{n}$
 
 $$
 
-\minvolcovering{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		\left\{\begin{array}{ll}
+	\log \det (\sum_{i=1}^m \lambda_i a_ia_i^T) - \ones^T\lambda + n
+		& \sum_{i=1}^m \lambda_i a_ia_i^T \succ 0
+	\\
+	-\infty & \mbox{otherwise}
+\end{array}\right.
+	\\
+	\mbox{subject to} &
+		\lambda \succeq 0
+\end{array}
 
 $$
 
-(refer to page~<a href="#page:dual---function---of---minimum---volume---covering---ellipsoid">here</a> for Lagrange dual function)
+(refer to page&nbsp;<a href="#page:dual---function---of---minimum---volume---covering---ellipsoid">here</a> for Lagrange dual function)
 
 </li>
 <li>
@@ -25531,7 +25626,13 @@ in which
 
 $$
 
-\noncvxquadprob{primal}
+\begin{array}{ll}
+	\mbox{minimize} &
+		x^TAx + 2b^T x
+	\\
+	\mbox{subject to} &
+		x^T x \leq 1
+\end{array}
 
 $$
 
@@ -25539,11 +25640,17 @@ where $A\in\symset{n}$, $A\not\in\possemidefset{n}$, and $b\in\reals^n$
 
 </li>
 <li>
-	Lagrange dual problem (page~<a href="#page:dual---problem---of---trust---region---nonconvex---quadratic---problems">here</a>)
+	Lagrange dual problem (page&nbsp;<a href="#page:dual---problem---of---trust---region---nonconvex---quadratic---problems">here</a>)
 
 $$
 
-\noncvxquadprob{dual}
+\begin{array}{ll}
+	\mbox{maximize} &
+		-b^T(A+\lambda I)^\dagger b - \lambda
+	\\
+	\mbox{subject to} &
+		A+ \lambda I \succeq 0, \; b\in\range(A+\lambda I)
+\end{array}
 
 $$
 
@@ -25785,12 +25892,12 @@ which is equivalent to second problem in matrix game
 
 </li>
 <li>
-	weak duality confirms &ldquo;player who knows other player's strategy has advantage or on par''
+	weak duality confirms &ldquo;player who knows other player's strategy has advantage or on par&rdquo;
 
 </li>
 <li>
 	moreoever,
-primal problem satisfies Slater's condition, hence <i>strong duality {always} holds</i>,
+primal problem satisfies Slater's condition, hence <i>strong duality always holds</i>,
 and dual is feasible,
 hence $d^\ast=p^\ast\in\reals$,
 <i>i.e.</i>, regardless of who knows other player's strategy,
@@ -25972,7 +26079,7 @@ shows epigraph interpretation
 <li>
 	now we show proof of strong duality
 - this is one of rare cases where proof is shown in main slides
-instead of &ldquo;selected proofs'' section like Galois theory
+instead of &ldquo;selected proofs&rdquo; section like Galois theory
 since - (I hope) it will give you some good intuition about
 why strong duality holds for (most) convex optimization problems
 
@@ -26399,7 +26506,7 @@ $$
 
 <i>i.e.</i>, whowever chooses later has advantage,
 which is similar or rather same as
-matrix games using mixed strategies on page~<a href="#page:Matrix---games---using---mixed---strategies">here</a>
+matrix games using mixed strategies on page&nbsp;<a href="#page:Matrix---games---using---mixed---strategies">here</a>
 
 </li>
 <li>
@@ -26417,7 +26524,7 @@ $x^\ast$ is optimal choice for player $B$
 
 <ul>
 <li>
-	assume payment function in zero-sum game on page~<a href="#page:Game---interpretation">here</a>
+	assume payment function in zero-sum game on page&nbsp;<a href="#page:Game---interpretation">here</a>
 is Lagrangian of optimization problem
 in <a href="#definition:optimization---problems"></a>
 
@@ -26751,11 +26858,11 @@ where $(\lambda^\ast, \nu^\ast)$ is dual optimum
 ($\optdomain = \pprealk{n}$)
 	<ul>
 	<li>
-		primal problem - 
+		primal problem - $\mbox{min.}\;\;\fobj(x) = \sum_{i=1}^n x_i \log x_i\quad\mbox{s.t.}\;Ax \preceq b,\; \sum x = 1$
 
 	</li>
 	<li>
-		dual problem - 
+		dual problem - $\mbox{max.}\;\;-b^T\lambda - \nu - \exp(-\nu-1) \sum \exp(A^T\lambda)\quad\mbox{s.t.}\;\lambda \succeq 0$
 
 	</li>
 	<li>
@@ -27630,7 +27737,7 @@ $p^\ast,\; d^\ast \in \{0,\infty\}$
 
 </li>
 <li>
-	now assume <i>first system of \theoremname~\ref{theorem:weak alternatives of two systems}\
+	now assume <i>first system of Theorem <a href="#theorem:weak---alternatives---of---two---systems">here</a>
 is feasible,</i> then $p^\ast = 0$, hence
 weak duality applies $d^\ast=0$,
 thus there exist no $\lambda$ and $\nu$ such that $\lambda\succeq 0$
@@ -28528,7 +28635,7 @@ $p^\ast(0,0)=p^\ast$
 
 </li>
 <li>
-	as for normal optimization problem case (page~<a href="#page:Perturbed---optimization---problems">here</a>),
+	as for normal optimization problem case (page&nbsp;<a href="#page:Perturbed---optimization---problems">here</a>),
 if and dual optimum $(\lambda^\ast,\nu^\ast)$,
 if strong duality holds,
 
@@ -28557,7 +28664,7 @@ $$
 <ul>
 <li>
 	assume inequality form SDP and its dual problem
-on page~<a href="#page:(inequality---form)---SDP">here</a> and page~<a href="#page:dual---of---SDP">here</a>
+on page&nbsp;<a href="#page:(inequality---form)---SDP">here</a> and page&nbsp;<a href="#page:dual---of---SDP">here</a>
 
 </li>
 <li>
@@ -29248,7 +29355,7 @@ for descent iterating method with search directions,
 determine $\slen$ by
 <ul>
 <li>
-	<strong>Require:</strong>	$\fobj$, \sdirk{k}, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
+	<strong>Require:</strong>	$\fobj$, $\sdirk{k}$, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
 </li>
 
 <li>
@@ -29421,7 +29528,7 @@ $$
 damped descent method using Newton step
 <ul>
 <li>
-	<strong>Require:</strong>	\fobj, initial point $x\in \dom \fobj$, tolerance $\epsilon>0$ <strong></strong>
+	<strong>Require:</strong>	$\fobj$, initial point $x\in \dom \fobj$, tolerance $\epsilon>0$ <strong></strong>
 </li>
 
 <li>
@@ -30050,7 +30157,7 @@ if $\lambda(x) \leq 0.68$
 <ul>
 <li>
 	recall $\lambda(x)^2$ provides <i>approximate</i> optimality certificate,
-(page~<a href="#page:Newton---decrement---in---quadratic---approximation">here</a>)
+(page&nbsp;<a href="#page:Newton---decrement---in---quadratic---approximation">here</a>)
 <i>i.e.</i>,
 assuming $\fobj$ is well approximated by quadratic function around $x$
 
@@ -30217,10 +30324,10 @@ $$
 \begin{eqnarray*}
 
 Ax^\ast = b
-&&\mbox{\define{primal feasibility equations}}
+&&\mbox{primal feasibility equations}
 \\
 \nabla \fobj(x^\ast) + A^T\nu^\ast = 0
-&&\mbox{\define{dual feasibility equations}}
+&&\mbox{dual feasibility equations}
 
 \end{eqnarray*}
 $$
@@ -30248,7 +30355,7 @@ solving KKT equations
 	</li>
 	<li>
 		solving dual problem using unconstrained minimization methods
-and retrieve primal solution (refer to page~<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
+and retrieve primal solution (refer to page&nbsp;<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
 
 	</li>
 	</ul>
@@ -30450,7 +30557,7 @@ can solve dual problem using unconstrained minimization methods
 
 </li>
 <li>
-	primal optimum can be retrieved using method on page~<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
+	primal optimum can be retrieved using method on page&nbsp;<a href="#page:Solving---primal---problems---via---dual---problems">here</a>)
 
 </li>
 </ul>
@@ -30651,7 +30758,7 @@ $$
 	<strong>loop</strong>
 </li>
 <li>
-	<strong></strong>	computer Newton step and descrement $\ntsdir(x)$ \& $\lambda(x)$
+	<strong></strong>	computer Newton step and descrement $\ntsdir(x)$ &amp; $\lambda(x)$
  <strong></strong>
 </li>
 
@@ -30660,7 +30767,7 @@ $$
 </li>
 
 <li>
-	<strong></strong>	do line search on \fobj\ to choose $t>0$ <strong></strong>
+	<strong></strong>	do line search on $\fobj$ to choose $t>0$ <strong></strong>
 </li>
 
 <li>
@@ -30899,14 +31006,14 @@ where
 $$
 \begin{eqnarray*}
 
-\mbox{\define{dual residual}}
+\mbox{dual residual}
 &
 -
 &
 r_\mathrm{dual}(x,\nu)
 = \nabla \fobj(x) + A^T\nu
 \\
-\mbox{\define{primal residual}}
+\mbox{primal residual}
 &
 -
 &
@@ -31099,7 +31206,7 @@ $$
 	 
 <ul>
 <li>
-	<strong>Require:</strong>	$\fobj$, initial point $x\in \dom \fobj$ \& $\nu$, tolerance $\epsilon_\mathrm{pri}>0$ \& $\epsilon_\mathrm{dual}>0$ <strong></strong>
+	<strong>Require:</strong>	$\fobj$, initial point $x\in \dom \fobj$ &amp; $\nu$, tolerance $\epsilon_\mathrm{pri}>0$ &amp; $\epsilon_\mathrm{dual}>0$ <strong></strong>
 </li>
 
 <li>
@@ -31108,9 +31215,9 @@ $$
 <li>
 	<strong></strong>	computer Newton step and descrement
 $\pdsdir(x)$
-\&
+&amp;
 $\pdsdirnu(x)$,
-\
+
  <strong></strong>
 </li>
 
@@ -31122,13 +31229,13 @@ $\pdsdirnu(x)$,
 	<strong></strong>	update
 -
 $x := x + \slen \pdsdir$
-\&
+&amp;
 $\nu := \nu + \slen \pdsdirnu$
  <strong></strong>
 </li>
 
 <li>
-	<strong>until</strong>	$\|r_\mathrm{dual}(x,\nu)\| \leq \epsilon_\mathrm{dual}$ \& $\|Ax-b\| \leq \epsilon_\mathrm{pri}$ <strong></strong>
+	<strong>until</strong>	$\|r_\mathrm{dual}(x,\nu)\| \leq \epsilon_\mathrm{dual}$ &amp; $\|Ax-b\| \leq \epsilon_\mathrm{pri}$ <strong></strong>
 </li>
 
 </ul>
@@ -31200,7 +31307,7 @@ $$
 	 
 <ul>
 <li>
-	<strong>Require:</strong>	\sdir, \sdirnu, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
+	<strong>Require:</strong>	$\sdir$, $\sdirnu$, $\alpha\in(0,0.5)$, $\beta\in(0,1)$ <strong></strong>
 </li>
 
 <li>
@@ -31235,14 +31342,14 @@ $$
 <i>e.g.</i>
 		<ul>
 		<li>
-			&ldquo;''
+			&ldquo;$\mbox{minimize}\;\;-\log(Ax) + b^Tx$&rdquo;
 
 		</li>
 		</ul>
 can be solved by converting to
 		<ul>
 		<li>
-			&ldquo;''
+			&ldquo;$\mbox{minimize}\;\;-\log(y) + b^Tx\quad\mbox{s.t.}\;y=Ax$&rdquo;
 
 		</li>
 		</ul>
@@ -31361,7 +31468,7 @@ and exist optimal point $(x^\ast,\nu^\ast)$
 <li>
 	consist of two phases - like unconstrained minimization or infeasible Newton's method (refer to
 <a href="#theorem:convergence---analysis---of---Newton's---method"></a>
-or page~<a href="#page:Convergence---analysis---of---feasible---Newton's---method---for---equality---constrained---minimization">here</a>)
+or page&nbsp;<a href="#page:Convergence---analysis---of---feasible---Newton's---method---for---equality---constrained---minimization">here</a>)
 	<ul>
 	<li>
 		damped Newton phase
@@ -31553,7 +31660,7 @@ $$
 </li>
 <li>
 	objective function is convex due to composition rule for convexity preservation
-(page~<a href="#page:convexity---preserving---operation-------composition">here</a>),
+(page&nbsp;<a href="#page:convexity---preserving---operation-------composition">here</a>),
 and differentiable
 
 </li>
@@ -31770,7 +31877,7 @@ called <span class="define">centrality conditions</span>
 is <i>complementary $1/t$-slackness</i>
 	<ul>
 	<li>
-		note that I've just made up term &ldquo;complementary $1/t$-slackness''
+		note that I've just made up term &ldquo;complementary $1/t$-slackness&rdquo;
 - you won't be able to find terminology in any literature
 
 	</li>
@@ -31897,7 +32004,7 @@ starting at $x$
 
 <li>
 	<strong></strong>	(optionally)
-compute $\lambda^\ast(t)$ \& $\nu^\ast(t)$
+compute $\lambda^\ast(t)$ &amp; $\nu^\ast(t)$
  <strong></strong>
 </li>
 
@@ -31916,7 +32023,7 @@ compute $\lambda^\ast(t)$ \& $\nu^\ast(t)$
  <strong></strong>
 </li>
 
-\Until
+<b>until</b>
 </ul>
 
 </div>
@@ -31960,7 +32067,7 @@ as long as approximates of $x^\ast(t)$ go to $x^\ast$
 		while cannot calculate $g(\lambda,\nu)$ for this case,
 below provides dual feasible point
 when
-Newton step $\ntsdir$ for optimization problem on page~<a href="#page:Central---path">here</a> is small,
+Newton step $\ntsdir$ for optimization problem on page&nbsp;<a href="#page:Central---path">here</a> is small,
 <i>i.e.</i>, for nearly centered
 
 $$
@@ -32025,7 +32132,7 @@ $$
 	</li>
 	<li>
 		
-make central path condition on page~<a href="#page:Central---path">here</a> maximally satisfied
+make central path condition on page&nbsp;<a href="#page:Central---path">here</a> maximally satisfied
 
 $$
 
@@ -32082,7 +32189,7 @@ plus one (initial centering step)
 	<ul>
 	<li>
 		for feasible centering problem,
-$t\fobj + \phi$ should satisfy conditions on page~<a href="#page:conv-analysis-assumptions-feasible-equality-Newton-method">here</a>,
+$t\fobj + \phi$ should satisfy conditions on page&nbsp;<a href="#page:conv-analysis-assumptions-feasible-equality-Newton-method">here</a>,
 <i>i.e.</i>,
 initial sublevel set is closed,
 associated inverse KKT matrix is bounded
@@ -32091,7 +32198,7 @@ associated inverse KKT matrix is bounded
 	</li>
 	<li>
 		for infeasible centering problem,
-$t\fobj + \phi$ should satisfy conditions on page~<a href="#page:conv-analysis-assumptions-infeasible-equality-Newton-method">here</a>
+$t\fobj + \phi$ should satisfy conditions on page&nbsp;<a href="#page:conv-analysis-assumptions-infeasible-equality-Newton-method">here</a>
 
 	</li>
 	</ul>
@@ -32102,7 +32209,7 @@ $t\fobj + \phi$ should satisfy conditions on page~<a href="#page:conv-analysis-a
 <h2 id="title-page:Primal-dual---Interior-point---Methods">Primal-dual Interior-point Methods</h2>
 
 
-<h3>Primal-dual \& barrier interior-point methods</h3>
+<h3>Primal-dual &amp; barrier interior-point methods</h3>
 
 <ul>
 <li>
@@ -32397,7 +32504,7 @@ is largest $s$ that makes $\lambda + s\pdsdirlbd$ positive
 	 
 <ul>
 <li>
-	<strong>Require:</strong>	\pdsdir, \pdsdirlbd, \pdsdirnu, $\alpha\in(0.01,0.1)$, $\beta\in(0.3,0.8)$ <strong></strong>
+	<strong>Require:</strong>	$\pdsdir$, $\pdsdirlbd$, $\pdsdirnu$, $\alpha\in(0.01,0.1)$, $\beta\in(0.3,0.8)$ <strong></strong>
 </li>
 
 <li>
