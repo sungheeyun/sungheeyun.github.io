@@ -22,6 +22,8 @@ posted: {{ page.date | date: "%d-%b-%Y" }}
 updated: {{ page.last_modified_at | date: "%d-%b-%Y" }}
 {: .notice--primary}
 
+{% include mini-essay.html %}
+
 **Share on**
 [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url={{ site.url }}{{ site.baseurl }}{{ page.url }}&title=Partial+information+is+not+%28necessarily%29+better+than+ignorance)
 | [Instagram](https://www.instagram.com/)

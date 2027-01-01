@@ -1,0 +1,33 @@
+{% comment %}
+Shows, at the top of an essay, the picture or small infographic of its card on the Triptych page.
+The words and picture addresses are in the front matter of _pages/triptych.md, so both places always match.
+Use: {% include mini-essay.html %} on a line of its own, right after the "posted / updated" line.
+{% endcomment %}{% assign tri = site.pages | where: "permalink", "/triptych" | first %}{% for p in tri.panels %}{% for e in p.essays %}{% if e.post == page.permalink and e.mini %}
+{::nomarkdown}
+<style>
+{% include mini-style.html %}
+.mini-essay {max-width:35rem;margin:1.4em auto 1.6em}
+.mini-essay .tri-mini {margin:0;border-radius:10px;overflow:hidden}
+.mini-essay.knowing {--g1:#5d2a92;--g2:#ac2e78;--hi:#f4b3e6}
+.mini-essay.valuing {--g1:#a92f1f;--g2:#b3590a;--hi:#ffcb8a}
+</style>
+<div id="essay-top"><div class="tri mini-essay {{ p.name | downcase }}">{% include mini.html m=e.mini %}</div></div>
+<script>
+/* Small screens: the contents list sits above the text, so show the picture before it. */
+(function(){var b=document.getElementById('essay-top'),t=b.parentNode.querySelector('.sidebar__right'),w=matchMedia('(min-width:64em)');if(!t)return;var m=document.createComment('');b.before(m);function f(){w.matches?m.after(b):t.before(b)}f();w.addEventListener('change',f)})();
+</script>
+{:/nomarkdown}
+{% elsif e.post == page.permalink and e.scene %}
+{::nomarkdown}
+<div id="essay-top">
+<div class="img-container">
+<img style="max-width: 100%;" alt="{{ e.scene_alt }}" src="{{ e.scene | replace: '/w780/', '/w1280/' }}">
+<p style="text-align: center; font-size: 0.85em; margin-top: 0.5em;">{{ e.scene_note }}</p>
+</div>
+</div>
+<script>
+/* Small screens: the contents list sits above the text, so show the picture before it. */
+(function(){var b=document.getElementById('essay-top'),t=b.parentNode.querySelector('.sidebar__right'),w=matchMedia('(min-width:64em)');if(!t)return;var m=document.createComment('');b.before(m);function f(){w.matches?m.after(b):t.before(b)}f();w.addEventListener('change',f)})();
+</script>
+{:/nomarkdown}
+{% endif %}{% endfor %}{% endfor %}

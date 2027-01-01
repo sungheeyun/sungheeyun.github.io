@@ -25,6 +25,8 @@ posted: {{ page.date| date: "%d-%b-%Y" }}
 updated: {{ page.last_modified_at| date: "%d-%b-%Y" }}
 {: .notice--primary}
 
+{% include mini-essay.html %}
+
 {% assign coming_back_to_human = site.posts | where: "permalink", "/prajna/coming-back-to-the-human" | first %}
 
 {: .notice--success}

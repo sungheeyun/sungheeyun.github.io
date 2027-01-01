@@ -20,6 +20,8 @@ posted: {{ page.date| date: "%d-%b-%Y" }}
 updated: {{ page.last_modified_at| date: "%d-%b-%Y" }}
 {: .notice--primary}
 
+{% include mini-essay.html %}
+
 <blockquote>
 <a href="#inevitability-of-gaussian-dist">
 <span class="emph" id="quote:inevitability-of-gaussian-dist">

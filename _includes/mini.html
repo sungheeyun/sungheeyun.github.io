@@ -1,0 +1,8 @@
+<figure class="tri-mini">
+      <p class="mi-t">{{ include.m.title }}</p>
+      {% if include.m.fact %}<p class="mi-fact">{{ include.m.fact }}</p>{% endif %}
+      {% if include.m.steps %}<ol class="mi-steps">{% for x in include.m.steps %}<li><span><b>{{ x.name }}</b>{{ x.text }}</span><em>{{ x.word }}</em></li>{% endfor %}</ol>{% endif %}
+      {% if include.m.lenses %}<ul class="mi-lenses">{% for x in include.m.lenses %}<li><b>{{ x.name }}</b><span>{{ x.text }}</span></li>{% endfor %}</ul>{% endif %}
+      {% if include.m.whys %}<ol class="mi-why">{% for x in include.m.whys %}<li>{{ x.q }} <i>{{ x.a }}</i></li>{% endfor %}</ol>{% endif %}
+      <p class="mi-foot">{{ include.m.foot }}</p>
+    </figure>

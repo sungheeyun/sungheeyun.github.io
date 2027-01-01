@@ -20,6 +20,8 @@ posted: {{ page.date| date: "%d-%b-%Y" }}
 updated: {{ page.last_modified_at| date: "%d-%b-%Y" }}
 {: .notice--primary}
 
+{% include mini-essay.html %}
+
 <div class="img-container-justified">
 	<div style="width: 49%; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin: 20px 0;">
 		<div style="background-color: #2c3e50; color: white; padding: 10px 15px; font-size: 14px;">
@@ -137,11 +139,6 @@ Prime numbers represent a truth that transcends (arbitrary) intelligent beings' 
 &ndash;
 whatever we mean by intelligent beings.
 <!--regardless of how we define intelligence or consciousness.-->
-
-<div class="img-container">
-	<!--img src="/resource/inevitability-vs-arbitrariness/the-movie-contact/jodi_contact.jpg"-->
-	<img style="max-width: 100%;" width="100%" src="https://sungheeyun-photos-01.github.io/resource/sungheeyun.github.io/posts/2025-01-31-PST - arbitrariness-vs-inevitability/the-movie-contact/jodi_contact.jpg">
-</div>
 
 This observation leads us to a deeper philosophical inquiry about the nature of truth itself: what is inevitable or universal,
 versus what is merely coincidental or arbitrary?

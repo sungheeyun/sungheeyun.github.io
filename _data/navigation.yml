@@ -5,6 +5,8 @@ main:
 #    url: /recent-activities
   - title: "Resonate"
     url: /resonate
+  - title: "Triptych"
+    url: /triptych
   - title: "AI Insights"
     url: /articles
   - title: "Posts"
@@ -17,8 +19,6 @@ main:
     url: /books
   - title: "Math"
     url: /math
-  - title: "Triptych"
-    url: /triptych
   - title: "Phenomenology"
     url: /lectures
 #  - title: "AI Papers"

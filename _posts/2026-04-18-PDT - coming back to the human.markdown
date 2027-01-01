@@ -28,6 +28,8 @@ posted: {{ page.date| date: "%d-%b-%Y" }}
 updated: {{ page.last_modified_at| date: "%d-%b-%Y" }}
 {: .notice--primary}
 
+{% include mini-essay.html %}
+
 {% assign agent_living_question = site.posts | where: "permalink", "/blog/PST-Why-do-we-live/" | first %}
 {% assign mahayana_buddhism = site.posts | where: "permalink", "/prajna/mahayana-buddhism" | first %}
 {% assign full_info = site.posts | where: "permalink", "/prajna/impossibility-of-full-knowledge" | first %}

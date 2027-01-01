@@ -1,0 +1,305 @@
+{::nomarkdown}
+{% comment %}
+The look of /triptych (sunghee-homepages, 2026-12-31). The words are in the front matter of _pages/triptych.md.
+Same file on both sites. Colors come from the --being, --knowing and --valuing variables below.
+The four infographics (.ig) are plain HTML, built from ideas in the essays. No graphs.
+{% endcomment %}
+<style>
+body.triptych {
+  --being:#1d4f9e; --knowing:#7a3b96; --valuing:#b0481d;
+  --being-1:#173f8a; --being-2:#0c7496; --knowing-1:#5d2a92; --knowing-2:#ac2e78; --valuing-1:#a92f1f; --valuing-2:#b3590a;
+  --being-hi:#9ad8ff; --knowing-hi:#f4b3e6; --valuing-hi:#ffcb8a;
+  --ink:#22262e; --soft:#4d5563; --line:#cfd4dc; --card:#fff; --tint:13%;
+}
+html[data-theme="dark"] body.triptych {
+  --being:#8fbcff; --knowing:#d9a5f0; --valuing:#ffab85;
+  --ink:#eceff4; --soft:#b4bcc9; --line:#4b5361; --card:#272c35; --tint:17%;
+}
+.triptych .page__meta {display:none}
+/* the title, on the three colors */
+.triptych .page__inner-wrap > header {
+  background:linear-gradient(100deg,var(--being-1),var(--being-2) 30%,var(--knowing-1) 42%,var(--knowing-2) 64%,var(--valuing-1) 76%,var(--valuing-2));
+  border-radius:12px;padding:1.5rem 1.4rem;margin-bottom:1.1rem;
+}
+.triptych #page-title {margin:0;font-size:2.3rem;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.triptych #page-title a {color:#fff;text-decoration:none}
+/* text sizes follow the other pages: --body-font-size is set in resource/styles.css */
+.tri {color:var(--ink);font-size:var(--body-font-size,16px);line-height:1.6}
+.tri :is(h2,h3,p,ol,figure,figcaption,dl,dd) {margin:0;padding:0;border:0}
+.tri figure {display:block}
+.tri p,.tri li,.tri dd {font-size:var(--body-font-size,16px);line-height:1.6}
+.tri dd {font-family:inherit}
+.tri :is(h2,h3) {color:var(--ink);text-wrap:balance;scroll-margin-top:1.5rem}
+.tri .p1 {--c:var(--being);--g1:var(--being-1);--g2:var(--being-2);--hi:var(--being-hi)}
+.tri .p2 {--c:var(--knowing);--g1:var(--knowing-1);--g2:var(--knowing-2);--hi:var(--knowing-hi)}
+.tri .p3 {--c:var(--valuing);--g1:var(--valuing-1);--g2:var(--valuing-2);--hi:var(--valuing-hi)}
+.tri .both {--c:var(--being);--g1:var(--being-1);--g2:var(--knowing-2);--hi:#fff}
+.tri-lead {font-size:calc(var(--body-font-size,16px)*1.125) !important}
+.tri-note {color:var(--soft);margin-top:.5rem !important}
+.tri a:focus-visible {outline:3px solid var(--c,var(--being));outline-offset:3px}
+
+.tri-part {margin-top:2.6rem}
+.tri-name {color:var(--c);font:700 var(--body-font-size,16px)/1.4 Montserrat,sans-serif !important}
+.tri-name {margin-top:.8rem !important}
+.tri .tri-name.big {font-size:calc(var(--body-font-size,16px)*1.22) !important;line-height:1.3 !important}
+.tri-name + .tri-hear {margin-top:.6rem}
+/* section headings: color bars like the home page's (_includes/home-colors.html) */
+.tri :is(.tri-part,.tri-grew) > h2 {background:linear-gradient(115deg,var(--g1),var(--g2));color:#fff;border-radius:11px;padding:.64em .85em;font-size:1.22em;line-height:1.3}
+.tri :is(.tri-part,.tri-grew) > h2::before {content:var(--icon) / "";margin-right:.48em}
+.tri #writing-order {--icon:"✍️";background:linear-gradient(115deg,var(--being-1),var(--knowing-1) 50%,var(--valuing-2))}
+.tri .p1 > h2 {--icon:"🪐"} .tri .p2 > h2 {--icon:"💡"} .tri .p3 > h2 {--icon:"🌱"} .tri #hinge {--icon:"🪞"}
+@media print {.tri :is(.tri-part,.tri-grew) > h2 {background:none !important;color:#000;padding:0}}
+
+.tri-cards {display:grid;gap:.9rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.9rem}
+@media (max-width:640px) {.tri-cards {grid-template-columns:1fr}}
+.tri-essay {position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;background:color-mix(in srgb,var(--c) var(--tint),var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,var(--card));border-radius:10px;overflow:hidden}
+.tri-essay:hover {border-color:var(--c)}
+.tri-essay.pic {grid-row:span 4}
+.tri-essay .tri-scene {display:block;margin:0;padding:0}
+.tri-scene img {display:block;width:100%;aspect-ratio:709/309;object-fit:cover;margin:0;border-radius:0}
+.tri-scene figcaption {margin:0;text-align:left !important;padding:.45rem .9rem 0;font-family:inherit;font-size:clamp(13px,.72rem,14px);line-height:1.45;color:inherit;opacity:.8}
+.tri-essay > .tri-scene + p {padding-top:.6rem !important}
+/* scene_ratio: a taller picture that also grows to match an infographic beside it */
+.tri-essay .tri-scene.tall {display:flex;flex-direction:column}
+.tri-scene.tall img {flex:1 0 auto}
+{% include mini-style.html %}
+.tri-essay > .tri-mini + p {padding-top:.75rem !important}
+.tri-essay h3 {background:linear-gradient(110deg,var(--g1),var(--g2));color:#fff;font-size:clamp(16px,.85rem,17px);line-height:1.35;padding:.65rem .9rem;text-wrap:pretty}
+.tri-essay > p,.tri-why {padding:0 .9rem !important}
+.tri-essay > h3 + p {padding-top:.7rem !important}
+.tri-essay:nth-child(3):last-child,.tri-essay.wide {grid-column:1 / -1}
+.tri-essay.wide {grid-row:span 4}
+.tri-essay h3 {display:flex;align-items:center}
+.tri-essay > .tri-read {padding:.7rem .9rem .85rem !important;line-height:1.45 !important}
+.tri-read a,.tri-hear a,.tri-again a {color:var(--c);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tri-read a::after {content:"";position:absolute;inset:0}
+.tri-read time {display:block;color:var(--soft);font-size:.9em}
+.tri-again {margin-top:.9rem !important}
+.tri-why {display:grid;gap:.7rem 1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:.7rem !important}
+.tri-why dt {color:var(--c);font:700 var(--body-font-size,16px)/1.4 Montserrat,sans-serif;margin:0}
+.tri-hear {margin-top:.9rem}
+.tri-hear audio {width:100%;height:40px;margin:.4rem 0;display:block}
+.tri-hear strong {font-family:Montserrat,sans-serif}
+
+/* infographics: one dark panel each */
+.ig {
+  --deep:color-mix(in srgb,var(--g1) 72%,#070a12); --dim:#ffffffd4; --rule:#ffffff3a;
+  background:linear-gradient(155deg,var(--deep),color-mix(in srgb,var(--g1) 34%,#070a12));
+  color:#fff;border-radius:12px;padding:1.25rem 1.2rem 1.1rem !important;margin:.9rem 0 0 !important;
+  font-size:clamp(14px,.78rem,16px);line-height:1.5;
+}
+.ig.both {background:linear-gradient(100deg,color-mix(in srgb,var(--being-1) 72%,#070a12),color-mix(in srgb,var(--knowing-1) 72%,#070a12))}
+.ig p,.ig dd {font-size:inherit !important;line-height:inherit !important;color:inherit}
+.ig .ig-t {font:700 clamp(17px,.9rem,18px)/1.3 Montserrat,sans-serif !important;text-wrap:balance}
+.ig-s {color:var(--dim) !important;margin-top:.25rem !important}
+.ig small,.ig-k {display:block;font:600 max(.68rem,12.5px)/1.4 Montserrat,sans-serif !important;color:var(--hi) !important}
+.ig a {color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* formulas are LaTeX, set by MathJax (usemathjax in the front matter), like the posts */
+.ig mjx-container {color:inherit;margin:0 !important;outline-offset:3px}
+
+/* 1: from contingent to necessary */
+.ig-strata {list-style:none;margin:1rem 0 0 !important}
+.ig-strata li {display:grid;grid-template-columns:9.3em minmax(0,1fr) 6.3em;gap:.9em;align-items:center;margin:0 0 3px;padding:.7em .9em;border-radius:5px;background:color-mix(in srgb,var(--g2) calc(var(--n)*19%),transparent);font-size:inherit !important;line-height:1.45 !important}
+.ig-strata .m {font-size:1.15em;text-align:center;line-height:1.1;white-space:nowrap}
+.ig-strata b {display:block;font-family:Montserrat,sans-serif}
+.ig-strata small {text-align:right;color:color-mix(in srgb,var(--hi) 55%,#fff) !important}
+.ig-ends {display:flex;justify-content:space-between;margin-top:1rem !important}
+.ig-ends + .ig-strata {margin-top:.3rem !important}
+
+/* 2: information stops, understanding starts */
+.ig-three {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1em;margin-top:1.1rem}
+.ig-three > div {border-top:3px solid var(--hi);padding-top:.6em}
+.ig-three b,.ig-wide b {display:block;font:700 1.12em/1.3 Montserrat,sans-serif}
+.ig-three p + p,.ig-three b + p {margin-top:.45em !important}
+.ig-three .end {font-weight:700}
+.ig-wall {display:flex;align-items:center;gap:.8em;margin:1.1rem 0 1rem !important;color:var(--hi) !important;font:700 max(.76rem,13.5px)/1.4 Montserrat,sans-serif !important;text-align:center}
+.ig-wall::before,.ig-wall::after {content:"";flex:1;border-top:2px dashed var(--hi)}
+.ig-wide {background:linear-gradient(110deg,var(--g1),var(--g2));border-radius:8px;padding:.85em 1em}
+
+/* 3: a problem and its mirror image */
+.ig-mirror {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:1rem}
+.ig-mirror > div {padding:.1em 1.1em .1em 0}
+.ig-mirror > div + div {border-left:2px solid #fff;padding:.1em 0 .1em 1.1em}
+.ig-mirror .who {font:700 1.12em/1.3 Montserrat,sans-serif !important}
+.ig-mirror .lp {margin:.8em 0 !important;font-size:1.12em !important}
+.ig-meet {text-align:center;background:linear-gradient(110deg,var(--being-2),var(--knowing-2));border-radius:8px;padding:.8em 1em !important;margin-top:1rem !important}
+.ig-meet .m {display:block;font-size:1.35em;line-height:1.25;margin-bottom:.25em}
+
+/* 4: scalpel, map, garden */
+.ig-tools b {font-size:1.45em}
+.ig-tools .role {display:block;border-radius:6px;padding:.45em .6em;margin-top:.7em;font:600 max(.74rem,13px)/1.35 Montserrat,sans-serif;background:#ffffff1f}
+.ig-tools .no {background:#fff;color:color-mix(in srgb,var(--valuing-1) 80%,#000)}
+.ig-tools > div {display:flex;flex-direction:column} .ig-tools .role {margin-top:auto} .ig-tools p {margin-bottom:.8em !important}
+.ig-fail {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1em;margin-top:1rem;border-top:1px solid var(--rule);padding-top:.8rem}
+.ig blockquote {border:0;margin:1rem 0 0;padding:0;font:italic 700 clamp(16px,.9rem,18px)/1.5 Merriweather,Georgia,serif;color:#fff}
+
+@media (max-width:640px) {
+  .ig-strata li {grid-template-columns:7.2em minmax(0,1fr)} .ig-strata .m {font-size:.9em} .ig-strata small {grid-column:2;text-align:left}
+  .ig-three,.ig-mirror,.ig-fail {grid-template-columns:1fr}
+  .ig-mirror > div,.ig-mirror > div + div {border-left:0;padding:0} .ig-mirror > div + div {border-top:2px solid #fff;margin-top:.9em;padding-top:.9em}
+  .ig-tools .role {margin-top:.2em}
+}
+
+/* the order they were written: one lane per panel */
+.tri-grew {margin-top:2.2rem}
+.tri-grew .tri-note {margin-top:.8rem !important}
+.tri-keys {display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1rem 0 .6rem !important}
+.tri-keys span {font-weight:700;color:var(--c)}
+.tri-keys span::before {content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:.5em;vertical-align:-1px}
+.tri-lanes {list-style:none}
+.tri-lanes li {position:relative;padding-left:calc(96px + 1rem);margin:0}
+.tri-lanes svg {position:absolute;left:0;top:0;width:96px;height:100%;overflow:visible}
+.tri-lanes div {padding:.5rem 0;font-size:var(--body-font-size,16px);line-height:1.5}
+.tri-lanes time {color:var(--soft);font-size:.9em;display:block}
+.tri-lanes a {color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.tri-lanes a:hover {text-decoration-color:currentColor}
+.tri-dates {color:var(--soft);margin-top:2.5rem !important}
+
+</style>
+
+{% assign hp = site.posts | where: "permalink", page.hinge.post | first -%}
+<div class="tri">
+<p class="tri-lead">What would be true in any universe? When do we really understand? What is worth choosing?</p>
+<p class="tri-note">Three trilogies, one for each question. They were not planned as a set. They grew into one. The first two end with the same essay.</p>
+
+{%- comment -%} "date|lanes|post" strings sort by date, so the list stays right when a post changes {%- endcomment -%}
+{%- assign rows = "" | split: "" -%}
+{%- for p in page.panels -%}{%- assign n = forloop.index -%}{%- for e in p.essays -%}
+{%- assign post = site.posts | where: "permalink", e.post | first -%}
+{%- capture r -%}{{ post.date | date: "%Y-%m-%d" }}|{{ n }}|{{ e.post }}{%- endcapture -%}{%- assign rows = rows | push: r -%}
+{%- endfor -%}{%- endfor -%}
+{%- capture r -%}{{ hp.date | date: "%Y-%m-%d" }}|12|{{ page.hinge.post }}{%- endcapture -%}{%- assign rows = rows | push: r | sort -%}
+<section class="tri-grew">
+  <h2 id="writing-order">The Last Trilogy Began First</h2>
+  <p class="tri-note">This is the order the essays were written in. &ldquo;Why do we live?&rdquo; came before everything else, and its trilogy, Valuing, was the last one finished.</p>
+  <p class="tri-keys" aria-hidden="true">{% for p in page.panels %}<span class="p{{ forloop.index }}">{{ p.name }}</span>{% endfor %}</p>
+  <ol class="tri-lanes">
+  {%- assign names = page.panels | map: "name" -%}
+  {%- for r in rows -%}
+  {%- assign f = r | split: "|" -%}{%- assign post = site.posts | where: "permalink", f[2] | first -%}{%- assign i = forloop.index0 -%}
+  <li>
+    <svg aria-hidden="true">
+    {%- for p in page.panels -%}
+      {%- assign n = forloop.index | append: "" -%}{%- assign x = forloop.index0 | times: 34 | plus: 14 -%}
+      {%- assign first = -1 -%}{%- assign last = -1 -%}
+      {%- for q in rows -%}{%- assign g = q | split: "|" -%}{%- if g[1] contains n -%}{%- if first < 0 -%}{%- assign first = forloop.index0 -%}{%- endif -%}{%- assign last = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+      {%- if i >= first and i <= last -%}<line class="p{{ n }}" x1="{{ x }}" x2="{{ x }}" y1="{% if i == first %}24{% else %}0{% endif %}" y2="{% if i == last %}24{% else %}100%{% endif %}" stroke="var(--c)" stroke-width="3"/>{%- endif -%}
+    {%- endfor -%}
+    </svg>
+    <div data-lanes="{{ f[1] }}"><time datetime="{{ f[0] }}">{{ post.date | date: "%-d %B %Y" }}</time><a href="{{ post.url }}">{{ post.title }}</a></div>
+  </li>
+  {%- endfor -%}
+  </ol>
+</section>
+
+{% for p in page.panels %}{% assign n = forloop.index %}
+{% if n == 3 %}
+<section class="tri-part both">
+  <h2 id="hinge">{{ page.hinge.name }}</h2>
+  <p class="tri-name" style="--c:var(--soft)">One essay that completes both trilogies</p>
+  <figure class="ig both">
+    <p class="ig-t">One Question, Asked from Both Sides</p>
+    <p class="ig-s">Turn the problem over and its constraints become the unknowns.</p>
+    <div class="ig-mirror">
+      <div>
+        <p class="ig-k">Primal</p><p class="who">The buyer chooses quantities</p>
+        <p class="lp">\(\begin{array}{ll} \mbox{minimize} &amp; c^T x \\[.35em] \mbox{subject to} &amp; Ax \succeq b \\[.1em] &amp; x \succeq 0 \end{array}\)</p>
+        <p>How little can I pay and still get every nutrient I need?</p>
+      </div>
+      <div>
+        <p class="ig-k">Dual</p><p class="who">The market sets prices</p>
+        <p class="lp">\(\begin{array}{ll} \mbox{maximize} &amp; b^T \lambda \\[.35em] \mbox{subject to} &amp; A^T \lambda \preceq c \\[.1em] &amp; \lambda \succeq 0 \end{array}\)</p>
+        <p>How much can those nutrients be worth before supplements are the better buy?</p>
+      </div>
+    </div>
+    <p class="ig-meet"><span class="m">\(c^T x^\ast = b^T \lambda^\ast\)</span>They meet exactly. The \(\lambda^\ast\) are the shadow prices: what one more unit of each need would cost.</p>
+  </figure>
+  <div class="tri-cards"><article class="tri-essay wide">
+    <h3 id="essay-hinge">{{ page.hinge.question }}</h3>
+    <p>{{ page.hinge.answer }}</p>
+    <dl class="tri-why">
+      <div class="p1"><dt>Why it belongs to Being</dt><dd>{{ page.hinge.being }}</dd></div>
+      <div class="p2"><dt>Why it belongs to Knowing</dt><dd>{{ page.hinge.knowing }}</dd></div>
+    </dl>
+    <p class="tri-read"><a href="{{ hp.url }}">{{ hp.title }}</a><time datetime="{{ hp.date | date: '%Y-%m-%d' }}">{{ hp.date | date: "%-d %B %Y" }}</time></p>
+  </article></div>
+</section>
+{% endif %}
+<section class="tri-part p{{ n }}">
+  <h2 id="{{ p.id }}">{{ p.name }}: {{ p.asks }}</h2>
+  <p class="tri-name big">{{ p.trilogy }}</p>
+  <aside class="tri-hear">
+    <p><strong>Listen: {{ p.audio_title }}</strong></p>
+    <audio controls preload="none" aria-label="{{ p.audio_title }}, {{ p.audio_length }}"><source type="audio/mp4" src="{{ p.audio }}"></audio>
+    <p>{{ p.audio_length }}, two AI voices talking about this trilogy. <a href="{{ p.podcasts }}">All six conversations</a></p>
+  </aside>
+  {% if n == 1 %}
+  <figure class="ig">
+    <p class="ig-t">How Much of Reality Could Have Been Otherwise?</p>
+    <p class="ig-s">Each layer rests on less than the one above it.</p>
+    <p class="ig-ends ig-k">Could have been different</p>
+    <ol class="ig-strata">
+      <li style="--n:0"><span class="m">\(\displaystyle G\,\frac{Mm}{r^2}\)</span><span><b>The strength of gravity</b>A number we can only measure.</span><small>Rests on this universe</small></li>
+      <li style="--n:1"><span class="m">\(1/r^2\)</span><span><b>The inverse square</b>Area grows as the square of length.</span><small>Rests on geometry</small></li>
+      <li style="--n:2"><span class="m">\(\mathcal{N}(0,1)\)</span><span><b>The bell curve</b>Where many independent effects add up, it appears.</span><small>Rests on chance</small></li>
+      <li style="--n:3"><span class="m">\(e^{i2\pi f t}\)</span><span><b>Sine waves</b>Every linear, time-invariant system passes them through, only rescaled.</span><small>Rests on symmetry</small></li>
+      <li style="--n:4"><span class="m">\(2,3,5,7,11,\ldots\)</span><span><b>Prime numbers</b>Any mind that can count will find the same ones.</span><small>Rests on logic alone</small></li>
+    </ol>
+    <p class="ig-k" style="margin-top:.6rem !important">Could not</p>
+  </figure>
+  {% elsif n == 2 %}
+  <figure class="ig">
+    <p class="ig-t">The Line That Information Cannot Cross</p>
+    <p class="ig-s">More information is not always better. All of it is still not enough.</p>
+    <div class="ig-three">
+      <div><b>Ignorance</b><p>You know that you do not know. Every possibility stays open.</p><p class="end">Usefully uncertain</p></div>
+      <div><b>Partial information</b><p>The mind fills the gaps and does not report that it did.</p><p class="end">Confidently wrong</p></div>
+      <div><b>Complete information</b><p>Every fact is here. Which framework should arrange them?</p><p class="end">Informed, not yet wiser</p></div>
+    </div>
+    <p class="ig-wall">No quantity of facts crosses here</p>
+    <div class="ig-wide"><b>Understanding</b><p>Not a property of information at all. It is a relationship between information and a mind with a context, a history and a life.</p></div>
+  </figure>
+  {% else %}
+  <figure class="ig">
+    <p class="ig-t">Who Holds the Seeds?</p>
+    <p class="ig-s">Three kinds of work in a human life, and what AI can be in each.</p>
+    <div class="ig-three ig-tools">
+      <div><b>Scalpel</b><p>Reason cuts away every inherited fiction. It leaves a clean field, and an empty one.</p><span class="role">AI: a magnificent ally</span></div>
+      <div><b>Map</b><p>Language describes the territory. It never walks it.</p><span class="role">AI: a useful map-maker</span></div>
+      <div><b>Garden</b><p>Someone mortal chooses what to plant, and tends it.</p><span class="role no">AI: an impossible substitute</span></div>
+    </div>
+    <div class="ig-fail">
+      <p><span class="ig-k">Only the scalpel</span>Nihilism: a perfectly clean field with nothing growing in it.</p>
+      <p><span class="ig-k">Never the scalpel</span>Sentimentality: inherited weeds, called flowers.</p>
+    </div>
+    <blockquote>Cut first, honestly and without flinching; then plant, knowingly and without illusion.</blockquote>
+  </figure>
+  {% endif %}
+  <div class="tri-cards">{% for e in p.essays %}{% assign post = site.posts | where: "permalink", e.post | first %}
+  <article class="tri-essay{% if e.scene or e.mini %} pic{% endif %}">
+    <h3 id="essay-{{ n }}-{{ forloop.index }}">{{ e.question }}</h3>
+    {% if e.scene %}<figure class="tri-scene{% if e.scene_ratio %} tall{% endif %}"><img src="{{ e.scene }}" alt="{{ e.scene_alt }}"{% if e.scene_ratio or e.scene_pos %} style="{% if e.scene_ratio %}aspect-ratio:{{ e.scene_ratio }};{% endif %}{% if e.scene_pos %}object-position:{{ e.scene_pos }}{% endif %}"{% endif %}><figcaption>{{ e.scene_note }}</figcaption></figure>{% endif %}
+    {% if e.mini %}{% include mini.html m=e.mini %}{% endif %}
+    <p>{{ e.answer }}</p>
+    <p class="tri-read"><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
+  </article>
+  {% endfor %}</div>
+  {% if n < 3 %}<p class="tri-again">The third essay is shared with the {% if n == 1 %}next{% else %}previous{% endif %} trilogy: <a href="#hinge">{{ page.hinge.question }}</a></p>{% endif %}
+</section>
+{% endfor %}
+
+<p class="tri-dates">Posted {{ page.date | date: "%-d %B %Y" }}. Updated {{ page.last_modified_at | date: "%-d %B %Y" }}.</p>
+</div>
+
+<script>
+(function () {
+  /* lane dots are drawn here so they stay round whatever the row height */
+  document.querySelectorAll('.tri-lanes li').forEach(function (li) {
+    var lanes = li.querySelector('div').getAttribute('data-lanes').split('');
+    li.style.position = 'relative';
+    if (lanes.length > 1) { var b = document.createElement('i'); b.style.cssText = 'position:absolute;left:14px;width:34px;top:22px;height:4px;background:linear-gradient(90deg,var(--being),var(--knowing))'; li.appendChild(b); }
+    lanes.forEach(function (k) { var d = document.createElement('i'); d.className = 'p' + k; d.style.cssText = 'position:absolute;top:15px;left:' + ((k - 1) * 34 + 5) + 'px;width:18px;height:18px;border-radius:50%;background:var(--c)'; li.appendChild(d); });
+  });
+})();
+</script>
+{:/nomarkdown}
