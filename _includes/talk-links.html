@@ -68,9 +68,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!group) return;
   add(group, group.querySelector('.bge-intro'), 'Busan Gifted Education');
   for (const slide of group.querySelectorAll('.bge-slide')) {
-    const row = document.createElement('div');
-    row.className = 'talk-copy-row';
-    slide.after(row);
+    let row = slide.nextElementSibling;
+    if (!row?.classList.contains('talk-copy-row')) {
+      row = document.createElement('div');
+      row.className = 'talk-copy-row';
+      slide.after(row);
+    }
     add(slide, row, slide.querySelector('strong').textContent);
   }
 });
