@@ -1,6 +1,7 @@
 # The articles on /news (In the News). Same file on both sites. The look is in _includes/news.html.
-# A story: title, url, outlet, date (YYYY-MM-DD), and if needed: when (shown instead of the date), kind (cards only),
+# A story: title, url, outlet, date (YYYY-MM-DD), and if needed: when (shown instead of the date), kind,
 # note, also (other outlets: name, url, title shown on hover), also_label. Newest first in each part.
+# A story shown in two groups is written once, with "- &name" above its title. The other group has "- *name" at its date.
 # Cards only: feature: true makes one card full width, with its quote and note.
 
 lead: "Interviews, articles and talks about my work, Erudio Bio and Silicon Valley AI Nexus. Newest first in each group."
@@ -21,13 +22,17 @@ groups:
             feature: true
             quote: "한국은 이제 공급망 조연이 아니라 AI 혁명의 속도를 결정하는 핵심 변수다."
             note: "On the evening of 24 July 2026 in San Francisco, Jensen Huang, Sam Altman and Dario Amodei joined President Lee Jae Myung and the heads of Korea's leading companies, and Korea declared its vision for AI. Days later, The Korea Economic Daily published this essay of mine on what that evening meant and what Korea must do next."
+            also:
+              - {name: "Nate", url: "https://m.news.nate.com/view/20260727n23321"}
+              - {name: "Daum", url: "https://v.daum.net/v/20260727154450288"}
           - title: "AI 시대에도 대체 안 되는 사람의 조건"
             url: "https://youtu.be/eANgiqQFq3M"
             outlet: "법무법인 DLG 미국사무소, People & Insight"
             date: 2026-06-16
             when: "Jun 2026"
             kind: "Video interview"
-          - title: "따로 하던 암 검사 한번에… 동시검출 기술로 환자 부담 덜어드리죠"
+          - &mk-cancer-test
+            title: "따로 하던 암 검사 한번에… 동시검출 기술로 환자 부담 덜어드리죠"
             url: "https://www.mk.co.kr/news/it/11996916"
             outlet: "매일경제"
             date: 2026-03-24
@@ -35,14 +40,16 @@ groups:
             also:
               - {name: "Naver", url: "https://n.news.naver.com/article/009/0005655297"}
               - {name: "Nate", url: "https://m.news.nate.com/view/20260324n28087"}
-          - title: "빌 게이츠가 투자한 韓 DNA 바이오회사, AI로 신약개발 성공률 높인다"
+          - &mt-gates
+            title: "빌 게이츠가 투자한 韓 DNA 바이오회사, AI로 신약개발 성공률 높인다"
             url: "https://www.mt.co.kr/tech/2025/12/15/2025121200524048774"
             outlet: "머니투데이"
             date: 2025-12-15
             kind: "Interview"
             also:
               - {name: "Nate", url: "https://news.nate.com/view/20251215n26404"}
-          - title: "에루디오바이오, 게이츠재단 지원금 기반 신약개발혁신 플랫폼 만든다"
+          - &asiae-gates
+            title: "에루디오바이오, 게이츠재단 지원금 기반 신약개발혁신 플랫폼 만든다"
             url: "https://www.asiae.co.kr/article/2025103008554006190"
             outlet: "아시아경제"
             date: 2025-10-30
@@ -57,7 +64,8 @@ groups:
             kind: "Panel"
             also:
               - {name: "Naver", url: "https://n.news.naver.com/article/008/0005264969"}
-          - title: "How Erudio's AI Battles Cancer and Unlocks Gold Mine of Bio Data"
+          - &ground-up
+            title: "How Erudio's AI Battles Cancer and Unlocks Gold Mine of Bio Data"
             url: "https://youtu.be/i-A5LS-Wb4Q"
             outlet: "Riverside, the Ground Up Podcast"
             date: 2025-10-08
@@ -88,6 +96,7 @@ groups:
             outlet: "전자신문"
             date: 2026-08-07
             also:
+              - {name: "서울경제 (Daum)", url: "https://v.daum.net/v/20260807092455707", title: "K-딥테크 특구기업, 미국 UKC서 미국 진출 해법 찾아"}
               - {name: "Seoul Economic Daily (English)", url: "https://en.sedaily.com/society/2026/08/07/k-deep-tech-firms-seek-us-market-entry-solutions-at-ukc", title: "K-Deep Tech Firms Seek US Market Entry Solutions at UKC"}
               - {name: "연구개발특구진흥재단", url: "https://www.innopolis.or.kr/board/view?pageNum=1&rowCnt=8&no1=1085&linkId=52713&menuId=MENU00328"}
               - {name: "WIM (English)", url: "https://www.wimcorp.co.kr/en/notice/preview-ukc-nvidia-2026-08", title: "WIM Attends UKC 2026 Global Deep-Tech Forum"}
@@ -101,13 +110,38 @@ groups:
             url: "https://www.innopolis.or.kr/board/view?categoryId=06&continent=&linkId=52600&menuId=MENU00329&no1=1959&pageNum=2&rowCnt=10&schText=&schType=0"
             outlet: "연구개발특구진흥재단"
             date: 2026-06-26
+            note: "Erudio Bio Korea took part."
+            also:
+              - {name: "프레시안", url: "https://www.pressian.com/pages/articles/2026062515102151246", title: "전북특구, 美 바이오 투자무대서 글로벌 진출 성과…바스젠바이오 계약 체결"}
+              - {name: "전민일보", url: "https://www.jeonmin.co.kr/news/articleView.html?idxno=442181", title: "바스젠바이오, 美 기업과 AI 플랫폼 서비스 계약"}
+              - {name: "전북중앙", url: "https://www.jjn.co.kr/news/articleView.html?idxno=1044774"}
+              - {name: "새전북신문", url: "https://sjbnews.com/news/news.php?number=881550"}
+          - *mk-cancer-test
+          - title: "전북 유치 AI 바이오 기업 3곳, 미국서 투자·연구 성과 잇달아"
+            url: "https://www.jeonmin.co.kr/news/articleView.html?idxno=434983"
+            outlet: "전민일보"
+            date: 2026-03-03
+            note: "Erudio Bio Korea is one of the three."
+            also:
+              - {name: "전자신문 (Daum)", url: "https://v.daum.net/v/pwyO1UnQD4", title: "전북특구 기업 첨단바이오 부스트업, 美 투자자금 확보"}
+              - {name: "전북중앙", url: "https://www.jjn.co.kr/news/articleView.html?idxno=1033802", title: "전북특구 해외기업 성과 가시화"}
+              - {name: "새전북신문", url: "https://sjbnews.com/news/news.php?number=872831", title: "전북특구 기업 첨단바이오 부스트업, 글로벌 성과 시동"}
           - title: "수원특례시, 'AI-BioX 컨펙스 2025'에서 미래 바이오산업 비전 제시, 투자유치 성과"
             url: "https://www.newskorea.ne.kr/news/articleView.html?idxno=18397"
             outlet: "뉴스코리아"
             date: 2025-12-15
+            note: "Erudio Bio Korea signed a letter of intent there."
             also:
               - {name: "경기매일", url: "http://www.kgmaeil.net/news/articleView.html?idxno=519151", title: "수원특례시, 'AI-BioX ConfEX 2025'에서 홍보관 운영"}
+              - {name: "전자신문", url: "https://www.etnews.com/20251213000033", title: "AI 만나 날개 단 수원시, 경제자유구역 향해 '바이오 질주'"}
+              - {name: "NSP통신", url: "https://www.nspna.com/news/?mode=view&newsid=792473", title: "수원시, 바이오산업·경제자유구역 추진 현황 알렸다"}
+              - {name: "더리포트", url: "https://www.thereport.co.kr/news/articleView.html?idxno=80546", title: "수원시, 'AI-BioX confEX 2025'서 홍보관 운영"}
+              - {name: "유교신문", url: "http://www.cfnews.kr/news.aspx/103561", title: "수원시, 'AI-BioX ConfEX 2025'에서 홍보관 운영"}
+              - {name: "뉴스웍스", url: "https://www.newsworks.co.kr/news/articleView.html?idxno=822977"}
               - {name: "the sponsor page", url: "https://www.ai-biox.com/vips/sponsor/erudio-bio"}
+          - *mt-gates
+          - *asiae-gates
+          - *ground-up
           - title: "Committed Grant: Erudio Bio, Inc."
             url: "https://www.gatesfoundation.org/about/committed-grants/2025/09/inv-094094"
             outlet: "Gates Foundation"
@@ -118,8 +152,81 @@ groups:
             outlet: "LegiStorm"
             note: "Company profile."
 
+  - id: talks
+    name: "Talks and Appointments"
+    icon: "🎤"
+    hue: d
+    parts:
+      - stories:
+          - title: "과학인재 키우려면…\"경제적 보상 넘어설 '사명감' 키우는 교육 필요\""
+            url: "https://www.seoul.co.kr/news/plan/K-ScienceAcademy/2026/03/26/20260326500251"
+            outlet: "서울신문, K-과학인재 아카데미"
+            date: 2026-03-26
+            also:
+              - {name: "서울신문, 11 Mar", url: "https://www.seoul.co.kr/news/plan/K-ScienceAcademy/2026/03/11/20260311008004", title: "육성 아닌 유인… 예비 과학인재 위한 '사다리'"}
+              - {name: "서울신문, 27 Mar", url: "https://www.seoul.co.kr/news/plan/K-ScienceAcademy/2026/03/27/20260327005004", title: "\"과학자로서의 매일이 즐겁게… 보상 뛰어넘는 열망 길러 줘야\""}
+              - {name: "전자신문 photo 1", url: "https://www.etnews.com/20260326000360"}
+              - {name: "photo 2", url: "https://www.etnews.com/20260326000361"}
+              - {name: "Nate", url: "https://news.nate.com/view/20260326n32469"}
+          - title: "MIT Global Startup Workshop 2026"
+            url: "https://gsw.mit.edu/themes"
+            outlet: "MIT GSW"
+            date: 2026-03-26
+            when: "Mar 2026"
+            note: "Speaker."
+          - title: "KASPA Welcomes a New Advisor"
+            url: "https://www.koamspa.com/inside-kaspa"
+            outlet: "Inside KASPA"
+            date: 2026-01-12
+          - title: "제주푸드테크산업 발전 전략 세미나 21일 개최"
+            url: "http://www.headlinejeju.co.kr/news/articleView.html?idxno=581729"
+            outlet: "헤드라인제주"
+            date: 2025-11-20
+            note: "My talk: 식품 혁신을 위한 AI 레시피 (The AI Recipe for Food Innovation)."
+            also:
+              - {name: "제민일보", url: "https://www.jemin.com/news/articleView.html?idxno=830174", title: "제주테크노파크 21일 '푸드테크 세미나' 개최"}
+          - title: "\"AI와 바이오 융합, 송도서 실현되다\" 인천경제청·K-BioX 글로벌 서밋 개최"
+            url: "http://m.yakup.com/news/index.html?mode=view&nid=318544"
+            outlet: "약업신문"
+            date: 2025-11-07
+            note: "I was on a panel at this summit."
+            also:
+              - {name: "블로터", url: "https://www.bloter.net/news/articleView.html?idxno=647117", title: "윤석민 셀트리온 상무 \"신약개발사 전환, AI가 시간 앞당길 것\""}
+              - {name: "연수신문", url: "http://www.yeonsu.info/news/articleView.html?idxno=54059", title: "'송도를 글로벌 AI-Bio 허브로 육성'"}
+          - title: "고려대학교 CDTB, '인공지능 시대의 진화와 통찰' 주제로 DTB 세미나 개최"
+            url: "https://biz.korea.ac.kr/news/news_view.html?no=4297"
+            outlet: "고려대학교 경영대학"
+            date: 2025-10-27
+          - title: "ICTC 2025 Industrial Program"
+            url: "https://2025.ictc.org/program_industrial"
+            outlet: "International Conference on ICT Convergence"
+            date: 2025-10-15
+            when: "Oct 2025"
+          - title: "K-BioX Summit 6, VIPs"
+            url: "https://sites.google.com/kbiox.net/summit6/vips"
+            outlet: "K-BioX"
+            date: 2025-05-02
+            when: "May 2025"
+          - title: "Introducing the Second Cohort of the KFAS-Salzburg Global Leadership Initiative"
+            url: "https://www.salzburgglobal.org/news/latest-news/article/introducing-the-second-cohort-of-the-kfas-salzburg-global-leadership-initiative"
+            outlet: "Salzburg Global"
+            date: 2024-11-27
+          - title: "Gauss Labs 윤성희 박사, ML Algorithms for Time-series Applications in Manufacturing"
+            url: "https://gsds.snu.ac.kr/gauss-labs-%ec%9c%a4%ec%84%b1%ed%9d%ac-%eb%b0%95%ec%82%ac-ml-algorithms-for-time-series-applications-in-manufacturing-11%ec%9b%94-01%ec%9d%bc%ec%88%98/"
+            outlet: "서울대학교 데이터사이언스대학원"
+            date: 2023-10-27
+          - title: "Industrial AI Seminar at Sogang University"
+            url: "https://ee.sogang.ac.kr/eng/community/notice01.php?m=v&idx=772"
+            outlet: "서강대학교 전자공학과"
+            date: 2022-06-13
+            when: "Jun 2022"
+          - title: "Electrical Engineer in the Age of AI"
+            url: "https://ee.sogang.ac.kr/kor/community/seminar.php?m=v&idx=198&pNo=3&code=seminar"
+            outlet: "서강대학교 전자공학과"
+            date: 2021-03-25
+
   - id: community
-    name: "AI Nexus and K-PAI"
+    name: "AI Nexus & K-PAI"
     icon: "🌉"
     hue: c
     say: "The Silicon Valley AI communities I have helped build."
@@ -176,7 +283,7 @@ groups:
             also:
               - {name: "Nate", url: "https://m.news.nate.com/view/20260724n25916"}
       - id: k-pai
-        name: "K-PAI"
+        name: "Silicon Valley Privacy-Preserving AI Forum (K-PAI)"
         stories:
           - title: "LG전자–K-PAI 공동 AI 포럼 개최, 3월 23일(월)"
             url: "https://www.sfkorean.com/subs/news_detail.php?news_id=24939&kind=B"
@@ -198,6 +305,8 @@ groups:
               - {name: "시사인사이트", url: "https://www.sisainsight.co.kr/skin/news/basic/view_pop.php?v_idx=9313"}
               - {name: "주간현대", url: "http://press.hyundaenews.com/newsRead.php?no=1028220", title: "서울공대, K-PAI와 첨단 AI 연구·교육 위한 산학협력 업무협약 체결"}
               - {name: "vtimes", url: "https://www.vtimes.kr/news/articleView.html?idxno=54215", title: "서울공대, K-PAI와 첨단 AI 연구·교육 위한 산학협력 업무협약 체결"}
+              - {name: "K뉴스통신", url: "https://www.knewstv.kr/news/articleView.html?idxno=8913", title: "서울공대, 실리콘밸리 AI 포럼 K-PAI와 산학협력 체결"}
+              - {name: "갈등해결뉴스", url: "http://press.adrnews.co.kr/newsRead.php?no=1028220"}
               - {name: "호수뉴스", url: "https://blog.naver.com/hosunews/224172435451"}
           - title: "The AI Silicon Race: Korea-US Innovation Leadership"
             url: "https://www.linkedin.com/posts/sungheeyun_k-pais-13th-chapter-the-ai-silicon-race-activity-7391155901669269504-Afvv"
@@ -225,71 +334,6 @@ groups:
             outlet: "파이낸셜뉴스, 실리콘밸리나우"
             date: 2025-02-13
 
-  - id: talks
-    name: "Talks and Appointments"
-    icon: "🎤"
-    hue: d
-    parts:
-      - stories:
-          - title: "과학인재 키우려면…\"경제적 보상 넘어설 '사명감' 키우는 교육 필요\""
-            url: "https://www.seoul.co.kr/news/plan/K-ScienceAcademy/2026/03/26/20260326500251"
-            outlet: "서울신문, K-과학인재 아카데미"
-            date: 2026-03-26
-            also:
-              - {name: "서울신문, 27 Mar", url: "https://www.seoul.co.kr/news/plan/K-ScienceAcademy/2026/03/27/20260327005004", title: "\"과학자로서의 매일이 즐겁게… 보상 뛰어넘는 열망 길러 줘야\""}
-              - {name: "전자신문 photo 1", url: "https://www.etnews.com/20260326000360"}
-              - {name: "photo 2", url: "https://www.etnews.com/20260326000361"}
-              - {name: "Nate", url: "https://news.nate.com/view/20260326n32469"}
-          - title: "MIT Global Startup Workshop 2026"
-            url: "https://gsw.mit.edu/themes"
-            outlet: "MIT GSW"
-            date: 2026-03-26
-            when: "Mar 2026"
-            note: "Speaker."
-          - title: "KASPA Welcomes a New Advisor"
-            url: "https://www.koamspa.com/inside-kaspa"
-            outlet: "Inside KASPA"
-            date: 2026-01-12
-          - title: "\"AI와 바이오 융합, 송도서 실현되다\" 인천경제청·K-BioX 글로벌 서밋 개최"
-            url: "http://m.yakup.com/news/index.html?mode=view&nid=318544"
-            outlet: "약업신문"
-            date: 2025-11-07
-            note: "I was on a panel at this summit."
-            also:
-              - {name: "블로터", url: "https://www.bloter.net/news/articleView.html?idxno=647117", title: "윤석민 셀트리온 상무 \"신약개발사 전환, AI가 시간 앞당길 것\""}
-              - {name: "연수신문", url: "http://www.yeonsu.info/news/articleView.html?idxno=54059", title: "'송도를 글로벌 AI-Bio 허브로 육성'"}
-          - title: "고려대학교 CDTB, '인공지능 시대의 진화와 통찰' 주제로 DTB 세미나 개최"
-            url: "https://biz.korea.ac.kr/news/news_view.html?no=4297"
-            outlet: "고려대학교 경영대학"
-            date: 2025-10-27
-          - title: "ICTC 2025 Industrial Program"
-            url: "https://2025.ictc.org/program_industrial"
-            outlet: "International Conference on ICT Convergence"
-            date: 2025-10-15
-            when: "Oct 2025"
-          - title: "K-BioX Summit 6, VIPs"
-            url: "https://sites.google.com/kbiox.net/summit6/vips"
-            outlet: "K-BioX"
-            date: 2025-05-02
-            when: "May 2025"
-          - title: "Introducing the Second Cohort of the KFAS-Salzburg Global Leadership Initiative"
-            url: "https://www.salzburgglobal.org/news/latest-news/article/introducing-the-second-cohort-of-the-kfas-salzburg-global-leadership-initiative"
-            outlet: "Salzburg Global"
-            date: 2024-11-27
-          - title: "Gauss Labs 윤성희 박사, ML Algorithms for Time-series Applications in Manufacturing"
-            url: "https://gsds.snu.ac.kr/gauss-labs-%ec%9c%a4%ec%84%b1%ed%9d%ac-%eb%b0%95%ec%82%ac-ml-algorithms-for-time-series-applications-in-manufacturing-11%ec%9b%94-01%ec%9d%bc%ec%88%98/"
-            outlet: "서울대학교 데이터사이언스대학원"
-            date: 2023-10-27
-          - title: "Industrial AI Seminar at Sogang University"
-            url: "https://ee.sogang.ac.kr/eng/community/notice01.php?m=v&idx=772"
-            outlet: "서강대학교 전자공학과"
-            date: 2022-06-13
-            when: "Jun 2022"
-          - title: "Electrical Engineer in the Age of AI"
-            url: "https://ee.sogang.ac.kr/kor/community/seminar.php?m=v&idx=198&pNo=3&code=seminar"
-            outlet: "서강대학교 전자공학과"
-            date: 2021-03-25
-
   - id: gauss-labs
     name: "Gauss Labs"
     icon: "🏭"
@@ -297,6 +341,11 @@ groups:
     say: "In 2020 I co-founded Gauss Labs, SK Group's first AI company, and led its R&D."
     parts:
       - stories:
+          - title: "산업용 AI 전문 기업 가우스랩스, 글로벌 인턴십 프로그램 참가자 모집"
+            url: "https://v.daum.net/v/20221011133847816"
+            outlet: "헤럴드경제 (Daum)"
+            date: 2022-10-11
+            note: "I am in the photo."
           - title: "Aiming for the Top in Industrial AI, SK's First AI Company Gauss Labs"
             url: "https://news.skhynix.com/en/aiming-for-the-top-in-industrial-ai-sks-first-ai-company-gauss-labs/"
             outlet: "SK hynix Newsroom (English)"
@@ -306,6 +355,7 @@ groups:
             outlet: "AI라이프경제"
             date: 2021-06-30
             also:
+              - {name: "뉴스1 (Daum)", url: "https://v.daum.net/v/20210629152329724", title: "SK 인공지능전문기업 '가우스랩스' 김영한 대표 \"제조 전반에 AI 적용 목표\""}
               - {name: "뉴시스", url: "https://www.newsis.com/view/NISX20210629_0001494349", title: "SK그룹 AI 법인 가우스랩스…\"반도체 제조 현장 난제 해결한다\""}
               - {name: "금융경제신문", url: "https://www.fetimes.co.kr/news/articleView.html?idxno=98954", title: "SK그룹 첫 AI 법인 가우스랩스 \"글로벌 산업 AI 시장 승기 노린다"}
               - {name: "중소기업신문", url: "https://www.smedaily.co.kr/news/articleView.html?idxno=207272", title: "SK그룹의 AI 싱크탱크 '가우스랩스'"}
@@ -315,6 +365,14 @@ groups:
             outlet: "SK hynix Newsroom"
             date: 2021-06-29
             note: "A visit to SK Group's first AI company."
+          - title: "김영한 가우스랩스 대표 \"산업 AI는 거대한 블루오션…세계 1위 다질 것\""
+            url: "https://v.daum.net/v/20210603065405754"
+            outlet: "한경비즈니스 (Daum)"
+            date: 2021-06-03
+            note: "It names me as head of R&D."
+            also_label: "Same day"
+            also:
+              - {name: "미래 전쟁 최전선…4대 그룹 AI 하우스 뜯어보기", url: "https://v.daum.net/v/20210603065401752"}
           - title: "SK hynix invests in AI specialized Gauss Labs for future growth"
             url: "https://www.koreatimes.co.kr/business/tech-science/20200922/sk-hynix-invests-in-ai-specialized-gauss-labs-for-future-growth"
             outlet: "The Korea Times"

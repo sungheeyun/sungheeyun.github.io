@@ -108,7 +108,7 @@ html[data-theme="dark"] body.newspage {
       {% if s.date %}{{ when }}{% else %}<span></span>{% endif %}
       <div>
         <a class="t" href="{{ s.url }}">{{ s.title }}</a>
-        <span class="out">{{ s.outlet }}{% if s.note %}. {{ s.note }}{% endif %}</span>
+        <span class="out">{{ s.outlet }}{% if s.kind %}{% unless s.outlet contains s.kind %}. {{ s.kind }}{% unless s.note %}.{% endunless %}{% endunless %}{% endif %}{% if s.note %}. {{ s.note }}{% endif %}</span>
         {{ more }}
       </div>
     </li>
