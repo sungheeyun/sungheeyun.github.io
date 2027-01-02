@@ -30,4 +30,17 @@ Use: {% include mini-essay.html %} on a line of its own, right after the "posted
 (function(){var b=document.getElementById('essay-top'),t=b.parentNode.querySelector('.sidebar__right'),w=matchMedia('(min-width:64em)');if(!t)return;var m=document.createComment('');b.before(m);function f(){w.matches?m.after(b):t.before(b)}f();w.addEventListener('change',f)})();
 </script>
 {:/nomarkdown}
-{% endif %}{% endfor %}{% endfor %}
+{% endif %}{% endfor %}{% endfor %}{% if tri.hinge.post == page.permalink %}
+{::nomarkdown}
+<style>
+.mini-essay.hinge {--being-1:#173f8a;--knowing-1:#5d2a92;margin:1.4em 0 1.6em}
+.mini-essay.hinge .vt {display:block;margin:0 !important}
+.mini-essay p {margin:0;padding:0;text-align:left;text-indent:0}
+</style>
+<div id="essay-top"><div class="tri mini-essay hinge">{% include triptych-vitamins.html %}</div></div>
+<script>
+/* Small screens: the contents list sits above the text, so show the picture before it. */
+(function(){var b=document.getElementById('essay-top'),t=b.parentNode.querySelector('.sidebar__right'),w=matchMedia('(min-width:64em)');if(!t)return;var m=document.createComment('');b.before(m);function f(){w.matches?m.after(b):t.before(b)}f();w.addEventListener('change',f)})();
+</script>
+{:/nomarkdown}
+{% endif %}

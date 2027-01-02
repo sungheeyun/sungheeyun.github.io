@@ -35,6 +35,8 @@ posted: {{ page.date| date: "%d-%b-%Y" }}
 updated: {{ page.last_modified_at| date: "%d-%b-%Y" }}
 {: .notice--primary}
 
+{% include mini-essay.html %}
+
 <style>
 table, tr, td, th {
     font-size: inherit !important;
