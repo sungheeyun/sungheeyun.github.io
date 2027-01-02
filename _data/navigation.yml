@@ -11,6 +11,8 @@ main:
     url: /math
   - title: "AI Insights"
     url: /articles
+  - title: "In the News"
+    url: /news
   - title: "Posts"
     url: /posts
   - title: "Cats"
