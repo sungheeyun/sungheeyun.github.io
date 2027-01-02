@@ -1,7 +1,7 @@
 {::nomarkdown}
 {% comment %}
 The look of /news (sunghee-homepages, 2027-01-01). The articles are in _data/news.yml, newest first in each group.
-The timelines are in _includes/news-timelines.html, generated from the same file.
+The insights and the timelines are in _includes/news-timelines.html, generated from the same file.
 Same file on both sites. Colors come from the --a*, --b*, --c* and --d* variables below.
 {% endcomment %}
 <style>
@@ -10,11 +10,11 @@ body.newspage {
   --b:#0a6672; --b1:#0a4f63; --b2:#0f7f78;
   --c:#4a3bb0; --c1:#33278c; --c2:#5a49c4;
   --d:#1f5a9e; --d1:#173f78; --d2:#2a6db8;
-  --ink:#22262e; --soft:#4d5563; --card:#fff; --tint:8%;
+  --ink:#22262e; --soft:#4d5563; --card:#fff; --tint:8%; --s:#44506c;
 }
 html[data-theme="dark"] body.newspage {
   --a:#ff9fbb; --b:#7fdcd2; --c:#bdb2ff; --d:#9cc6ff;
-  --ink:#eceff4; --soft:#b4bcc9; --card:#272c35; --tint:13%;
+  --ink:#eceff4; --soft:#b4bcc9; --card:#272c35; --tint:13%; --s:#b3c2dc;
 }
 .newspage .page__meta {display:none}
 .newspage .page__inner-wrap > header {background:linear-gradient(100deg,var(--c1),var(--d2) 38%,var(--b2) 62%,var(--a1) 88%,var(--a2));border-radius:12px;padding:1.5rem 1.4rem;margin-bottom:1.4rem}
@@ -31,7 +31,7 @@ html[data-theme="dark"] body.newspage {
 .nw .lead {font-size:calc(var(--body-font-size,16px)*1.125)}
 .nw section {margin-top:2.6rem}
 .nw section > h2 {background:linear-gradient(115deg,var(--g1),var(--g2));color:#fff;border-radius:11px;padding:.64em .85em;font-size:1.22em;line-height:1.3}
-.nw .tl-top {--g1:#37415a;--g2:#56637f}
+.nw :is(.ins,.tl-top) {--k:var(--s);--g1:#37415a;--g2:#56637f}
 .nw section > h2::before {content:var(--icon) / "";margin-right:.48em}
 .nw .say {margin-top:.8rem;color:var(--soft)}
 .nw h3 {margin-top:1.5rem;color:var(--k);font-size:1.1em;line-height:1.35}
@@ -79,6 +79,10 @@ html[data-theme="dark"] body.newspage {
 
 <div class="nw">
 <p class="lead">{{ site.data.news.lead }}</p>
+<section class="ins">
+  <h2 id="insights" style='--icon:"📊"'>Insights</h2>
+  {% include news-timelines.html part="insights" %}
+</section>
 <section class="tl-top">
   <h2 id="timeline" style='--icon:"🗓️"'>Timeline</h2>
   {% include news-timelines.html part="top" %}

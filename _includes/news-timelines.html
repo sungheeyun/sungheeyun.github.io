@@ -1,5 +1,119 @@
-{%- comment %} Timelines of /news: generated from _data/news.yml, do not edit by hand {% endcomment -%}
+{%- comment %} Insights and timelines of /news: generated from _data/news.yml, do not edit by hand {% endcomment -%}
 {%- case include.part -%}
+{%- when 'insights' -%}
+<style>
+.nw .kpis {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:1rem}
+.nw .kpi {display:block;padding:12px 11px 13px 12px;border-radius:10px;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--k) var(--tint),var(--card));border:1px solid color-mix(in srgb,var(--k) 42%,var(--card))}
+.nw .kpi:hover {border-color:var(--k)}
+.nw .kpi b {display:block;font-size:13.5px;line-height:1.4} .nw .kpi b::after {content:"\00a0→" / "";color:var(--soft);font-weight:400}
+.nw .kpi:hover b::after {color:var(--k)}
+.nw .kpi strong {display:block;margin:.15rem 0 .1rem;font-family:Montserrat,sans-serif;font-size:2rem;line-height:1.15;letter-spacing:-.02em;color:var(--k)}
+.nw .kpi small {display:block;font-size:13px;line-height:1.4;color:var(--soft)}
+.nw .fig {margin-top:1.3rem;container-type:inline-size}
+.nw .fig button {font:inherit;color:var(--ink);background:none;border:1px solid transparent;margin:0;padding:0;cursor:pointer}
+.nw .fig button:focus-visible {outline:2px solid var(--ink);outline-offset:1px}
+.nw .fig button:focus:not(:focus-visible) {outline:0;box-shadow:none}
+.nw .fig-two {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.1rem 1.8rem}
+.nw .fig h3 {margin:0;font-size:1.05em} .nw .fig .of {color:var(--soft);font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}      /* always one line, so nothing moves */
+.nw .fig-span {display:inline-flex;padding:3px;border:1px solid color-mix(in srgb,var(--k) 42%,var(--card));border-radius:999px;margin-bottom:.9rem}
+.nw .fig-span button {min-height:34px;padding:0 1rem;border-radius:999px;font-size:14px}
+.nw .fig-span button[aria-pressed=true] {background:var(--k);color:var(--card);font-weight:700}
+/* columns: the pale bar is the whole year, the full one is what is chosen */
+.nw .cols {--plot:264px;display:flex;align-items:flex-end;margin-top:.5rem} .nw .cols.q {--plot:calc(264px - 25px)} .nw .cols[hidden] {display:none}
+.nw .cols .yr {flex:1;min-width:0} .nw .cols .yr > div {display:flex} .nw .cols .yr + .yr {margin-left:10px}
+.nw .cols .yr p {margin:0 3px;border-top:1px solid color-mix(in srgb,var(--soft) 55%,transparent);text-align:center;font-size:14px;line-height:24px}
+.nw .fig .col {flex:1;min-width:0;border:0;border-radius:6px 6px 0 0;font-size:14px;line-height:1}
+.nw .col .plot {position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:calc(var(--plot) + 20px);border-bottom:1px solid var(--soft)}
+.nw .col :is(s,i) {display:block;width:min(24px,66%);border-radius:4px 4px 0 0;transition:height .2s,background .15s}
+.nw .col s {position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:calc(var(--t)*var(--plot));background:color-mix(in srgb,var(--k) 22%,transparent)}
+.nw .col i {position:relative;height:calc(var(--n)*var(--plot));background:var(--c0,var(--k))}
+.nw .col b {position:relative;line-height:20px;font-variant-numeric:tabular-nums} .nw .col.none b {font-weight:400;color:var(--soft)}
+.nw .col .x {display:block;line-height:26px;white-space:nowrap} .nw .col .x .s {display:none}
+.nw .col.dim i {opacity:.25} .nw .col.dim b {opacity:.5}
+.nw .fig .col[aria-pressed=true] {background:color-mix(in srgb,var(--k) 13%,transparent)} .nw .fig .col[aria-pressed=true] .x {font-weight:700}
+/* sections */
+.nw .secs {margin:.35rem 0 0 -.6rem}
+.nw .secs button {--c0:var(--k);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6rem;align-items:center;width:100%;min-height:36px;padding:.2rem .6rem .3rem;border-radius:8px;font-size:15px;line-height:1.35;text-align:left}
+.nw .secs b {font-variant-numeric:tabular-nums}
+.nw .secs i {grid-column:1/-1;display:block;height:8px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--c0) 14%,transparent)}
+.nw .secs u {display:block;height:100%;width:var(--n);border-radius:0 4px 4px 0;background:var(--c0);box-sizing:border-box;transition:width .2s}
+.nw .secs .open u {background:none;border:solid var(--c0);border-width:2px} .nw .secs .zero u {border:0}
+.nw .secs .zero b {font-weight:400;color:var(--soft)}
+.nw .secs button[aria-pressed=true] {border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,transparent)}
+.nw .secs .dim {opacity:.5}
+@media (hover:hover) {.nw .fig .col:hover .x, .nw .secs button:hover span {text-decoration:underline}}
+.nw .fig-find {margin-top:1rem;padding:.7rem .95rem;border-radius:10px;background:color-mix(in srgb,var(--k) calc(var(--tint) + 3%),var(--card))}
+.nw .fig .tl-say {margin-top:.7rem}
+@container (max-width:820px) {.nw .col .x .l {display:none} .nw .col .x .s {display:inline}}
+@container (max-width:540px) {.nw .fig-two {grid-template-columns:1fr} .nw .cols {--plot:176px} .nw .cols.q {--plot:calc(176px - 25px)} .nw .secs button {min-height:42px}}
+@media (max-width:640px) {.nw .kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} .nw .kpi {padding:10px 11px 11px} .nw .kpi strong {font-size:1.75rem}}
+@media (prefers-reduced-motion:reduce) {.nw .fig * {transition:none !important}}
+@media print {.nw .fig-span, .nw .fig .tl-say :is(.point,.tap) {display:none} .nw .ins * {-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<div class="kpis"><a class="kpi " href="#timeline" title="Go to Timeline"><b>All Stories</b><strong>55</strong><small>since 2017</small></a><a class="kpi " href="#timeline" data-when="2026" title="Go to 2026 on the Timeline"><b>2026</b><strong>21</strong><small>2 more than in 2025</small></a><a class="kpi " href="#timeline" data-when="2025" title="Go to 2025 on the Timeline"><b>2025</b><strong>19</strong><small>18 more than in 2024</small></a><a class="kpi a" href="#interviews" title="Go to Interviews and Opinion"><b>Interviews and Opinion</b><strong>9</strong><small>3 in 2026, 6 in 2025</small></a><a class="kpi b" href="#erudio" title="Go to Erudio Bio"><b>Erudio Bio</b><strong>11</strong><small>5 in 2026, 5 in 2025</small></a><a class="kpi c" href="#community" title="Go to AI Nexus &amp; K-PAI"><b>AI Nexus &amp; K-PAI</b><strong>12</strong><small>7 in 2026, 5 in 2025</small></a></div>
+<div class="fig" data-stories="[[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;interviews&quot;]],[&quot;2026&quot;,&quot;2026-Q2&quot;,[&quot;interviews&quot;]],[&quot;2026&quot;,&quot;2026-Q1&quot;,[&quot;interviews&quot;,&quot;erudio&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;interviews&quot;,&quot;erudio&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;interviews&quot;,&quot;erudio&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;interviews&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;interviews&quot;,&quot;erudio&quot;]],[&quot;2025&quot;,&quot;2025-Q3&quot;,[&quot;interviews&quot;]],[&quot;2025&quot;,&quot;2025-Q2&quot;,[&quot;interviews&quot;]],[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;erudio&quot;]],[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;erudio&quot;]],[&quot;2026&quot;,&quot;2026-Q2&quot;,[&quot;erudio&quot;]],[&quot;2026&quot;,&quot;2026-Q1&quot;,[&quot;erudio&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;erudio&quot;]],[&quot;2025&quot;,&quot;2025-Q3&quot;,[&quot;erudio&quot;]],[&quot;&quot;,&quot;&quot;,[&quot;erudio&quot;]],[&quot;2026&quot;,&quot;2026-Q1&quot;,[&quot;talks&quot;]],[&quot;2026&quot;,&quot;2026-Q1&quot;,[&quot;talks&quot;]],[&quot;2026&quot;,&quot;2026-Q1&quot;,[&quot;talks&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;talks&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;talks&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;talks&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;talks&quot;]],[&quot;2025&quot;,&quot;2025-Q2&quot;,[&quot;talks&quot;]],[&quot;2024&quot;,&quot;2024-Q4&quot;,[&quot;talks&quot;]],[&quot;2023&quot;,&quot;2023-Q4&quot;,[&quot;talks&quot;]],[&quot;2022&quot;,&quot;2022-Q2&quot;,[&quot;talks&quot;]],[&quot;2021&quot;,&quot;2021-Q1&quot;,[&quot;talks&quot;]],[&quot;2026&quot;,&quot;2026-Q4&quot;,[&quot;community&quot;]],[&quot;2026&quot;,&quot;2026-Q4&quot;,[&quot;community&quot;]],[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;community&quot;]],[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;community&quot;]],[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;community&quot;]],[&quot;2026&quot;,&quot;2026-Q1&quot;,[&quot;community&quot;]],[&quot;2026&quot;,&quot;2026-Q1&quot;,[&quot;community&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;community&quot;]],[&quot;2025&quot;,&quot;2025-Q4&quot;,[&quot;community&quot;]],[&quot;2025&quot;,&quot;2025-Q3&quot;,[&quot;community&quot;]],[&quot;2025&quot;,&quot;2025-Q1&quot;,[&quot;community&quot;]],[&quot;2025&quot;,&quot;2025-Q1&quot;,[&quot;community&quot;]],[&quot;2022&quot;,&quot;2022-Q4&quot;,[&quot;gauss-labs&quot;]],[&quot;2021&quot;,&quot;2021-Q3&quot;,[&quot;gauss-labs&quot;]],[&quot;2021&quot;,&quot;2021-Q2&quot;,[&quot;gauss-labs&quot;]],[&quot;2021&quot;,&quot;2021-Q2&quot;,[&quot;gauss-labs&quot;]],[&quot;2021&quot;,&quot;2021-Q2&quot;,[&quot;gauss-labs&quot;]],[&quot;2020&quot;,&quot;2020-Q3&quot;,[&quot;gauss-labs&quot;]],[&quot;2020&quot;,&quot;2020-Q3&quot;,[&quot;gauss-labs&quot;]],[&quot;2017&quot;,&quot;2017-Q4&quot;,[&quot;amazon&quot;]],[&quot;2017&quot;,&quot;2017-Q4&quot;,[&quot;amazon&quot;]],[&quot;2017&quot;,&quot;2017-Q4&quot;,[&quot;amazon&quot;]],[&quot;2026&quot;,&quot;2026-Q4&quot;,[&quot;related&quot;]],[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;related&quot;]],[&quot;2026&quot;,&quot;2026-Q3&quot;,[&quot;related&quot;]],[&quot;2026&quot;,&quot;2026-Q2&quot;,[&quot;related&quot;]],[&quot;2025&quot;,&quot;2025-Q3&quot;,[&quot;related&quot;]]]" data-last='["2025","2026"]' data-most="12">
+<div class="fig-span" role="group" aria-label="Period"><button type="button" aria-pressed="true">All Years</button><button type="button" aria-pressed="false">2025–2026</button></div>
+<div class="fig-two"><div><h3 class="no_toc">Stories by <span class="per">Year</span></h3><p class="of sec" aria-live="polite">All sections</p>
+<div class="cols" data-max="21"><button type="button" class="col" data-when="2017" data-say="2017" aria-pressed="false" aria-label="2017: 3 stories" style="--t:0.1429;--n:0.1429"><span class="plot"><s></s><b>3</b><i></i></span><span class="x"><span class="l">2017</span><span class="s">’17</span></span></button><button type="button" class="col none" data-when="2018" data-say="2018" aria-pressed="false" aria-label="2018: 0 stories" style="--t:0;--n:0"><span class="plot"><s></s><b>0</b><i></i></span><span class="x"><span class="l">2018</span><span class="s">’18</span></span></button><button type="button" class="col none" data-when="2019" data-say="2019" aria-pressed="false" aria-label="2019: 0 stories" style="--t:0;--n:0"><span class="plot"><s></s><b>0</b><i></i></span><span class="x"><span class="l">2019</span><span class="s">’19</span></span></button><button type="button" class="col" data-when="2020" data-say="2020" aria-pressed="false" aria-label="2020: 2 stories" style="--t:0.09524;--n:0.09524"><span class="plot"><s></s><b>2</b><i></i></span><span class="x"><span class="l">2020</span><span class="s">’20</span></span></button><button type="button" class="col" data-when="2021" data-say="2021" aria-pressed="false" aria-label="2021: 5 stories" style="--t:0.2381;--n:0.2381"><span class="plot"><s></s><b>5</b><i></i></span><span class="x"><span class="l">2021</span><span class="s">’21</span></span></button><button type="button" class="col" data-when="2022" data-say="2022" aria-pressed="false" aria-label="2022: 2 stories" style="--t:0.09524;--n:0.09524"><span class="plot"><s></s><b>2</b><i></i></span><span class="x"><span class="l">2022</span><span class="s">’22</span></span></button><button type="button" class="col" data-when="2023" data-say="2023" aria-pressed="false" aria-label="2023: 1 story" style="--t:0.04762;--n:0.04762"><span class="plot"><s></s><b>1</b><i></i></span><span class="x"><span class="l">2023</span><span class="s">’23</span></span></button><button type="button" class="col" data-when="2024" data-say="2024" aria-pressed="false" aria-label="2024: 1 story" style="--t:0.04762;--n:0.04762"><span class="plot"><s></s><b>1</b><i></i></span><span class="x"><span class="l">2024</span><span class="s">’24</span></span></button><button type="button" class="col" data-when="2025" data-say="2025" aria-pressed="false" aria-label="2025: 19 stories" style="--t:0.9048;--n:0.9048"><span class="plot"><s></s><b>19</b><i></i></span><span class="x"><span class="l">2025</span><span class="s">’25</span></span></button><button type="button" class="col" data-when="2026" data-say="2026" aria-pressed="false" aria-label="2026: 21 stories" style="--t:1;--n:1"><span class="plot"><s></s><b>21</b><i></i></span><span class="x"><span class="l">2026</span><span class="s">’26</span></span></button></div>
+<div class="cols q" data-max="11" hidden><div class="yr"><div><button type="button" class="col" data-when="2025-Q1" data-say="Q1 2025" aria-pressed="false" aria-label="Q1 2025: 2 stories" style="--t:0.1818;--n:0.1818"><span class="plot"><s></s><b>2</b><i></i></span><span class="x">Q1</span></button><button type="button" class="col" data-when="2025-Q2" data-say="Q2 2025" aria-pressed="false" aria-label="Q2 2025: 2 stories" style="--t:0.1818;--n:0.1818"><span class="plot"><s></s><b>2</b><i></i></span><span class="x">Q2</span></button><button type="button" class="col" data-when="2025-Q3" data-say="Q3 2025" aria-pressed="false" aria-label="Q3 2025: 4 stories" style="--t:0.3636;--n:0.3636"><span class="plot"><s></s><b>4</b><i></i></span><span class="x">Q3</span></button><button type="button" class="col" data-when="2025-Q4" data-say="Q4 2025" aria-pressed="false" aria-label="Q4 2025: 11 stories" style="--t:1;--n:1"><span class="plot"><s></s><b>11</b><i></i></span><span class="x">Q4</span></button></div><p>2025</p></div><div class="yr"><div><button type="button" class="col" data-when="2026-Q1" data-say="Q1 2026" aria-pressed="false" aria-label="Q1 2026: 7 stories" style="--t:0.6364;--n:0.6364"><span class="plot"><s></s><b>7</b><i></i></span><span class="x">Q1</span></button><button type="button" class="col" data-when="2026-Q2" data-say="Q2 2026" aria-pressed="false" aria-label="Q2 2026: 3 stories" style="--t:0.2727;--n:0.2727"><span class="plot"><s></s><b>3</b><i></i></span><span class="x">Q2</span></button><button type="button" class="col" data-when="2026-Q3" data-say="Q3 2026" aria-pressed="false" aria-label="Q3 2026: 8 stories" style="--t:0.7273;--n:0.7273"><span class="plot"><s></s><b>8</b><i></i></span><span class="x">Q3</span></button><button type="button" class="col" data-when="2026-Q4" data-say="Q4 2026" aria-pressed="false" aria-label="Q4 2026: 3 stories" style="--t:0.2727;--n:0.2727"><span class="plot"><s></s><b>3</b><i></i></span><span class="x">Q4</span></button></div><p>2026</p></div></div></div>
+<div><h3 class="no_toc">Stories by Section</h3><p class="of in" aria-live="polite">All years</p>
+<div class="secs"><button type="button" class="all" aria-pressed="true"><span>All</span><b>55</b></button><button type="button" class="a" data-of="interviews" data-hue="a" aria-pressed="false" style="--n:75%"><span>Interviews and Opinion</span><b>9</b><i><u></u></i></button><button type="button" class="b" data-of="erudio" data-hue="b" aria-pressed="false" style="--n:91.67%"><span>Erudio Bio</span><b>11</b><i><u></u></i></button><button type="button" class="d" data-of="talks" data-hue="d" aria-pressed="false" style="--n:100%"><span>Talks and Appointments</span><b>12</b><i><u></u></i></button><button type="button" class="c" data-of="community" data-hue="c" aria-pressed="false" style="--n:100%"><span>AI Nexus &amp; K-PAI</span><b>12</b><i><u></u></i></button><button type="button" class="a open" data-of="gauss-labs" data-hue="a" aria-pressed="false" style="--n:58.33%"><span>Gauss Labs</span><b>7</b><i><u></u></i></button><button type="button" class="b open" data-of="amazon" data-hue="b" aria-pressed="false" style="--n:25%"><span>From Samsung to Amazon</span><b>3</b><i><u></u></i></button><button type="button" class="c open" data-of="related" data-hue="c" aria-pressed="false" style="--n:41.67%"><span>Related Reading</span><b>5</b><i><u></u></i></button></div></div></div>
+<p class="fig-find"><b>2026 was the busiest year, with 21 stories.</b> Together, 2025 and 2026 hold 40 of the 54 dated stories (74%). Interviews and Opinion led in 2025 with 6, and AI Nexus &amp; K-PAI in 2026 with 7.</p>
+<p class="tl-say"><span class="point">Point at a year or a section to see how the two meet, and click it to keep it. All brings everything back.</span><span class="tap">Tap a year or a section to see how the two meet. All brings everything back.</span> Each story counts once, however many outlets carried it. Four of them stand in two sections, so the sections add up to more than the total. One has no date and no column.</p>
+</div>
+<script>
+/* pointing at a year or a section shows how the two meet for as long as the mouse is there; a click or a tap keeps it, until
+   it is pressed again, or another one, or All */
+document.addEventListener('DOMContentLoaded', function () {
+  var fig = document.querySelector('.nw .fig'); if (!fig) return;
+  var data = JSON.parse(fig.dataset.stories), last = JSON.parse(fig.dataset.last), all = fig.querySelector('.secs .all');
+  var secs = fig.querySelectorAll('.secs [data-of]'), sets = fig.querySelectorAll('.cols'), spans = fig.querySelectorAll('.fig-span button');
+  var set = sets[0], held = null, wait = 0, gone = 0, keyed = false;
+  function n(when, sec) { return data.filter(function (s) { return (!when || s[0] === when || s[1] === when) && (!sec || s[2].indexOf(sec) >= 0) && (when || set === sets[0] || last.indexOf(s[0]) >= 0); }).length; }
+  function draw(b) {
+    clearTimeout(wait); clearTimeout(gone);
+    var sec = b && b.dataset.of || '', when = b && b.dataset.when || '', max = +set.dataset.max;
+    set.style.setProperty('--c0', sec ? 'var(--' + b.dataset.hue + ')' : 'var(--k)');
+    set.querySelectorAll('.col').forEach(function (c) {
+      var m = n(c.dataset.when, sec);
+      c.style.setProperty('--n', m / max);
+      c.querySelector('b').textContent = m;
+      c.classList.toggle('none', !m);
+      c.classList.toggle('dim', !!when && c !== b);
+      c.setAttribute('aria-pressed', c === held);
+    });
+    secs.forEach(function (r) {
+      var m = n(when, r.dataset.of);
+      r.style.setProperty('--n', m / +fig.dataset.most * 100 + '%');
+      r.querySelector('b').textContent = m;
+      r.classList.toggle('zero', !m);
+      r.classList.toggle('dim', !!sec && r !== b);
+      r.setAttribute('aria-pressed', r === held);
+    });
+    all.querySelector('b').textContent = n(when, '');
+    all.setAttribute('aria-pressed', !held);
+    fig.querySelector('.in').textContent = when ? b.dataset.say : set === sets[0] ? 'All years' : last.join(' and ');
+    fig.querySelector('.per').textContent = set === sets[0] ? 'Year' : 'Quarter';
+    fig.querySelector('.sec').textContent = sec ? b.querySelector('span').textContent : 'All sections';
+  }
+  function keep(b) { held = b === all || b === held ? null : b; draw(held); }
+  fig.querySelectorAll('.col, .secs button').forEach(function (b) {
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { clearTimeout(gone); clearTimeout(wait); wait = setTimeout(function () { draw(b); }, 60); } });
+    b.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { clearTimeout(wait); gone = setTimeout(function () { draw(held); }, 120); } });
+    b.addEventListener('focus', function () { keyed = b.matches(':focus-visible'); if (keyed) draw(b); });
+    b.addEventListener('blur', function () { if (keyed) { keyed = false; draw(held); } });
+    b.addEventListener('click', function () { keep(b); });
+  });
+  spans.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      if (held && held.dataset.when) held = null;
+      set = sets[i];
+      spans.forEach(function (s, j) { s.setAttribute('aria-pressed', j === i); sets[j].hidden = j !== i; });
+      draw(held);
+    });
+  });
+});
+</script>
 {%- when 'top' -%}
 <script data-timeline-today>
 (()=>{
@@ -171,12 +285,18 @@ html[data-theme="dark"] .nw .ptl {--ring:#252a34}
     });
     /* a click goes straight to the article; the browser's Back button returns to the timeline */
     nw.addEventListener('click', function (e) {
-      var a = e.target.closest('.ptl a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var a = e.target.closest('.ptl a, .kpi'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
       var id = a.getAttribute('href').slice(1), el = document.getElementById(id); if (!el) return;
       e.preventDefault(); hide();
       history.replaceState({newsY: scrollY}, '');
       history.pushState({newsY: null}, '', '#' + id);
       el.scrollIntoView({behavior: 'instant', block: 'start'});
+      if (a.dataset.when) {      /* a year on a card: all stories bright, the line at that year */
+        keep(names[0]);
+        slideTo([].filter.call(top.querySelectorAll('.n .dot'), function (d) {
+          return document.getElementById(d.closest('a').getAttribute('href').slice(1)).querySelector('time').dateTime.slice(0, 4) === a.dataset.when;
+        }));
+      }
     });
     addEventListener('popstate', function (e) {
       var y = e.state && e.state.newsY; if (typeof y !== 'number') return;
@@ -221,9 +341,10 @@ html[data-theme="dark"] .nw .ptl {--ring:#252a34}
         g.style.setProperty('--c0', on ? 'var(--' + b.dataset.hue + ')' : g.dataset.c);      /* a story of two sections takes the lit one's colour */
       });
     }
-    function slideTo(b) {
+    function of(b) { return top.querySelectorAll('.n[data-in~="' + b.dataset.of + '"] .dot'); }
+    function slideTo(dots) {
       var room = top.clientWidth - 72, best = [];      /* 36px of soft edge on each side */
-      var all = [].map.call(top.querySelectorAll('.n[data-in~="' + b.dataset.of + '"] .dot'), function (d) {
+      var all = [].map.call(dots, function (d) {
         var c = d.getBBox(), n = d.closest('a').querySelector('text').getBBox();      /* a story = its dot and its whole name */
         return [Math.min(c.x, n.x), Math.max(c.x + c.width, n.x + n.width)];
       }).sort(function (p, q) { return p[0] - q[0]; });
@@ -237,7 +358,7 @@ html[data-theme="dark"] .nw .ptl {--ring:#252a34}
       clearTimeout(wait); clearTimeout(gone); light(b);
       if (b.dataset.of && b !== held) wait = setTimeout(function () {      /* not when the mouse only passes over */
         if (held && from === null) from = top.scrollLeft;
-        slideTo(b);
+        slideTo(of(b));
       }, ms);
     }
     function back() {      /* to the kept section and its place, or to all stories where the line is now */
@@ -247,7 +368,7 @@ html[data-theme="dark"] .nw .ptl {--ring:#252a34}
     function keep(b) {
       clearTimeout(wait); clearTimeout(gone); from = null; held = b.dataset.of ? b : null;
       names.forEach(function (n) { n.setAttribute('aria-pressed', n === b); });
-      light(held); if (held) slideTo(held);
+      light(held); if (held) slideTo(of(held));
       top.querySelectorAll('.n a').forEach(function (a) {      /* the Tab key passes over faded stories */
         if (held && !a.closest('.n').classList.contains('on')) a.setAttribute('tabindex', '-1'); else a.removeAttribute('tabindex');
       });
