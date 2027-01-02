@@ -35,14 +35,6 @@ groups:
             also:
               - {name: "Naver", url: "https://n.news.naver.com/article/009/0005655297"}
               - {name: "Nate", url: "https://m.news.nate.com/view/20260324n28087"}
-          - title: "\"한국은 창업도 단기실적 집착\"… 인재도 아이디어도 떠났다"
-            url: "https://www.mk.co.kr/news/it/11991814"
-            outlet: "매일경제"
-            date: 2026-03-18
-            kind: "Feature"
-            also:
-              - {name: "Naver", url: "https://n.news.naver.com/article/009/0005652311"}
-              - {name: "Nate", url: "https://m.news.nate.com/view/20260318n33576"}
           - title: "빌 게이츠가 투자한 韓 DNA 바이오회사, AI로 신약개발 성공률 높인다"
             url: "https://www.mt.co.kr/tech/2025/12/15/2025121200524048774"
             outlet: "머니투데이"
