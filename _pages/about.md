@@ -511,12 +511,14 @@ where he focuses on addressing the challenges and opportunities presented by AI 
 - [SK 미래 가치 창출 이끌 AI 전문회사 ‘가우스랩스’ 출범](https://www.it-b.co.kr/news/articleView.html?idxno=43936)
 	&ndash; 아이티비즈
 	@ 22-Sep-2020 KST
+{%- comment %}<!-- dead link (zum, 404) hidden on 2027-01-01: remove this line and the endcomment line below to bring it back -->
 - [SK, 美 실리콘 밸리에 AI 전문회사 설립…SK 미래 가치 창출](https://m.news.zum.com/articles/62939349)
 	&ndash; 아시아투데이
 	@ 22-Sep-2020 KST
 
 > SK하이닉스는 가우스랩스 기술 개발을 지휘할 R&D 최고책임자로 아마존 출신의 윤성희 박사를 영입했다. 윤 박사는 머신 러닝(Machine Learning)과 컨벡스 최적화(Convex Optimization) 분야의 세계적 권위자인 스탠퍼드대학교 스티븐 보이드(Stephen Boyd) 교수 연구실 출신으로 반도체, 전자상거래 등 다양한 산업 현장에서 실력을 쌓은 AI 및 최적화 전문가다.
 
+{% endcomment %}
 - [SK그룹 첫 AI 별도 법인 '가우스랩스' 출범…SK하이닉스, 5500만달러 투자](https://www.newsworks.co.kr/news/articleView.html?idxno=490036)
 	&ndash; 뉴스웍스
 	@ 22-Sep-2020 KST

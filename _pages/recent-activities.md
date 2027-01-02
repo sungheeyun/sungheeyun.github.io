@@ -163,7 +163,6 @@ What drives me is connecting the dots between seemingly disparate fields. My bac
 
 # Some of My Press Exposures
 
-<!--
 - [빌 게이츠가 투자한 韓 DNA 바이오회사, AI로 신약개발 성공률 높인다](https://www.mt.co.kr/tech/2025/12/15/2025121200524048774){:target="_blank"}
 	&ndash; 머니투데이
 	@ 15-Dec-2025 KST
@@ -171,13 +170,10 @@ What drives me is connecting the dots between seemingly disparate fields. My bac
 - [에루디오바이오, 게이츠재단 지원금 기반 신약개발혁신 플랫폼 만든다](https://www.asiae.co.kr/article/2025103008554006190){:target="_blank"}
 	&ndash; 아시아경제
 	@ 30-Oct-2025 KST
--->
 
-<!--
 - [에루디오바이오, 게이츠재단 지원금 기반 신약개발혁신 플랫폼 만든다](https://news.nate.com/view/20251030n06544){:target="_blank"}
 	&ndash; nate 뉴스
 	@ 30-Oct-2025 KST
--->
 
 <!--div class="img-container">
 	<img src="https://sungheeyun-photos-01.github.io/resource/press/Screenshot 2025-11-02 at 8.13.41 AM.png">
