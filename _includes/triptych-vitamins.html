@@ -1,0 +1,46 @@
+{% comment %}
+The infographic on the vitamin essay card of /triptych: two receipts with one total.
+The numbers are a real solved example: bottle A = 2 C + 1 D for 4 dollars, bottle B = 1 C + 2 D for 5 dollars,
+needs 7 C and 8 D. Least cost: 2 A + 3 B = 23. Most the nutrients can be worth: C at 1, D at 2 = 23.
+{% endcomment %}
+<style>
+.tri-essay.wide {grid-row:span 5}
+.vt {--c1:#8fd0ff;--d1:#ffc46b;margin:.3rem .9rem .9rem !important;border-radius:10px;overflow:hidden}
+.tri .vt-two {padding:1rem 1rem 1.05rem !important;color:#fff;background:linear-gradient(100deg,color-mix(in srgb,var(--being-1) 72%,#070a12),color-mix(in srgb,var(--knowing-1) 72%,#070a12))}
+.tri .vt-two p {color:inherit;font-size:14.5px;line-height:1.45}
+.tri .vt-two .vt-t {font:700 17px/1.3 Montserrat,sans-serif}
+.vt-two b {font-family:Montserrat,sans-serif}
+.vt-d i {display:inline-block;width:9px;height:9px;margin-right:3px;background:var(--d1);transform:rotate(45deg) scale(.86)}
+.vt-d.c i {background:var(--c1);border-radius:50%;transform:none}
+.tri .vt-key {display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:.6rem 0 .9rem}
+.vt-key p {display:flex;align-items:center;gap:.45em}
+.vt-two svg {width:20px;height:28px;flex:none;font:700 12px Montserrat,sans-serif}
+.vt-rs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.9rem}
+.vt-r {display:flex;flex-direction:column;background:#fffdf7;color:#22262e;padding:.9rem 1rem .8rem;border-radius:3px}
+.vt-r .vt-h {font:700 14.5px/1.35 Montserrat,sans-serif !important}
+.vt-r .vt-q {color:#555d6b !important;flex:1 0 auto;padding-bottom:.5rem !important}
+.vt-l {display:flex;align-items:center;gap:.55em;border-top:1px dashed #b9b3a4;padding:.5rem 0;min-height:45px;box-sizing:border-box}
+.vt-l span:last-child {margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt-r .vt-d i {background:#c27a08} .vt-r .vt-d.c i {background:#2f6db5}
+.tri .vt-sum {display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #22262e;padding-top:.45rem;font:700 15px/1.3 Montserrat,sans-serif !important}
+.vt-sum em {font-style:normal;font-size:30px}
+.tri .vt-two .vt-f {margin-top:.85rem;text-align:center;text-wrap:balance;font-size:15px}
+</style>
+<figure class="vt vt-two tex2jax_ignore mathjax_ignore">
+  <p class="vt-t">Two Receipts, One Total</p>
+  <div class="vt-key">
+    <p><span>You need</span><span class="vt-d c" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>7 of vitamin C</span></p><p><span class="vt-d d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>8 of vitamin D</span></p>
+    <p><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="5" width="14" height="7" rx="2" fill="#fff"/><rect x="1" y="7" width="22" height="27" rx="4" fill="#3d86d6"/><rect x="1" y="14" width="22" height="13" fill="#fffaf0"/><text x="12" y="25" text-anchor="middle" font-size="12" fill="#1f2530">A</text></svg><span>holds</span><span class="vt-d c" aria-hidden="true"><i></i><i></i></span><span class="vt-d d" aria-hidden="true"><i></i></span></p><p><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="5" width="14" height="7" rx="2" fill="#fff"/><rect x="1" y="7" width="22" height="27" rx="4" fill="#d9548f"/><rect x="1" y="14" width="22" height="13" fill="#fffaf0"/><text x="12" y="25" text-anchor="middle" font-size="12" fill="#1f2530">B</text></svg><span>holds</span><span class="vt-d c" aria-hidden="true"><i></i></span><span class="vt-d d" aria-hidden="true"><i></i><i></i></span></p>
+  </div>
+  <div class="vt-rs">
+    <div class="vt-r"><p class="vt-h">The buyer: by the bottle</p><p class="vt-q">The cheapest way to get every nutrient you need</p>
+      <div class="vt-l"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="5" width="14" height="7" rx="2" fill="#fff"/><rect x="1" y="7" width="22" height="27" rx="4" fill="#3d86d6"/><rect x="1" y="14" width="22" height="13" fill="#fffaf0"/><text x="12" y="25" text-anchor="middle" font-size="12" fill="#1f2530">A</text></svg><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="5" width="14" height="7" rx="2" fill="#fff"/><rect x="1" y="7" width="22" height="27" rx="4" fill="#3d86d6"/><rect x="1" y="14" width="22" height="13" fill="#fffaf0"/><text x="12" y="25" text-anchor="middle" font-size="12" fill="#1f2530">A</text></svg><span>2 at &#36;4</span><span>&#36;8</span></div>
+      <div class="vt-l"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="5" width="14" height="7" rx="2" fill="#fff"/><rect x="1" y="7" width="22" height="27" rx="4" fill="#d9548f"/><rect x="1" y="14" width="22" height="13" fill="#fffaf0"/><text x="12" y="25" text-anchor="middle" font-size="12" fill="#1f2530">B</text></svg><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="5" width="14" height="7" rx="2" fill="#fff"/><rect x="1" y="7" width="22" height="27" rx="4" fill="#d9548f"/><rect x="1" y="14" width="22" height="13" fill="#fffaf0"/><text x="12" y="25" text-anchor="middle" font-size="12" fill="#1f2530">B</text></svg><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="5" width="14" height="7" rx="2" fill="#fff"/><rect x="1" y="7" width="22" height="27" rx="4" fill="#d9548f"/><rect x="1" y="14" width="22" height="13" fill="#fffaf0"/><text x="12" y="25" text-anchor="middle" font-size="12" fill="#1f2530">B</text></svg><span>3 at &#36;5</span><span>&#36;15</span></div>
+      <p class="vt-sum"><span>Lowest cost</span><em>&#36;23</em></p></div>
+    <div class="vt-r"><p class="vt-h">The market: by the nutrient</p><p class="vt-q">The most they can be worth, with no bottle worth more than its price</p>
+      <div class="vt-l"><span class="vt-d c" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>7 at &#36;1</span><span>&#36;7</span></div>
+      <div class="vt-l"><span class="vt-d d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>8 at &#36;2</span><span>&#36;16</span></div>
+      <p class="vt-sum"><span>Highest worth</span><em>&#36;23</em></p></div>
+  </div>
+  <p class="vt-f">Different questions, different lines, the same total. The &#36;1 and the &#36;2 are the shadow prices.</p>
+</figure>

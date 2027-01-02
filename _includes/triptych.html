@@ -222,6 +222,7 @@ html[data-theme="dark"] body.triptych {
       <div class="p2"><dt>Why it belongs to Knowing</dt><dd>{{ page.hinge.knowing }}</dd></div>
     </dl>
     <p class="tri-read"><a href="{{ hp.url }}">{{ hp.title }}</a><time datetime="{{ hp.date | date: '%Y-%m-%d' }}">{{ hp.date | date: "%-d %B %Y" }}</time></p>
+    {% include triptych-vitamins.html %}
   </article></div>
 </section>
 {% endif %}
