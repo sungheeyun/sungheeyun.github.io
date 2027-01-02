@@ -9,12 +9,12 @@ main:
     url: /triptych
   - title: "Math"
     url: /math
-  - title: "AI Insights"
-    url: /articles
   - title: "In the News"
     url: /news
   - title: "Posts"
     url: /posts
+  - title: "AI Insights"
+    url: /articles
   - title: "Cats"
     url: /categories
   - title: "Tags"
