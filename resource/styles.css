@@ -444,3 +444,23 @@ tr:nth-child(even) {
 .theme-toggle:focus:not(:focus-visible) {
 	outline: none;
 }
+
+/* Formulas wider than a small screen slide inside their own box, so the page itself never
+   scrolls sideways (sunghee-homepages, 2027-01-01). "wide" is set in _includes/head/custom.html. */
+@media (max-width: 63.99em) {
+	mjx-container[display="true"] {
+		min-width: 0 !important;
+		max-width: 100%;
+		overflow-x: auto;
+		overflow-y: hidden;
+		padding: 0.35em 0;
+	}
+}
+mjx-container.wide {
+	display: inline-block;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 0.2em 0;
+	vertical-align: middle;
+}

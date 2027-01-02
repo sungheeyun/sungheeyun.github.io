@@ -163,6 +163,15 @@ document.addEventListener('DOMContentLoaded', autoPlayVideo);
 {% if page.usemathjax %}
 <script>
 const linkNamesWritten = new Promise(done => document.addEventListener('DOMContentLoaded', done));
+// A formula inside a sentence that is wider than the text gets the class "wide" (styles.css lets it slide)
+function markWideFormulas() {
+  const all = [...document.querySelectorAll('mjx-container:not([display])')];
+  all.forEach(e => e.classList.remove('wide'));
+  all.filter(e => {
+    const box = e.closest('p, li, td, th, dd, dt, blockquote, figcaption, section, div');
+    return box && e.getBoundingClientRect().width > box.clientWidth + 1;
+  }).forEach(e => e.classList.add('wide'));
+}
 window.MathJax = {
   tex: {
     tags: 'ams',
@@ -171,7 +180,11 @@ window.MathJax = {
   },
   startup: {
     // wait until the script above has written the names of the theorem links, which can hold formulas
-    pageReady: () => linkNamesWritten.then(() => MathJax.startup.defaultPageReady())
+    pageReady: () => linkNamesWritten.then(() => MathJax.startup.defaultPageReady()).then(() => {
+      markWideFormulas();
+      let width = innerWidth;
+      addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; markWideFormulas(); } });
+    })
   }
 };
 </script>
