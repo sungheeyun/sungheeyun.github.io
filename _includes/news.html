@@ -2,7 +2,7 @@
 {% comment %}
 The look of /news (sunghee-homepages, 2027-01-01). The articles are in _data/news.yml, newest first in each group.
 The insights and the timelines are in _includes/news-timelines.html, generated from the same file.
-Same file on both sites. Colors come from the --a*, --b*, --c* and --d* variables below.
+Colors come from the --a*, --b*, --c* and --d* variables below.
 {% endcomment %}
 <style>
 body.newspage {
@@ -82,11 +82,6 @@ html[data-theme="dark"] body.newspage {
 <section class="ins">
   <h2 id="insights" style='--icon:"📊"'>Insights</h2>
   {% include news-timelines.html part="insights" %}
-</section>
-<section class="tl-top">
-  <h2 id="timeline" style='--icon:"🗓️"'>Timeline</h2>
-  {% include news-timelines.html part="top" %}
-  <p class="tl-say">Every story, in the color of its section. The larger dots are the key ones. <span class="point">Point at a section’s name to see only its stories, and click it to keep them. All brings everything back.</span><span class="tap">Tap a section’s name to see only its stories. All brings everything back.</span> Slide the line sideways for other years, and click a dot or its name to go to the article. Each section below has its own timeline. A wavy break in a line is a long period with no stories, cut short.</p>
 </section>
 {% for g in site.data.news.groups %}
 <section class="{{ g.hue }}">

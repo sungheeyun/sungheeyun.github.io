@@ -1,0 +1,114 @@
+# The Posts page (/posts/).
+# The look is in _includes/posts-page.html. Every post and every figure comes from _posts itself: nothing is typed here.
+#
+# themes: the sections of the page, in this order. "hue" is one of k1 ... k8 (the colours are in posts-page.html).
+# rules:  which theme a post belongs to. The first rule that matches one of its categories or tags wins.
+#         A post can name its theme itself with a front matter line  theme: <id>  (that wins over the rules).
+#         A post whose title starts with "(WIP)" is listed in the last section, in its theme's colour.
+lead: "Essays, study notes and reflections, sorted by what they are about. Each card shows how long the post takes to read."
+
+themes:
+  - id: ai
+    name: "AI & Technology"
+    icon: "🤖"
+    hue: k1
+    say: "Where AI is going, what it can and cannot do, and what I saw teaching and building it."
+  - id: mind
+    name: "Philosophy & Universal Truth"
+    icon: "🧭"
+    hue: k2
+    say: "Questions about truth, knowledge and meaning, and a few questions that were wrong to ask."
+  - id: math
+    name: "Mathematics"
+    icon: "📐"
+    hue: k3
+    say: "The stories behind the subjects, and the full notes and slides for each."
+  - id: history
+    name: "History"
+    icon: "🏛️"
+    hue: k4
+    say: "World history and the history of the Earth, with my study logs."
+  - id: classics
+    name: "Eastern Classics"
+    icon: "📜"
+    hue: k5
+    say: "Buddhist sutras and the Tao Te Ching, read line by line."
+  - id: venture
+    name: "Entrepreneurship"
+    icon: "🚀"
+    hue: k6
+    say: "Starting companies, biotech, and the plans written along the way."
+  - id: life
+    name: "Life, Art & Society"
+    icon: "🎻"
+    hue: k7
+    say: "Music, family, travel and public statements."
+  - id: wip
+    name: "Work in Progress"
+    icon: "🚧"
+    hue: k8
+    wip: true
+    say: "Started and not finished yet. Each keeps the colour of its theme."
+
+fallback: life
+
+rules:
+  - {theme: history, cats: [history, History]}
+  - {theme: mind, cats: ["Universal Truth", "Cognitive Science", "Wrong Question"]}
+  - {theme: classics, tags: [Buddhism, Taoism, Zen]}
+  - {theme: math, cats: [Math, Mathematics], tags: [math, "convex optimization"]}
+  - {theme: venture, cats: [Entrepreneurship, entrepreneurship, biotech, startups, "pr&faq", council]}
+  - {theme: life, cats: [Art, Event, column, "시국선언문"], tags: [family, photos]}
+  - {theme: ai, cats: [AI, Engineering], tags: [AI, ai, simulation]}
+  - {theme: mind, cats: [Philosophy]}
+
+# Names on the timeline (scripts/posts_timeline.py). Without a line here, a post's name is its title up to the first
+# dash or colon. The key is the post's file name without the date, the time zone and the ending.
+labels:
+  "AI seminar series in Seoul": "AI Seminars in Seoul"
+  "Secrets for Mind Cultivation": "Mind Cultivation"
+  "ai-hardware": "AI Accelerators"
+  "Short-term future AI:LLM trend": "Liquid Neural Networks"
+  "Lyon & Salzburg": "Lyon & Salzburg"
+  "Public Declaration on President Yoon's Unconstitutional Implementation of Martial Law and the Threat to Democratic Order": "시국선언문"
+  "Family Trip to NY @ Dec-2024": "Family Trip to NY"
+  "No, The Rule of Law Has NOT and can NOT Collapse(d)": "The Rule of Law"
+  "Salzburg Report - Group 1 - Technology, Growth, and Inequality - The Case of AI": "Salzburg Report"
+  "arbitrariness-vs-inevitability": "Primes to Physical Laws"
+  "math - inequalities": "Elegant Solutions"
+  "math - landscape": "Mathematical Explorer"
+  "simulation": "Memo on Simulations"
+  "AI does not believe nor reason nor know nor think": "AI Does Not Believe"
+  "multi-agent-ai": "Multi-Agent AI"
+  "abstract-algebra": "Mathematical Truth"
+  "measure-theory": "Lebesgue's Revolution"
+  "cvx-opt": "Every Path Leads"
+  "measure-theoretic-statistics": "Soul of Statistics"
+  "html entities & symbols, etc": "HTML & LaTeX Symbols"
+  "linear-algebra-story": "Ancient Equations to AI"
+  "algebra": "Inequalities & Numbers"
+  "measure-theoretic treatment of statistics": "Measure & Statistics"
+  "every math topic": "All Math Topics"
+  "special music event announcement": "Harmony Across Ages"
+  "partial information is no better than no information": "Partial Information"
+  "richness of musical notes": "Paradox of Music"
+  "when mathematics dances with music": "Math Dances with Music"
+  "5-surprising-truths-about-cvx-opt": "5 Truths of Convex Opt"
+  "nor is full information sufficient for proper understanding": "Complete Information"
+  "my entrepreneurial journey - eng": "Entrepreneurial Journey"
+  "when treaching becomes transformation": "Teaching Transforms"
+  "sjsu - 3 remaining lectures": "Three Lectures"
+  "when one day becomes transformation texas lectures": "Two Texas Lectures"
+  "vitamin cost minimization is the same as nuitrition price maximization": "Shadow Prices"
+  "podcast summary for epistemic gap articles": "Epistemological Trilogy"
+  "history has every bit of clues absolutely necessary": "History Has Every Clue"
+  "ap calculus bc problems": "AP Calculus BC"
+  "inevitabilities trilogy podcasts": "Inevitabilities Trilogy"
+  "resonance-journey-podcasts": "Authenticity"
+  "beth daily calculus problems": "Daily AP Calculus"
+  "coming back to the human": "Back to the Human"
+  "thoughts on universal basic income": "Universal Basic Income"
+  "which jobs are safe against ai": "Jobs Safe Against AI"
+  "ai replaces or assist humans": "Replace or Assist?"
+  "hallucination is not a bug but structural engine of creativity": "Hallucination"
+  "earth history": "History of Earth (KR)"

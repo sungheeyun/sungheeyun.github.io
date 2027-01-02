@@ -1,0 +1,383 @@
+{::nomarkdown}
+{% comment %}
+The look of /posts/ (sunghee-homepages, 2027-01-02).
+Every post comes from _posts. Its section is chosen by the rules in _data/posts_page.yml (or by "theme:" in the post).
+Nothing is typed by hand: the counts and reading times are worked out here when the site is built, and the cards,
+charts and month grid of Insights are drawn by the script at the end from the cards on the page.
+Reading time = words / 230, at least one minute. Colours: --k1 ... --k8 (text and marks) and --g1 ... --g8 (heading bars).
+{% endcomment %}
+<style>
+body.postspage {
+  --k1:#1f5a9e; --g1:#1b4f8c;   --k2:#5a3fc0; --g2:#4a3bb0;   --k3:#0a6e78; --g3:#0a6672;   --k4:#8a5a0a; --g4:#7a5008;
+  --k5:#a0285a; --g5:#8f2350;   --k6:#2c6e2c; --g6:#276227;   --k7:#b04a1c; --g7:#9c4018;   --k8:#566072; --g8:#4a5263;
+  --ink:#22262e; --soft:#4d5563; --card:#fff; --tint:9%; --s:#44506c; --head:linear-gradient(100deg,#173f78,#2a6db8 40%,#4a3bb0 75%,#5a49c4);
+}
+html[data-theme="dark"] body.postspage {
+  --k1:#9cc6ff; --k2:#c3b8ff; --k3:#7fdcd2; --k4:#f0cd6b; --k5:#ff9fbb; --k6:#9be08f; --k7:#ffb08a; --k8:#b3c2dc;
+  --ink:#eceff4; --soft:#b4bcc9; --card:#272c35; --tint:14%; --s:#b3c2dc;
+}
+.postspage .page__meta {display:none}
+.postspage .page__inner-wrap > header {background:var(--head);border-radius:12px;padding:1.5rem 1.4rem;margin-bottom:1.4rem}
+.postspage #page-title {margin:0;font-size:2.3rem;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.postspage #page-title a {color:#fff;text-decoration:none}
+.pw {color:var(--ink);font-size:var(--body-font-size,16px);line-height:1.6;overflow-wrap:anywhere}
+.pw :is(h2,h3,p,ol,ul,li) {margin:0;padding:0;border:0;list-style:none}
+.pw :is(p,li) {font-size:var(--body-font-size,16px);line-height:1.6;font-family:inherit}
+.pw :is(h2,h3) {text-wrap:balance;scroll-margin-top:1.5rem}
+.pw .k1 {--k:var(--k1);--g:var(--g1)} .pw .k2 {--k:var(--k2);--g:var(--g2)} .pw .k3 {--k:var(--k3);--g:var(--g3)} .pw .k4 {--k:var(--k4);--g:var(--g4)}
+.pw .k5 {--k:var(--k5);--g:var(--g5)} .pw .k6 {--k:var(--k6);--g:var(--g6)} .pw .k7 {--k:var(--k7);--g:var(--g7)} .pw .k8 {--k:var(--k8);--g:var(--g8)}
+.pw .lead {font-size:calc(var(--body-font-size,16px)*1.125)}
+.pw section {margin-top:2.6rem}
+.pw section > h2 {background:linear-gradient(115deg,color-mix(in srgb,var(--g) 76%,#000),var(--g));color:#fff;border-radius:11px;padding:.64em .85em;font-size:1.22em;line-height:1.3}
+.pw section > h2::before {content:var(--icon) / "";margin-right:.48em}
+.pw :is(.ins,.when) {--k:var(--s);--g:#4a5672}
+.pw .say {margin-top:.8rem;color:var(--soft)} .pw .say b {color:var(--k)}
+.pw h3 {color:var(--k);font-size:1.05em;line-height:1.35}
+.pw a:focus-visible, .pw button:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+.pw button:focus:not(:focus-visible) {outline:0;box-shadow:none}
+.pw button {font:inherit;color:var(--ink);background:none;border:0;margin:0;padding:0;cursor:pointer;text-align:left}
+.pw time, .pw .rt {color:var(--soft)}
+
+/* post cards: two per row; when a section has an odd number, its newest card takes the whole row */
+.pw .cards {margin-top:1rem;display:grid;gap:.9rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pw .cards li {position:relative;display:flex;flex-direction:column;gap:.3rem;padding:.85rem 1rem 1.05rem;border-radius:10px;overflow:hidden;scroll-margin-top:1.5rem;
+  background:color-mix(in srgb,var(--k) var(--tint),var(--card));border:1px solid color-mix(in srgb,var(--k) 42%,var(--card))}
+.pw .cards li:first-child:nth-last-child(odd) {grid-column:1/-1}
+.pw .cards li:first-child:nth-last-child(odd) .t {font-size:1.2em}
+.pw .cards li:hover {border-color:var(--k)}
+.pw .top {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .8rem;font-size:.9em}
+.pw .top .rt {font-family:Montserrat,sans-serif;font-weight:700;color:var(--k)}
+.pw .cards .t {font-weight:700;line-height:1.45;color:var(--ink);text-decoration:none}
+.pw .cards li:hover .t {text-decoration:underline}
+.pw .cards .t::after {content:"";position:absolute;inset:0;border-radius:10px}
+.pw .cards .tags {color:var(--soft);font-size:.9em;line-height:1.5}
+.pw .cards .foot {display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.3rem}
+.pw .cards .foot:empty {display:none}
+.pw .pill {font-size:13px;line-height:1.5;padding:0 .6em;border-radius:999px;color:var(--k);border:1px solid color-mix(in srgb,var(--k) 55%,var(--card))}
+.pw .pill.th {background:var(--g);border-color:var(--g);color:#fff}
+.pw .cards .len {position:absolute;left:0;bottom:0;height:4px;width:var(--len,0%);background:var(--k);border-radius:0 4px 0 0;opacity:.8}
+.pw .wip .cards li {border-style:dashed}
+.pw .cards li.flash {outline:3px solid var(--k);outline-offset:2px}
+
+/* insights: figure cards */
+.pw .kpis {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:1rem}
+.pw .kpi {display:block;padding:12px 11px 13px 12px;border-radius:10px;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--k) var(--tint),var(--card));border:1px solid color-mix(in srgb,var(--k) 42%,var(--card))}
+.pw .kpi:hover {border-color:var(--k)}
+.pw .kpi b {display:block;font-size:13.5px;line-height:1.4} .pw .kpi b::after {content:"\00a0→" / "";color:var(--soft);font-weight:400}
+.pw .kpi strong {display:block;margin:.15rem 0 .1rem;font-family:Montserrat,sans-serif;font-size:2rem;line-height:1.15;letter-spacing:-.02em;color:var(--k);white-space:nowrap}
+.pw .kpi small {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.4;color:var(--soft)}
+
+/* insights: what each year was about, and the themes */
+.pw .fig {margin-top:1.5rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.3rem 1.8rem;container-type:inline-size}
+.pw .fig > div {min-width:0}
+.pw .yrow {display:grid;grid-template-columns:3.1rem minmax(0,1fr);align-items:center;gap:0 .5rem;margin-top:.75rem}
+.pw .yrow > b {font-family:Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.pw .yrow .bar {display:flex;gap:2px;height:34px;width:var(--wd)}
+.pw .yrow small {grid-column:2;font-size:13px;line-height:1.5;color:var(--soft)}
+.pw .seg {flex-basis:0;min-width:10px;height:100%;background:var(--g);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:34px;overflow:hidden;transition:opacity .15s}
+.pw .seg:first-child {border-radius:6px 0 0 6px} .pw .seg:last-child {border-radius:0 6px 6px 0} .pw .seg:only-child {border-radius:6px}
+html[data-theme="dark"] .pw .seg {background:color-mix(in srgb,var(--k) 62%,#10131a);color:#fff}
+.pw .trow {display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-height:44px;padding:.25rem .55rem .35rem;margin-left:-.55rem;border-radius:8px;font-size:15px;line-height:1.35;transition:opacity .15s}
+.pw .trow span {color:var(--k);font-weight:700} .pw .trow b {font-variant-numeric:tabular-nums;font-weight:400;color:var(--soft);font-size:13px;white-space:nowrap}
+.pw .trow i {display:block;height:8px;margin:.2rem 0 .15rem;order:2}
+.pw .trow b {order:3}
+.pw .trow i {border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--k) 14%,transparent)}
+.pw .trow u {display:block;height:100%;width:var(--n);border-radius:0 4px 4px 0;background:var(--k)}
+@media (hover:hover) {.pw .trow:hover {background:color-mix(in srgb,var(--k) 12%,transparent)} .pw .seg:hover {filter:brightness(1.15)}}
+.pw.pick :is(.seg,.trow,.bub,.rl):not(.on) {opacity:.18}
+.pw .trow[aria-pressed=true] {background:color-mix(in srgb,var(--k) 13%,transparent);box-shadow:inset 0 0 0 1px var(--k)}
+.pw .tl-h {margin-top:1.6rem}
+.pw .find {margin-top:1.2rem;padding:.7rem .95rem;border-radius:10px;background:color-mix(in srgb,var(--k) calc(var(--tint) + 3%),var(--card))}
+.pw .note {margin-top:.7rem;color:var(--soft);font-size:.9em}
+.pw .note .tap {display:none} @media (hover:none) {.pw .note .tap {display:inline} .pw .note .point {display:none}}
+
+/* the month grid: one row a theme, one column a month, a circle as large as the reading in it */
+.pw .mwrap {margin-top:1rem;overflow-x:auto;scrollbar-width:thin;container-type:inline-size}
+.pw .mgrid {display:grid;grid-template-columns:auto repeat(var(--n),minmax(17px,1fr));align-items:center;min-width:calc(30px + var(--n)*17px)}
+.pw .rl {position:sticky;left:0;z-index:1;display:flex;align-items:center;gap:.4em;height:30px;padding-right:.6rem;background:var(--bg,var(--card));color:var(--k);font-size:14px;font-weight:700;white-space:nowrap;transition:opacity .15s}
+.pw .cell {display:flex;align-items:center;justify-content:center;height:30px;border-bottom:1px solid color-mix(in srgb,var(--soft) 22%,transparent)}
+.pw .cell.jan {border-left:1px solid color-mix(in srgb,var(--soft) 60%,transparent)}
+.pw .cell.now {background:color-mix(in srgb,var(--soft) 14%,transparent)}
+.pw .bub {width:var(--d);height:var(--d);border-radius:50%;background:var(--k);transition:opacity .15s;position:relative}
+.pw .bub::after {content:"";position:absolute;inset:-7px}
+.pw .bub:hover {box-shadow:0 0 0 2px var(--bg,var(--card)),0 0 0 4px var(--k)}
+.pw .yl {padding:.15rem 0 0 .3rem;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.pw .yl.jan {border-left:1px solid color-mix(in srgb,var(--soft) 60%,transparent)}
+@container (max-width:800px) {.pw .rl span {display:none}}
+@container (max-width:560px) {.pw .fig > div {grid-column:1/-1}}
+.pw-tip {position:fixed;z-index:50;pointer-events:none;box-sizing:border-box;max-width:min(320px,calc(100vw - 16px));padding:.55rem .8rem .6rem;border-radius:10px;background:var(--card);color:var(--ink);
+  border:1px solid var(--k);box-shadow:0 6px 24px #0005;font-size:14px;line-height:1.5}
+.pw-tip[hidden] {display:none} .pw-tip b {display:block;color:var(--k)} .pw-tip span {color:var(--soft)}
+
+@media (max-width:640px) {
+  .pw .cards {grid-template-columns:1fr}
+  .pw .kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} .pw .kpi {padding:10px 11px 11px} .pw .kpi strong {font-size:1.7rem}
+}
+@media (prefers-reduced-motion:reduce) {.pw * {transition:none !important}}
+@media print {.pw section > h2, .pw .seg, .pw .bub, .pw .pill.th, .pw .trow u {-webkit-print-color-adjust:exact;print-color-adjust:exact} .pw li {break-inside:avoid} .pw .note :is(.point,.tap) {display:none}}
+</style>
+
+{%- assign P = site.data.posts_page -%}
+{%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+{%- comment %} first pass: the section and the theme of every post {% endcomment -%}
+{%- assign secs = "" -%}{%- assign hues = "" -%}
+{%- for post in posts -%}
+  {%- assign th = post.theme | default: "" -%}
+  {%- if th == "" -%}
+    {%- for r in P.rules -%}
+      {%- if th == "" -%}
+        {%- for c in r.cats -%}{%- if post.categories contains c -%}{%- assign th = r.theme -%}{%- endif -%}{%- endfor -%}
+        {%- for c in r.tags -%}{%- if post.tags contains c -%}{%- assign th = r.theme -%}{%- endif -%}{%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if th == "" -%}{%- assign th = P.fallback -%}{%- endif -%}
+  {%- assign sec = th -%}
+  {%- assign head = post.title | slice: 0, 5 -%}
+  {%- if head == "(WIP)" -%}{%- assign sec = "wip" -%}{%- endif -%}
+  {%- assign secs = secs | append: "«" | append: post.url | append: "»" | append: sec | append: "¦" -%}
+  {%- assign hues = hues | append: "«" | append: post.url | append: "»" | append: th | append: "¦" -%}
+{%- endfor %}
+
+<div class="pw" data-themes="{{ P.themes | jsonify | escape }}">
+<p class="lead">{{ P.lead }}</p>
+<section class="ins">
+  <h2 id="insights" style='--icon:"📊"'>Insights</h2>
+  <div class="kpis"></div>
+  <div class="fig">
+    <div><h3 id="years">What Each Year Was About</h3><div class="years"></div></div>
+    <div><h3 id="themes">Themes</h3><div class="themes"></div></div>
+  </div>
+  <h3 id="timeline" class="tl-h">Every Post in Time</h3>
+  <div class="tl-top">{% include posts-timeline.html %}</div>
+  <p class="find" hidden></p>
+  <p class="note">A bar is one year, and each colour in it is a theme, as wide as its number of posts. On the line, a dot is a post, and the larger dots take half an hour or more to read. <span class="point">Point at a theme to see only its posts in the bars, on the line and in the month grid, and click it to keep it. A second click, or a click anywhere else, brings everything back.</span><span class="tap">Tap a theme to see only its posts in the bars, on the line and in the month grid. A second tap, or a tap anywhere else, brings everything back.</span> Slide the line sideways for other months, and click a dot or its name to go to the post. On each card further down, the bar along the bottom edge is its reading time: the longer the bar, the longer the read.</p>
+</section>
+<section class="when">
+  <h2 id="rhythm" style='--icon:"🗓️"'>When I Wrote What</h2>
+  <div class="mwrap"><div class="mgrid"></div></div>
+  <p class="note">One row a theme, one column a month. The larger the circle, the longer the reading written that month. <span class="point">Point at a circle for its figures, and click it to go to those posts.</span><span class="tap">Tap a circle to go to those posts. Slide sideways for earlier months.</span></p>
+</section>
+{% for t in P.themes %}
+  {%- assign n = 0 -%}{%- assign sw = 0 -%}
+  {%- capture cards -%}
+  {%- for post in posts -%}
+    {%- assign key = "«" | append: post.url | append: "»" | append: t.id | append: "¦" -%}
+    {%- if secs contains key -%}
+      {%- assign n = n | plus: 1 -%}
+      {%- assign w = post.content | strip_html | number_of_words -%}
+      {%- assign sw = sw | plus: w -%}
+      {%- assign min = w | divided_by: 230 -%}{%- if min < 1 -%}{%- assign min = 1 -%}{%- endif -%}
+      {%- assign hh = min | divided_by: 60 -%}{%- assign mm = min | modulo: 60 -%}
+      {%- assign tt = t -%}
+      {%- if t.wip -%}{%- for x in P.themes -%}{%- assign k2 = "«" | append: post.url | append: "»" | append: x.id | append: "¦" -%}{%- if hues contains k2 -%}{%- assign tt = x -%}{%- endif -%}{%- endfor -%}{%- endif %}
+    <li class="{{ tt.hue }}" id="p-{{ post.path | slugify }}" data-th="{{ tt.id }}" data-d="{{ post.date | date: '%Y-%m-%d' }}" data-w="{{ w }}">
+      <p class="top"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b %Y" }}</time><span class="rt">{% if hh > 0 %}{{ hh }} h{% if mm > 0 %} {{ mm }} min{% endif %}{% else %}{{ min }} min{% endif %}</span></p>
+      <a class="t" href="{{ post.url | relative_url }}">{{ post.title | remove_first: "(WIP) " }}</a>
+      {%- if post.tags.size > 0 %}
+      <p class="tags">{% for g in post.tags limit: 4 %}{{ g }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+      {%- endif %}
+      <p class="foot">{% if t.wip %}<span class="pill th">{{ tt.name }}</span>{% endif %}{% if post.usemathjax %}<span class="pill">Formulas</span>{% endif %}{% if post.tags contains "slides" %}<span class="pill">Slides</span>{% endif %}{% if post.tags contains "podcast" %}<span class="pill">Podcast</span>{% endif %}</p>
+      <i class="len"></i>
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- endcapture -%}
+  {%- if n > 0 -%}
+  {%- assign smin = sw | divided_by: 230 -%}{%- assign sh = smin | divided_by: 60 -%}{%- assign sm = smin | modulo: 60 %}
+<section class="{{ t.hue }}{% if t.wip %} wip{% endif %}">
+  <h2 id="{{ t.id }}" style='--icon:"{{ t.icon }}"'>{{ t.name }}</h2>
+  <p class="say"><b>{{ n }} post{% if n != 1 %}s{% endif %}</b>{% unless t.wip %} · {% if sh > 0 %}{{ sh }} h {% endif %}{{ sm }} min of reading{% endunless %}. {{ t.say }}</p>
+  <ul class="cards">{{ cards }}
+  </ul>
+</section>
+  {%- endif -%}
+{% endfor %}
+</div>
+
+<script>
+(function () {
+  function start() {
+    var pw = document.querySelector('.pw'); if (!pw) return;
+    var themes = JSON.parse(pw.dataset.themes).filter(function (t) { return !t.wip; });
+    var posts = [].map.call(pw.querySelectorAll('.cards li[data-w]'), function (li) {
+      return {el: li, th: li.dataset.th, y: +li.dataset.d.slice(0, 4), m: li.dataset.d.slice(0, 7), d: li.dataset.d, w: +li.dataset.w, t: li.querySelector('.t').textContent.trim()};
+    });
+    if (!posts.length) return;
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function mins(w) { return Math.max(1, Math.floor(w / 230)); }
+    function dur(min) { return min < 60 ? min + ' min' : Math.floor(min / 60) + ' h' + (min % 60 ? ' ' + (min % 60) + ' min' : ''); }
+    function words(a) { return a.reduce(function (s, p) { return s + p.w; }, 0); }
+    function many(n) { return n + (n === 1 ? ' post' : ' posts'); }
+    function of(f) { return posts.filter(f); }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function go(to) { if (to) to.scrollIntoView({behavior: 'instant', block: 'start'}); }
+    function flash(list) {
+      list.forEach(function (p) { p.el.classList.add('flash'); });
+      setTimeout(function () { list.forEach(function (p) { p.el.classList.remove('flash'); }); }, 2600);
+    }
+    function show(list) { if (list.length) { go(list[0].el); flash(list); } }
+    themes = themes.filter(function (t) { t.posts = of(function (p) { return p.th === t.id; }); t.wip = t.posts.filter(function (p) { return p.el.closest('.wip'); }).length; return t.posts.length; });
+    var byId = {}; themes.forEach(function (t) { byId[t.id] = t; });
+    var newest = posts.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; }), longest = posts.slice().sort(function (a, b) { return b.w - a.w; })[0];
+    var last = newest[0].y, first = newest[newest.length - 1], top = Math.max.apply(null, posts.map(function (p) { return p.w; }));
+    posts.forEach(function (p) { p.el.style.setProperty('--len', Math.max(3, Math.sqrt(p.w / top) * 100) + '%'); });
+
+    /* figure cards */
+    var kpis = pw.querySelector('.kpis');
+    function kpi(label, figure, note, to, hue) {
+      var a = el('a', 'kpi ' + (hue || ''));
+      a.href = '#' + to; a.title = 'Go to ' + label;
+      var f = el('strong', '', figure); if (String(figure).length > 6) f.style.fontSize = '1.45rem', f.style.lineHeight = '1.6';
+      a.append(el('b', '', label), f, el('small', '', note));
+      kpis.append(a);
+    }
+    var big = themes.slice().sort(function (a, b) { return b.posts.length - a.posts.length; })[0];
+    var nLast = of(function (p) { return p.y === last; }).length, nPrev = of(function (p) { return p.y === last - 1; }).length;
+    var total = words(posts), hrs = total / 230 / 60;
+    kpi('All Posts', posts.length, 'since ' + MON[+first.m.slice(5) - 1] + ' ' + first.y, 'rhythm');
+    kpi('Posts in ' + last, nLast, nPrev + ' in ' + (last - 1), 'years');
+    kpi('Reading Time', Math.round(hrs) + ' h', 'about ' + (Math.round(total / 1000) * 1000).toLocaleString('en-US') + ' words', 'themes');
+    kpi('Largest Theme', big.posts.length, big.name, big.id, big.hue);
+    kpi('Longest Read', dur(mins(longest.w)), longest.t, longest.el.id, byId[longest.th] && byId[longest.th].hue);
+    kpi('Latest Post', +newest[0].d.slice(8) + ' ' + MON[+newest[0].d.slice(5, 7) - 1], newest[0].y + ' · ' + newest[0].t, newest[0].el.id, byId[newest[0].th] && byId[newest[0].th].hue);
+
+    /* a small card of figures under the pointer */
+    var tip = el('div', 'pw-tip'); tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); pw.append(tip);
+    function hide() { tip.hidden = true; }
+    function say(at, hue, head, line) {
+      tip.className = 'pw-tip ' + hue; tip.replaceChildren(el('b', '', head), el('span', '', line)); tip.hidden = false;
+      var r = at.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8)) + 'px';
+      tip.style.top = (r.bottom + 8 + h <= innerHeight ? r.bottom + 8 : Math.max(8, r.top - 8 - h)) + 'px';
+    }
+    function figures(list) { return many(list.length) + ' · ' + dur(mins(words(list))) + ' of reading'; }
+    function tell(b, head, list) {
+      b.setAttribute('aria-label', head + ': ' + figures(list));
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { say(b, b.dataset.hue, head, figures(list)); pick(b.dataset.th); } });
+      b.addEventListener('pointerleave', function () { hide(); pick(''); });
+      b.addEventListener('focus', function () { if (b.matches(':focus-visible')) { say(b, b.dataset.hue, head, figures(list)); pick(b.dataset.th); } });
+      b.addEventListener('blur', function () { hide(); pick(''); });
+    }
+    /* pointing at a theme shows only its posts, in the bars, on the line (pw.tl, from posts-timeline.html) and in the
+       month grid, for as long as the pointer is there; a click or a tap keeps it, until it is pressed again, or another
+       theme, or anywhere else on the page */
+    var held = '', from = null, wait = 0, gone = 0;
+    function paint(th) {
+      pw.classList.toggle('pick', !!th);
+      pw.querySelectorAll('.seg, .trow, .bub, .rl').forEach(function (e) { e.classList.toggle('on', e.dataset.th === th); });
+      if (pw.tl) pw.tl.light(th, th === held);
+    }
+    function pick(th) { clearTimeout(wait); clearTimeout(gone); paint(th || held); }      /* a bar or a circle under the pointer */
+    function peek(th, ms) {
+      clearTimeout(wait); clearTimeout(gone); paint(th);
+      if (th !== held && pw.tl) wait = setTimeout(function () { if (held && from === null) from = pw.tl.box.scrollLeft; pw.tl.slide(th); }, ms);      /* not when the pointer only passes over */
+    }
+    function back() { clearTimeout(wait); clearTimeout(gone); paint(held); if (from !== null && pw.tl) { pw.tl.box.scrollLeft = from; from = null; } }
+    function keep(th) {
+      clearTimeout(wait); clearTimeout(gone); from = null; held = th === held ? '' : th;
+      pw.querySelectorAll('.trow').forEach(function (r) { r.setAttribute('aria-pressed', r.dataset.th === held); });
+      paint(held); if (held && pw.tl) pw.tl.slide(held);
+    }
+    document.addEventListener('click', function (e) { if (held && !e.target.closest('a, button, input, .ptl, .mwrap')) keep(held); });
+    addEventListener('scroll', hide, {passive: true, capture: true});
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); if (held) keep(held); } });
+
+    /* what each year was about */
+    var years = pw.querySelector('.years'), most = 0, y;
+    for (y = first.y; y <= last; y++) most = Math.max(most, of(function (p) { return p.y === y; }).length);
+    for (y = last; y >= first.y; y--) (function (y) {
+      var list = of(function (p) { return p.y === y; }); if (!list.length) return;
+      var row = el('div', 'yrow'), bar = el('div', 'bar');
+      bar.style.setProperty('--wd', list.length / most * 100 + '%');
+      themes.forEach(function (t) {
+        var part = list.filter(function (p) { return p.th === t.id; }); if (!part.length) return;
+        var b = el('button', 'seg ' + t.hue, part.length); b.type = 'button';
+        b.style.flexGrow = part.length; b.dataset.th = t.id; b.dataset.hue = t.hue;
+        tell(b, t.name + ' in ' + y, part);
+        b.addEventListener('click', function () { hide(); show(part); });
+        bar.append(b);
+      });
+      row.append(el('b', '', y), bar, el('small', '', figures(list)));
+      years.append(row);
+    })(y);
+
+    /* themes */
+    var box = pw.querySelector('.themes'), widest = Math.max.apply(null, themes.map(function (t) { return t.posts.length; }));
+    themes.forEach(function (t) {
+      var b = el('button', 'trow ' + t.hue), i = el('i'), u = el('u'); b.type = 'button';
+      b.dataset.th = t.id; b.dataset.hue = t.hue;
+      u.style.setProperty('--n', t.posts.length / widest * 100 + '%'); i.append(u);
+      b.append(el('span', '', t.icon + ' ' + t.name), el('b', '', many(t.posts.length) + (t.wip ? ' (' + t.wip + ' in progress)' : '') + ' · ' + dur(mins(words(t.posts)))), i);
+      var keyed = false; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') peek(t.id, 200); });
+      b.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { clearTimeout(wait); gone = setTimeout(back, 120); } });      /* time to reach the next theme */
+      b.addEventListener('focus', function () { keyed = b.matches(':focus-visible'); if (keyed) peek(t.id, 0); });
+      b.addEventListener('blur', function () { if (keyed) { keyed = false; back(); } });
+      b.addEventListener('click', function () { keep(t.id); });
+      box.append(b);
+    });
+
+    /* the month grid, from the first post to this month */
+    var grid = pw.querySelector('.mgrid'), wrap = grid.parentNode, now = new Date(), months = [], cells = {}, peak = 0;
+    var end = Math.max(now.getFullYear() * 12 + now.getMonth(), newest[0].y * 12 + +newest[0].m.slice(5) - 1);
+    for (var k = first.y * 12 + +first.m.slice(5) - 1; k <= end; k++) months.push(Math.floor(k / 12) + '-' + ('0' + (k % 12 + 1)).slice(-2));
+    posts.forEach(function (p) { var c = cells[p.th + p.m] = cells[p.th + p.m] || []; c.push(p); });
+    Object.keys(cells).forEach(function (c) { peak = Math.max(peak, words(cells[c])); });
+    grid.style.setProperty('--n', months.length);
+    var nowM = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    themes.forEach(function (t) {
+      var rl = el('span', 'rl ' + t.hue); rl.dataset.th = t.id; rl.title = t.name;
+      rl.append(el('i', '', t.icon), el('span', '', t.name)); rl.firstChild.style.fontStyle = 'normal';
+      grid.append(rl);
+      months.forEach(function (m) {
+        var cell = el('span', 'cell' + (m.slice(5) === '01' ? ' jan' : '') + (m === nowM ? ' now' : '')), list = cells[t.id + m];
+        if (list) {
+          var b = el('button', 'bub ' + t.hue); b.type = 'button';
+          b.style.setProperty('--d', (7 + 13 * Math.sqrt(words(list) / peak)).toFixed(1) + 'px');
+          b.dataset.th = t.id; b.dataset.hue = t.hue;
+          tell(b, t.name + ', ' + FULL[+m.slice(5) - 1] + ' ' + m.slice(0, 4), list);
+          b.addEventListener('click', function () { hide(); show(list); });
+          cell.append(b);
+        }
+        grid.append(cell);
+      });
+    });
+    grid.append(el('span', 'rl'));
+    for (var i = 0; i < months.length;) {      /* the years under the columns */
+      var yr = months[i].slice(0, 4), n = months.filter(function (m) { return m.slice(0, 4) === yr; }).length;
+      var lab = el('span', 'yl' + (months[i].slice(5) === '01' ? ' jan' : ''), n >= 3 ? yr : '');
+      lab.style.gridColumn = 'span ' + n; grid.append(lab); i += n;
+    }
+    function paper() {      /* the row names stay put while the months slide under them */
+      var e = wrap, c = '';
+      while (e && (!c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent')) { c = getComputedStyle(e).backgroundColor; e = e.parentElement; }
+      if (c) pw.style.setProperty('--bg', c);
+    }
+    paper();
+    new MutationObserver(function () { setTimeout(paper, 60); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+    if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(paper, 60); });
+    function newest0() { wrap.scrollLeft = wrap.scrollWidth; }      /* a narrow screen opens at the newest months */
+    newest0(); requestAnimationFrame(newest0); addEventListener('load', newest0);
+
+    /* one line on what the figures show */
+    var byMonth = {}, busy = '';
+    posts.forEach(function (p) { byMonth[p.m] = (byMonth[p.m] || 0) + 1; if (!busy || byMonth[p.m] > byMonth[busy]) busy = p.m; });
+    var deep = themes.slice().sort(function (a, b) { return words(b.posts) - words(a.posts); })[0], find = pw.querySelector('.find');
+    find.textContent = 'The busiest month was ' + FULL[+busy.slice(5) - 1] + ' ' + busy.slice(0, 4) + ', with ' + many(byMonth[busy]) + '. ' +
+      big.name + ' has the most posts (' + big.posts.length + ')' + (deep === big ? ' and the most reading, ' : ', and ' + deep.name + ' the most reading, ') + dur(mins(words(deep.posts))) + '.';
+    find.hidden = false;
+
+    /* a figure card goes straight to its place */
+    pw.addEventListener('click', function (e) {
+      var a = e.target.closest('a.kpi'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
+      e.preventDefault(); go(to);
+      if (to.matches('li')) flash(posts.filter(function (p) { return p.el === to; }));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+{:/nomarkdown}
