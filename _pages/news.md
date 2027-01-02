@@ -10,7 +10,7 @@ toc_icon: "fa-solid fa-list"
 toc_sticky: true
 date: Fri Jan 1 18:00:00 PST 2027
 classes: newspage
-# The articles are in _data/news.yml. The look is in _includes/news.html. Same files on both sites.
+# The articles are in _data/news.yml. The look is in _includes/news.html.
 ---
 
 {% include news.html %}

@@ -1,4 +1,4 @@
-/* Light / dark / auto theme for both homepages (sunghee-homepages, 2026-12-08).
+/* Light / dark / auto theme (sunghee-homepages, 2026-12-08).
  *
  * Loaded in <head> right after the dark stylesheet
  *   <link id="theme-dark-css" href="/assets/css/main-dark.css" media="(prefers-color-scheme: dark)">

@@ -1,4 +1,4 @@
-# The articles on /news (In the News). Same file on both sites. The look is in _includes/news.html.
+# The articles on /news (In the News). The look is in _includes/news.html.
 # A story: title, url, outlet, date (YYYY-MM-DD), and if needed: when (shown instead of the date), kind,
 # note, also (other outlets: name, url, title shown on hover), also_label. Newest first in each part.
 # A story shown in two groups is written once, with "- &name" above its title. The other group has "- *name" at its date.
